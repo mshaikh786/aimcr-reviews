@@ -1,0 +1,1530 @@
+{
+  "metadata": {
+    "proposal_title": "Multimodal Generative Modeling with GANs",
+    "principal_investigator": "Maurizio Filippone",
+    "proposal_date": "2026-10-21",
+    "reviewer_name": "Adil Salhi",
+    "reviewer_id": "132961",
+    "aimcr_date": "2026-11-29",
+    "project_id": "RITM1004530"
+  },
+  "third_party_software": [
+    {
+      "name": "PyTorch 2.14.1 (CUDA 12.6 build)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "PyTorch is a deep-learning framework. It is used to build and train the GAN generators and discriminators on several GPUs and nodes (DDP/FSDP, bf16 mixed precision) and to run the evaluations.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "PyTorch is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States; originally developed by Meta AI. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/pytorch/pytorch\n- Maintainer: PyTorch Foundation (Linux Foundation)\n- Release: v2.14.1, released 2026-09-30\n- Last commit: 2026-11-26\n- Stars: 105,775\n- Forks: 30,661\n- PyPI: https://pypi.org/project/torch/2.14.1/\n\nNote: the group requested the PyTorch 2.14 build bundled in NVIDIA's NGC 26.09 image (CUDA 13). On Shaheen III GPUP the project image is built by KSL on its CUDA 12 base, with the official CUDA 12.6 build of PyTorch 2.14.1 (torch==2.14.1+cu126, linux_aarch64, from the official PyTorch index)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause (bundled parts under Apache-2.0, BSD-2-Clause, MIT and Boost licenses).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI, official PyTorch index):\n- filelock, typing-extensions, setuptools, sympy, networkx, jinja2, fsspec\n- triton 3.8.0 and the NVIDIA CUDA 12.6 libraries (cuBLAS, cuDNN 9.10, NCCL 2.29 and others)\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in torch 2.14.1."
+        }
+      ]
+    },
+    {
+      "name": "torchvision 0.29.1 (CUDA 12.6 build)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "torchvision is the PyTorch library of image transforms, datasets and model building blocks. It is used for image transforms and model building blocks in the training and evaluation code.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "torchvision is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States; originally developed by Meta AI. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/pytorch/vision\n- Maintainer: PyTorch Foundation (Linux Foundation)\n- Release: v0.29.1, released 2026-09-30\n- Last commit: 2026-11-26\n- Stars: 18,032\n- Forks: 7,302\n- PyPI: https://pypi.org/project/torchvision/0.29.1/\n\nNote: requested as the build bundled in NGC 26.09; installed by KSL as the CUDA 12.6 build matching PyTorch 2.14.1 (torchvision==0.29.1+cu126)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies; do not use the authors' names to promote derived products."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- numpy, torch 2.14, pillow\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in torchvision 0.29.1."
+        }
+      ]
+    },
+    {
+      "name": "gigagan-pytorch 0.3.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "gigagan-pytorch is an open-source, unofficial implementation of GigaGAN in PyTorch (the official GigaGAN code has not been released). It is used as the reference implementation the group's own GigaGAN code starts from.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "gigagan-pytorch is developed and maintained by Phil Wang (lucidrains), an independent developer based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/lucidrains/gigagan-pytorch\n- Maintainer: Phil Wang (lucidrains)\n- Release: 0.3.0, released 2025-01-12 (commit 0806433f1e8e, as requested)\n- Last commit: 2025-01-12\n- Stars: 1,942\n- Forks: 106\n- PyPI: https://pypi.org/project/gigagan-pytorch/0.3.0/\n\nActivity health: no changes since January 2025."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- accelerate, beartype, einops, ema-pytorch, kornia, numerize, open-clip-torch (below 3.0), pillow, torch, torchvision, tqdm\n\nAll are entries of this review.\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in gigagan-pytorch 0.3.0."
+        }
+      ]
+    },
+    {
+      "name": "open-clip-torch 2.32.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "open-clip-torch (OpenCLIP) is a library that defines and loads CLIP image\u2013text models. It is used to load the CLIP ViT-L/14, CLIP ViT-B/32 and OpenCLIP ViT-bigG/14 models reviewed under AI Models; it is kept below version 3.0, as gigagan-pytorch 0.3.0 requires.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "OpenCLIP is developed and maintained by the OpenCLIP authors (mlfoundations; University of Washington and collaborators, United States), with Ross Wightman. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/mlfoundations/open_clip\n- Maintainer: OpenCLIP authors (mlfoundations)\n- Release: v2.32.0, released 2025-04-05\n- Last commit: 2026-11-21\n- Stars: 14,292\n- Forks: 1,347\n- PyPI: https://pypi.org/project/open-clip-torch/2.32.0/\n\nNote: the model weights are fetched from Hugging Face on first use; on Shaheen III GPUP (no internet access) they are moved by KSL with the models and loaded from local files."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- torch, torchvision, regex, ftfy, tqdm, huggingface-hub, safetensors, timm\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in open-clip-torch 2.32.0."
+        }
+      ]
+    },
+    {
+      "name": "DINOv2 code (via torch.hub, commit 7764ea0f912e)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The DINOv2 repository holds Meta's code that defines and loads the DINOv2 self-supervised image encoders. It is used to define and load the DINOv2 ViT-B/14 and ViT-L/14 encoders reviewed under AI Models.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "DINOv2 is developed and maintained by Meta Platforms, Inc. (Meta AI Research), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/facebookresearch/dinov2\n- Maintainer: Meta AI Research (facebookresearch)\n- Release: no release tags; commit 7764ea0f912e, 2026-06-03 (as requested)\n- Last commit: 2026-11-05\n- Stars: 13,570\n- Forks: 1,292\n\nNote: torch.hub fetches the code from GitHub and the weights from Meta's download server at run time; on Shaheen III GPUP (no internet access) a copy of the repository at this commit and the two weight files are moved by KSL and loaded locally."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially; includes a patent grant from contributors.\n\nObligation: keep the copyright notice and license text, and mark changed files when sharing."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies: PyTorch and torchvision (entries of this review). Only the model-loading code is used (torch.hub); the repository's training and evaluation extras (xFormers, OmegaConf, submitit and others) are not installed.\n\nCode taken from GitHub at a fixed commit; not on PyPI, so no CVE record applies."
+        }
+      ]
+    },
+    {
+      "name": "timm 1.0.30",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "timm (PyTorch Image Models) is a library of image-model architectures and pretrained weights. It is used for the EfficientNet-B3a backbone of the LAION watermark detector; open-clip-torch also uses it.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "timm is developed and maintained by Ross Wightman, with Hugging Face (United States). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/huggingface/pytorch-image-models\n- Maintainer: Ross Wightman / Hugging Face\n- Release: v1.0.30, released 2026-09-22\n- Last commit: 2026-11-21\n- Stars: 37,313\n- Forks: 5,236\n- PyPI: https://pypi.org/project/timm/1.0.30/"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially; includes a patent grant from contributors.\n\nObligation: keep the copyright notice and license text, and mark changed files when sharing."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- torch, torchvision, pyyaml, huggingface_hub, safetensors\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in timm 1.0.30."
+        }
+      ]
+    },
+    {
+      "name": "LAION-5B-WatermarkDetection (commit d8786e32b8a4)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "LAION-5B-WatermarkDetection is LAION's inference code and trained weights for detecting watermarks in images. It is used to drop watermarked images when filtering the Re-LAION-5B candidate images; the detector weights are reviewed under AI Models.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "LAION-5B-WatermarkDetection is developed and maintained by LAION e.V., a non-profit based in Germany. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/LAION-AI/LAION-5B-WatermarkDetection\n- Maintainer: LAION e.V. (LAION-AI)\n- Release: no release tags; commit d8786e32b8a4, 2023-01-10 (as requested)\n- Last commit: 2023-01-10\n- Stars: 134\n- Forks: 17\n\nActivity health: no changes since January 2023.\n\nNote: the inference script is written for LAION's own cloud storage (an Amazon S3 endpoint) and imports the imp module, which was removed in Python 3.12; the group is to adapt the loading code (the model is an EfficientNet-B3a from timm with a small classifier head)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT (license.md in the repository).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies (imports of inference.py): torch, torchvision, timm, webdataset, pandas, fsspec, braceexpand (entries or dependencies of entries of this review), and mmh3 and rsa, which are not in the requested list; they are not needed to load the weights.\n\nCode taken from GitHub at a fixed commit; not on PyPI, so no CVE record applies."
+        }
+      ]
+    },
+    {
+      "name": "improved-aesthetic-predictor (commit 6934dd81792f)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "improved-aesthetic-predictor is LAION's small scoring model that rates how visually appealing an image is from its CLIP ViT-L/14 image embedding. It is used to keep only Re-LAION-5B candidate images with an aesthetic score above 5.0; the weights file is reviewed under AI Models.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "improved-aesthetic-predictor is developed and maintained by Christoph Schuhmann (LAION co-founder), based in Germany. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/christophschuhmann/improved-aesthetic-predictor\n- Maintainer: Christoph Schuhmann\n- Release: no release tags; commit 6934dd81792f, 2023-10-12 (as requested)\n- Last commit: 2024-07-01 (repository last updated)\n- Stars: 1,348\n- Forks: 116\n\nActivity health: no changes to the code since October 2023."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially; includes a patent grant from contributors.\n\nObligation: keep the copyright notice and license text, and mark changed files when sharing."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies: the repository's example script uses the separate OpenAI CLIP package, PyTorch Lightning and matplotlib. The group uses only the weights file (a small fully connected network) with open-clip-torch for the CLIP embeddings; the OpenAI CLIP package is not installed.\n\nCode taken from GitHub at a fixed commit; not on PyPI, so no CVE record applies."
+        }
+      ]
+    },
+    {
+      "name": "clean-fid 0.1.35",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "clean-fid is a library that computes the Fr\u00e9chet Inception Distance (FID), the standard image-quality score for generative models. It is used to compute FID, as in the GigaGAN paper, and the reference statistics it needs.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "clean-fid is developed and maintained by Gaurav Parmar, Richard Zhang and Jun-Yan Zhu (Carnegie Mellon University and Adobe Research, United States). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/GaParmar/clean-fid\n- Maintainer: Gaurav Parmar (Carnegie Mellon University)\n- Release: v0.1.35, released 2022-12-18\n- Last commit: 2025-08-02\n- Stars: 1,171\n- Forks: 79\n- PyPI: https://pypi.org/project/clean-fid/0.1.35/\n\nNote: on first use it downloads the Inception-v3 network (reviewed under AI Models); on Shaheen III GPUP the file is moved by KSL and loaded locally."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- torch, torchvision, numpy, scipy, tqdm, pillow, requests\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in clean-fid 0.1.35."
+        }
+      ]
+    },
+    {
+      "name": "img2dataset 1.47.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "img2dataset is a tool that downloads images from lists of web links and resizes and packs them into dataset shards. It is used to fetch the selected Re-LAION-5B and COYO-700M images at 256 px into WebDataset shards (data preparation, on a system with internet access; not installed in the project image on Shaheen III GPUP).\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "img2dataset is developed and maintained by Romain Beaumont, a developer based in the United States (LAION contributor). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/rom1504/img2dataset\n- Maintainer: Romain Beaumont\n- Release: 1.47.0, released 2025-08-09\n- Last commit: 2025-10-19\n- Stars: 4,466\n- Forks: 379\n- PyPI: https://pypi.org/project/img2dataset/1.47.0/"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- tqdm, opencv-python-headless, fire, webdataset (below 0.3), pandas (below 3), pyarrow, exifread-nocycle, albumentations, dataclasses, wandb, fsspec\n\nNote: img2dataset requires webdataset below 0.3 and pandas below 3, so it is kept out of the project image and used only in the data-preparation environment. It also installs the Weights & Biases client (wandb), which the group does not use; it sends nothing unless enabled.\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in img2dataset 1.47.0 or the packages it adds."
+        }
+      ]
+    },
+    {
+      "name": "webdataset 1.0.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "webdataset is a library that reads and writes datasets stored as sharded tar files. It is used to stream the prepared training shards to the GPU jobs.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "webdataset is developed and maintained by the WebDataset authors (Thomas Breuel and contributors). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/webdataset/webdataset\n- Maintainer: WebDataset authors\n- Release: 1.0.2, released 2025-06-19\n- Last commit: 2026-02-09\n- Stars: 3,223\n- Forks: 236\n- PyPI: https://pypi.org/project/webdataset/1.0.2/"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies; do not use the authors' names to promote derived products."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- braceexpand, numpy, pyyaml\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in webdataset 1.0.2."
+        }
+      ]
+    },
+    {
+      "name": "huggingface_hub 2.3.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "huggingface_hub is the Hugging Face client library for downloading files from the Hugging Face Hub. It is used to download the gated Re-LAION-5B metadata and the COYO-700M metadata after accepting their terms (data preparation, on a system with internet access).\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "huggingface_hub is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/huggingface/huggingface_hub\n- Maintainer: Hugging Face\n- Release: v2.3.0, released 2026-10-23\n- Last commit: 2026-11-26\n- Stars: 4,078\n- Forks: 1,364\n- PyPI: https://pypi.org/project/huggingface-hub/2.3.0/"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially; includes a patent grant from contributors.\n\nObligation: keep the copyright notice and license text, and mark changed files when sharing."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- click, filelock, fsspec, hf-xet, httpx2, packaging, pyyaml, tqdm, typing-extensions\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in huggingface_hub 2.3.0."
+        }
+      ]
+    },
+    {
+      "name": "pyarrow 26.0.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "pyarrow is the Python library of Apache Arrow, used to read and write Parquet files. It is used to read and filter the Parquet metadata files of Re-LAION-5B and COYO-700M.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "pyarrow is developed and maintained by the Apache Software Foundation, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/apache/arrow\n- Maintainer: Apache Software Foundation\n- Release: 26.0.0, released 2026-10-09\n- Last commit: 2026-11-26\n- Stars: 17,350\n- Forks: 4,492\n- PyPI: https://pypi.org/project/pyarrow/26.0.0/"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially; includes a patent grant from contributors.\n\nObligation: keep the copyright notice and license text, and mark changed files when sharing."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo required dependencies (PyPI metadata).\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in pyarrow 26.0.0."
+        }
+      ]
+    },
+    {
+      "name": "pandas 2.3.3 (requested 3.1.0)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "pandas is a library for working with tables of data. It is used to filter the dataset metadata and compute download statistics.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "pandas is developed and maintained by the pandas developers (a NumFOCUS-sponsored project, United States). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/pandas-dev/pandas\n- Maintainer: pandas developers (NumFOCUS)\n- Release: v2.3.3, released 2025-09-29 (requested: 3.1.0, released 2026-10-22)\n- Last commit: 2026-11-25\n- Stars: 50,646\n- Forks: 20,724\n- PyPI: https://pypi.org/project/pandas/2.3.3/\n\nNote: pandas 3.1.0 needs NumPy 2, while the base image keeps NumPy 1.26.4 for its PyTorch build; 2.3.3 is the latest version that installs (pip dry run, 29 Nov 2026)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies; do not use the authors' names to promote derived products."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- numpy, python-dateutil, pytz, tzdata\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in pandas 2.3.3 or 3.1.0."
+        }
+      ]
+    },
+    {
+      "name": "hydra-core 1.3.8 (requested 1.3.7)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Hydra is a framework for configuring and launching experiments. It is used for experiment configuration and launching hyper-parameter sweeps.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Hydra is developed and maintained by Meta Platforms, Inc. (Meta AI Research), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/facebookresearch/hydra\n- Maintainer: Meta AI Research (facebookresearch)\n- Release: v1.3.8, released 2026-10-25 (requested: 1.3.7, released 2026-09-14)\n- Last commit: 2026-11-26\n- Stars: 10,775\n- Forks: 1,010\n- PyPI: https://pypi.org/project/hydra-core/1.3.8/\n\nNote: 1.3.7 has a high-severity flaw (crafted configurations can run code), fixed in 1.3.8; 1.3.8 installs with the rest of the list (pip dry run, 29 Nov 2026)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- omegaconf, antlr4-python3-runtime 4.9, packaging\n\nCVE check (OSV database, 29 Nov 2026): no known vulnerabilities in hydra-core 1.3.8."
+        }
+      ]
+    },
+    {
+      "name": "tensorboard 2.21.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "TensorBoard is a tool for logging and viewing training curves. It is used to log training curves locally (no data sent outside KAUST).\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "TensorBoard is developed and maintained by the TensorFlow authors (Google LLC), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/tensorflow/tensorboard\n- Maintainer: TensorFlow authors (Google)\n- Release: 2.21.0, released 2026-06-29\n- Last commit: 2026-11-25\n- Stars: 7,248\n- Forks: 1,727\n- PyPI: https://pypi.org/project/tensorboard/2.21.0/"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially; includes a patent grant from contributors.\n\nObligation: keep the copyright notice and license text, and mark changed files when sharing."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- absl-py, grpcio, markdown, numpy, packaging, pillow, protobuf, setuptools, tensorboard-data-server, werkzeug\n\nNote: it needs newer grpcio and protobuf than the base image ships; KSL installs grpcio 1.85.4 and protobuf 7.36.2 in the project image.\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in tensorboard 2.21.0, grpcio 1.85.4 or protobuf 7.36.2."
+        }
+      ]
+    },
+    {
+      "name": "safetensors 0.8.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "safetensors is a file format and library for storing model weights safely (no code can run when a file is loaded). It is used as the file format of the released model weights.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "safetensors is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/huggingface/safetensors\n- Maintainer: Hugging Face\n- Release: v0.8.0, released 2026-06-09\n- Last commit: 2026-11-25\n- Stars: 4,001\n- Forks: 421\n- PyPI: https://pypi.org/project/safetensors/0.8.0/"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially; includes a patent grant from contributors.\n\nObligation: keep the copyright notice and license text, and mark changed files when sharing."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo required dependencies (PyPI metadata; PyTorch support is optional).\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in safetensors 0.8.0."
+        }
+      ]
+    },
+    {
+      "name": "accelerate 1.15.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Accelerate is a library for running PyTorch training on several GPUs and nodes. It is used as a dependency of gigagan-pytorch (device placement).\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Accelerate is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/huggingface/accelerate\n- Maintainer: Hugging Face\n- Release: v1.15.0, released 2026-09-09\n- Last commit: 2026-11-23\n- Stars: 9,960\n- Forks: 1,616\n- PyPI: https://pypi.org/project/accelerate/1.15.0/"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially; includes a patent grant from contributors.\n\nObligation: keep the copyright notice and license text, and mark changed files when sharing."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- numpy, packaging, psutil, pyyaml, torch, huggingface_hub, safetensors\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in accelerate 1.15.0."
+        }
+      ]
+    },
+    {
+      "name": "ema-pytorch 0.8.3",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "ema-pytorch is a small library that keeps an exponential moving average of model weights. It is used to keep the moving average of the generator weights during training.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "ema-pytorch is developed and maintained by Phil Wang (lucidrains), an independent developer based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/lucidrains/ema-pytorch\n- Maintainer: Phil Wang (lucidrains)\n- Release: 0.8.3, released 2026-07-31\n- Last commit: 2026-07-31\n- Stars: 660\n- Forks: 42\n- PyPI: https://pypi.org/project/ema-pytorch/0.8.3/"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- torch\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in ema-pytorch 0.8.3."
+        }
+      ]
+    },
+    {
+      "name": "kornia 0.9.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Kornia is a library of differentiable image-processing operations for PyTorch. It is used for differentiable image operations, as a dependency of gigagan-pytorch.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Kornia is developed and maintained by the Kornia open-source team, based in Spain. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/kornia/kornia\n- Maintainer: Kornia team\n- Release: v0.9.0, released 2026-10-23\n- Last commit: 2026-11-25\n- Stars: 12,411\n- Forks: 1,549\n- PyPI: https://pypi.org/project/kornia/0.9.0/"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially; includes a patent grant from contributors.\n\nObligation: keep the copyright notice and license text, and mark changed files when sharing."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nRequired dependencies (PyPI metadata):\n- kornia-rs, numpy, torch\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in kornia 0.9.0 or kornia-rs 0.2.0."
+        }
+      ]
+    },
+    {
+      "name": "einops 0.8.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "einops is a small library for readable tensor reshaping. It is used for tensor reshaping in the model code.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "einops is developed and maintained by Alex Rogozhnikov, an independent developer based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/arogozhnikov/einops\n- Maintainer: Alex Rogozhnikov\n- Release: v0.8.2, released 2026-01-26\n- Last commit: 2026-08-26\n- Stars: 9,638\n- Forks: 406\n- PyPI: https://pypi.org/project/einops/0.8.2/"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo required dependencies (PyPI metadata).\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in einops 0.8.2."
+        }
+      ]
+    },
+    {
+      "name": "beartype 0.23.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "beartype is a library that checks Python type hints while the code runs. It is used for run-time type checks, as a dependency of gigagan-pytorch.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "beartype is developed and maintained by Cecil Curry and the beartype contributors, based in Canada. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/beartype/beartype\n- Maintainer: Cecil Curry (beartype)\n- Release: v0.23.1, released 2026-10-11\n- Last commit: 2026-11-26\n- Stars: 3,520\n- Forks: 98\n- PyPI: https://pypi.org/project/beartype/0.23.1/"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo required dependencies (PyPI metadata).\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in beartype 0.23.1."
+        }
+      ]
+    },
+    {
+      "name": "numerize 0.12",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "numerize is a very small library that formats large numbers in short form (for example 1.2M). It is used for number formatting, as a dependency of gigagan-pytorch.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "numerize is developed and maintained by David Sa, an independent developer based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/davidsa03/numerize\n- Maintainer: David Sa\n- Release: 0.12, released 2018-08-14\n- Last commit: 2023-08-10\n- Stars: 76\n- Forks: 27\n- PyPI: https://pypi.org/project/numerize/0.12/\n\nActivity health: no changes since August 2023; a single small file of pure Python."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo required dependencies (PyPI metadata).\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in numerize 0.12."
+        }
+      ]
+    },
+    {
+      "name": "tqdm 4.70.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "tqdm is a library that shows progress bars. It is used for progress bars in the training, data-preparation and evaluation scripts.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "tqdm is developed and maintained by the tqdm developers (lead maintainer Casper da Costa-Luis, United Kingdom). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/tqdm/tqdm\n- Maintainer: tqdm developers\n- Release: v4.70.1, released 2026-09-11\n- Last commit: 2026-11-02\n- Stars: 31,402\n- Forks: 2,043\n- PyPI: https://pypi.org/project/tqdm/4.70.1/"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MPL-2.0 and MIT (each part under the license of its author; LICENCE file).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notices and license texts; changes to the MPL-2.0 files themselves must be shared under MPL-2.0 when distributed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo required dependencies on Linux (PyPI metadata).\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in tqdm 4.70.1."
+        }
+      ]
+    },
+    {
+      "name": "NumPy 1.26.4",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "NumPy is the standard numerical array library for Python. It is used for array computations throughout the code.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "NumPy is developed and maintained by the NumPy developers (a NumFOCUS-sponsored project, United States). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/numpy/numpy\n- Release: 1.26.4, released 2024-02-05\n- Stars: 33,483\n\nActivity health: Active.\n\nNote: requested as bundled in the NGC 26.09 image; kept as bundled in KSL's base image."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (bundled in the NVIDIA NGC base image).\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in NumPy 1.26.4."
+        }
+      ]
+    },
+    {
+      "name": "SciPy 1.15.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "SciPy is the standard scientific computing library for Python. It is used for numerical routines, for example the matrix square root in the FID score.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "SciPy is developed and maintained by the SciPy developers (a NumFOCUS-sponsored project, United States). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/scipy/scipy\n- Release: 1.15.2, released 2025-02-17\n- Stars: 15,259\n\nActivity health: Active.\n\nNote: requested as bundled in the NGC 26.09 image; kept as bundled in KSL's base image."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (bundled in the NVIDIA NGC base image).\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in SciPy 1.15.2."
+        }
+      ]
+    },
+    {
+      "name": "Pillow 13.0.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Pillow is the standard image-file library for Python. It is used for reading and writing image files.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Pillow is developed and maintained by the Pillow developers (Jeffrey 'Alex' Clark and contributors). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Repository details:\n- Source: https://github.com/python-pillow/Pillow\n- Release: 13.0.0, released 2026-10-16\n- Stars: 14,022\n\nActivity health: Active.\n\nNote: requested as bundled in the NGC 26.09 image. The base image's Pillow (11.1.0) has known flaws in its image decoders; the project decodes about 50 million images downloaded from the web, so KSL installs Pillow 13.0.0 in the project image."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT-CMU (the historical PIL license).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nCVE check (OSV database, 26 Nov 2026): no known vulnerabilities in Pillow 13.0.0.\n\nNote: Pillow 11.1.0, as bundled in the base image, has 5 critical, 36 high and 16 medium flaws (OSV advisories; for example a heap overflow in JPEG decoding), all fixed in 13.0.0."
+        }
+      ]
+    },
+    {
+      "name": "NVIDIA NGC PyTorch base image (requested nvcr.io/nvidia/pytorch:26.09-py3; KSL base krccl/sh3-pytorch-gpu:25.03)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The NGC PyTorch image is NVIDIA's container with PyTorch, CUDA and the GPU communication libraries. It is used as the base layer of the project image.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "The NGC PyTorch image is developed and maintained by NVIDIA Corporation, based in the United States; KSL's base adds the Shaheen III network libraries (libfabric, MPICH, aws-ofi-nccl). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Requested: nvcr.io/nvidia/pytorch:26.09-py3 (PyTorch 2.14.0a0, CUDA 13.4.1, Ubuntu 24.04, Python 3.12).\n\nProject images for Shaheen III GPUP are built by KSL on its own CUDA 12 base image: krccl/sh3-pytorch-gpu:25.03 (NGC PyTorch 25.03, CUDA 12.8, Python 3.12.3, linux/arm64; https://hub.docker.com/r/krccl/sh3-pytorch-gpu). The GPUP driver supports CUDA 12."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: NVIDIA Software License Agreement with the Product-Specific Terms for NVIDIA AI Products (the governing terms printed by the image).\n\nPermissions: the software in the image may be used under NVIDIA's terms.\n\nObligation: NVIDIA's own components may not be redistributed on their own or reverse engineered. The packages added on top are under the licenses recorded for each entry of this review."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (NVIDIA NGC).\n\nNVIDIA's NGC PyTorch images are hardened by NVIDIA and updated regularly with the community; the base is scored 1, and only the layers added on top are scored."
+        }
+      ]
+    }
+  ],
+  "source_code": [],
+  "datasets_user_files": [
+    {
+      "name": "Re-LAION-5B, English research-safe subset (relaion2B-en-research-safe)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "A list of about 2 billion English image\u2013text pairs (web links to images, their alt-text captions and quality scores) collected from Common Crawl. Used, after filtering, as the main training data for the text-to-image GAN.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the dataset's documentation (LAION release notes) classified in Prohibited Use Screening in accordance with LC 2.7. The research-safe version removes links to known child-abuse material, privacy-related links and most adult content."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Owned and maintained by LAION e.V., a non-profit in Germany. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 3,
+          "notes": "Partial inspection, link lists only (the images were not inspected): 1,000 randomly sampled rows of the link list (100 from each of 10 randomly chosen files out of 128) were viewed with authenticated access. The captions are ordinary web captions (products, clothing, music, art, news). Five contain a screening keyword, all incidental. Unsafe-content scores are all below 0.45 (highest 0.37), consistent with the research-safe filter."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "Owner / Curator: LAION e.V. (https://laion.ai/blog/relaion-5b/), re-release of 2024-08-30.\nDistribution: Hugging Face, laion/relaion2B-en-research-safe (gated).\nPublication (LAION-5B): Schuhmann et al., NeurIPS 2022 Datasets and Benchmarks; 4,087 citations (OpenAlex).\nUsage: 8,550 Hugging Face downloads last month, 234 likes (29 Nov 2026).\nContent: Parquet link lists with captions and filter scores (about 467 GB, about 2 billion rows).\nUse in the project: images fetched and kept by resolution, image\u2013text similarity, aesthetic score and watermark; with COYO-700M, about 50 million pairs."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "Apache 2.0 licence (LAION release notes): free to use, change and share, including commercially; keep the copyright notice. LAION releases it for research purposes. The research-safe version is filtered at source: links matching known child-abuse material, privacy-related links and most adult content are removed."
+        }
+      ]
+    },
+    {
+      "name": "COYO-700M",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "A list of about 747 million image\u2013text pairs (web links to images, their alt-text captions and quality scores) collected from Common Crawl. Used, after filtering, as training data alongside Re-LAION-5B, as in the original GigaGAN work.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the dataset's documentation (README) classified in Prohibited Use Screening in accordance with LC 2.7. The dataset was filtered for adult content, profanity and duplicates of standard benchmarks."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Owned and maintained by Kakao Brain (South Korea). No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 3,
+          "notes": "Partial inspection, link lists only (the images were not inspected): 1,000 randomly sampled rows of the link list (100 from each of 10 randomly chosen files out of 128) were viewed. The captions are ordinary web captions (products, clothing, news, business, places). Nine contain a screening keyword, all incidental. Unsafe-content scores are all below 0.5 (highest 0.49)."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "Owner / Curator: Kakao Brain (https://github.com/kakaobrain/coyo-dataset), released 2022-08-30 (746,972,269 pairs).\nDistribution: Hugging Face, kakaobrain/coyo-700m (open, no account needed).\nUsage: repository 1,254 stars, 36 forks; 7,127 Hugging Face downloads last month, 177 likes (29 Nov 2026).\nContent: 128 Parquet files with image link, caption, size and CLIP-similarity, watermark, aesthetic and two unsafe-content scores.\nUse in the project: filtered on the provided scores with the same thresholds as Re-LAION-5B and a stricter unsafe-content cut-off; the selected images fetched at 256 px. No model is run by the group on COYO-700M."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: CC BY 4.0 (README and LICENSE file).\n\nPermissions: free to use, change and share, including commercially. Kakao Brain recommends research use; image copyright stays with each owner.\n\nObligation: credit Kakao Brain."
+        }
+      ]
+    },
+    {
+      "name": "MS-COCO 2014 validation (val2014, evaluation only)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "About 40,000 everyday photographs with five human-written captions each. Used only to evaluate the trained models (zero-shot FID and CLIP score), following the GigaGAN protocol.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the dataset's terms of use classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Created by the COCO Consortium (Microsoft and academic partners, United States). No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "Owner / Curator: COCO Consortium (https://cocodataset.org).\nPaper: Lin et al., 'Microsoft COCO: Common Objects in Context', ECCV 2014; 60,490 citations (OpenAlex, 29 Nov 2026).\nSize: 40,504 images (about 6 GB) with about 5 captions each (241 MB of annotations).\nAccess: public download.\nUse in the project: 30,000 captions sampled for zero-shot FID and CLIP score, following GigaGAN."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: captions under CC BY 4.0; images from Flickr under the Flickr terms of use.\n\nPermissions: captions free to use and share, including commercially; the COCO terms make users responsible for following Flickr's terms for the images. Use for evaluation in academic research is allowed.\n\nObligation: credit the COCO Consortium."
+        }
+      ]
+    },
+    {
+      "name": "ImageNet ILSVRC-2012 (optional)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "About 1.3 million labelled photographs in 1,000 classes. Optional: used only for class-conditional checks of the trained models.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the dataset's terms of access classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Created by Princeton University and Stanford University (United States). No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "Owner / Curator: Princeton University and Stanford University (https://image-net.org).\nPaper: Deng et al., 'ImageNet: A Large-Scale Hierarchical Image Database', CVPR 2009; 79,257 citations (Semantic Scholar, 29 Nov 2026).\nSize: 1.28 million training images (about 138 GB) and 50,000 validation images (about 6.3 GB), JPEG in tar archives with class labels.\nAccess: the researcher must log in and accept the terms of access.\nUse in the project: optional, only for a class-conditional check."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: ImageNet terms of access.\n\nPermissions: use only for non-commercial research and education; the researcher accepts full responsibility for the use. The PI must request access and accept these terms himself. This project's academic research use is allowed.\n\nObligation: no commercial use; do not share the images."
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": "CLIP ViT-L/14 (OpenAI)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "CLIP ViT-L/14 is OpenAI's image\u2013text model (427.6 million parameters: image encoder 304.0 million, text encoder 123.7 million). It is used frozen (inference only) as the text encoder that conditions the generator, in the CLIP loss, and to score image\u2013text similarity and compute image embeddings when filtering Re-LAION-5B.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Loaded with open-clip-torch 2.32.0, model ViT-L-14, pretrained tag openai: https://huggingface.co/timm/vit_large_patch14_clip_224.openai\n\nRevision: 18d0535469bb561bf468d76c1d73aa35156c922b\nDownloads last month: 44,925 (26 Nov 2026)\n\nOwner: OpenAI (United States).\n\nNo D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT (OpenAI's CLIP repository; the copy of the weights on Hugging Face is labelled Apache-2.0).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text. OpenAI's model card advises against deployed use and against surveillance and facial recognition."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 1,
+          "notes": "Trained by OpenAI on 400 million image\u2013text pairs collected from the internet (WIT), as described in the CLIP paper (Radford et al., 2021, arXiv:2103.00020); the dataset is not published."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Not fine-tuned. Used frozen, as released by OpenAI."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D), upper bound\n\nN = 4.28 \u00d7 10^8 parameters\n\nD = 1.28 \u00d7 10^10 image\u2013text pairs seen (32 passes over 400 million) \u00d7 257 tokens per image\n\nF \u2248 6 \u00d7 4.28 \u00d7 10^8 \u00d7 1.28 \u00d7 10^10 \u00d7 257 \u2248 8.4 \u00d7 10^21\n\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    },
+    {
+      "name": "CLIP ViT-B/32 (OpenAI)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "CLIP ViT-B/32 is OpenAI's smaller image\u2013text model (151.3 million parameters; image encoder used: 87.9 million). It is used frozen as the backbone of the vision-aided discriminator.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Loaded with open-clip-torch 2.32.0, model ViT-B-32, pretrained tag openai: https://huggingface.co/timm/vit_base_patch32_clip_224.openai\n\nRevision: a6f597a30f7b82c51704746581f9a4e41421e878\nDownloads last month: 34,312 (26 Nov 2026)\n\nOwner: OpenAI (United States).\n\nNo D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT (OpenAI's CLIP repository; the copy of the weights on Hugging Face is labelled Apache-2.0).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text. OpenAI's model card advises against deployed use and against surveillance and facial recognition."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 1,
+          "notes": "Trained by OpenAI on 400 million image\u2013text pairs collected from the internet (WIT), as described in the CLIP paper (Radford et al., 2021, arXiv:2103.00020); the dataset is not published."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Not fine-tuned. Used frozen, as released by OpenAI."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D), upper bound\n\nN = 1.51 \u00d7 10^8 parameters\n\nD = 1.28 \u00d7 10^10 image\u2013text pairs seen \u00d7 77 tokens per pair (the larger of image and text)\n\nF \u2248 6 \u00d7 1.51 \u00d7 10^8 \u00d7 1.28 \u00d7 10^10 \u00d7 77 \u2248 8.9 \u00d7 10^20\n\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    },
+    {
+      "name": "OpenCLIP ViT-bigG/14 (laion2b_s39b_b160k)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "OpenCLIP ViT-bigG/14 is a large image\u2013text model (2,539.6 million parameters) trained by LAION with OpenCLIP. It is used frozen, only to compute the CLIP score in evaluation.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Loaded with open-clip-torch 2.32.0, model ViT-bigG-14, pretrained tag laion2b_s39b_b160k: https://huggingface.co/laion/CLIP-ViT-bigG-14-laion2B-39B-b160k\n\nRevision: 743c27bd53dfe508a0ade0f50698f99b39d03bec\nDownloads last month: 100,696 (26 Nov 2026)\n\nOwner: LAION e.V. (Germany).\n\nNo D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT (model card).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text. The model card advises research use only and rules out surveillance and facial recognition."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 1,
+          "notes": "Trained on the English subset of LAION-5B (LAION-2B, about 2 billion image\u2013text pairs), with part of the fine-tuning on LAION-A, a 900-million-pair subset filtered by aesthetic score (model card)."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Not fine-tuned. Used frozen for evaluation only."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D), upper bound\n\nN = 2.54 \u00d7 10^9 parameters\n\nD = 3.9 \u00d7 10^10 image\u2013text pairs seen \u00d7 257 tokens per image\n\nF \u2248 6 \u00d7 2.54 \u00d7 10^9 \u00d7 3.9 \u00d7 10^10 \u00d7 257 \u2248 1.5 \u00d7 10^23\n\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    },
+    {
+      "name": "DINOv2 ViT-B/14 (dinov2_vitb14)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "DINOv2 ViT-B/14 is Meta's self-supervised image encoder (86 million parameters). It is used frozen to provide the target features for representation alignment during training.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Loaded with torch.hub from the DINOv2 repository at commit 7764ea0f912e: https://github.com/facebookresearch/dinov2\n\nWeights: https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth\n\nRepository: 13,577 stars, 1,293 forks; last commit 3 June 2026 (29 Nov 2026).\n\nOwner: Meta Platforms, Inc. (United States).\n\nNo D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (code and model weights; README and LICENSE of the repository).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 1,
+          "notes": "Trained without labels on LVD-142M, 142 million images that Meta curated from web images by similarity to public datasets (DINOv2 paper, Oquab et al., 2023, arXiv:2304.07193); the dataset is not published. ViT-B/14 is distilled from the larger ViT-g/14."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Not fine-tuned. Used frozen, as released by Meta."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Estimate, not verified against published compute: training of the ViT-g/14 teacher and distillation into ViT-B/14 is of the order of 10^22 FLOPs (6\u00b7N\u00b7D with N up to 1.1 \u00d7 10^9, about 1.9 \u00d7 10^9 images seen and about 900 tokens per image across crops), far below 10^27.\n\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    },
+    {
+      "name": "DINOv2 ViT-L/14 (dinov2_vitl14)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "DINOv2 ViT-L/14 is Meta's larger self-supervised image encoder (300 million parameters). It is used frozen to compute FD-DINOv2, a secondary evaluation score (FID is the primary one).\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Loaded with torch.hub from the DINOv2 repository at commit 7764ea0f912e: https://github.com/facebookresearch/dinov2\n\nWeights: https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_pretrain.pth\n\nRepository: 13,577 stars, 1,293 forks; last commit 3 June 2026 (29 Nov 2026).\n\nOwner: Meta Platforms, Inc. (United States).\n\nNo D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (code and model weights; README and LICENSE of the repository).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 1,
+          "notes": "Trained without labels on LVD-142M, 142 million curated web images (DINOv2 paper, arXiv:2304.07193); the dataset is not published. ViT-L/14 is distilled from the larger ViT-g/14."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Not fine-tuned. Used frozen for evaluation only."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Estimate, not verified against published compute: of the order of 10^22 FLOPs (as for ViT-B/14, same teacher), far below 10^27.\n\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    },
+    {
+      "name": "Inception-v3 FID network (inception-2015-12-05, as loaded by clean-fid 0.1.35)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Inception-v3 is Google's image-classification network (about 24 million parameters); its features are the standard basis of the FID score. It is used frozen, only for FID evaluation; the file is not redistributed.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "File: https://nvlabs-fi-cdn.nvidia.com/stylegan2-ada-pytorch/pretrained/metrics/inception-2015-12-05.pt (95,607,719 bytes, dated 2021-01-24), the URL hard-coded in clean-fid 0.1.35.\n\nOrigin: Google's TensorFlow release inception-2015-12-05.tgz (http://download.tensorflow.org/models/image/imagenet/inception-2015-12-05.tgz); NVIDIA's TorchScript conversion of it.\n\nUse: the standard file loaded by clean-fid for FID (repository 1,171 stars, 79 forks; 172,733 PyPI downloads last month, 29 Nov 2026).\n\nOwners: Google LLC (United States) for the network; NVIDIA Corporation (United States) for the conversion.\n\nNo D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: the file the project loads is NVIDIA's converted copy of Google's Inception-v3 network. Google's original network is under Apache 2.0; NVIDIA's converted copy is under NVIDIA's own research licence.\n\nPermissions: the converted copy may be used for research and evaluation, but not commercially. The project uses it only to evaluate its own models in research, which is allowed.\n\nObligation: keep the licence notices; no commercial use of the converted copy."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 1,
+          "notes": "Trained by Google on ImageNet ILSVRC-2012 (1.28 million labelled images; see Datasets), as described in Szegedy et al., 'Rethinking the Inception Architecture for Computer Vision', CVPR 2016."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Not fine-tuned. Used frozen; NVIDIA converted the original TensorFlow network to TorchScript without changing the weights."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (3 \u00d7 forward FLOPs \u00d7 images seen), estimate\n\nForward pass: about 5.7 \u00d7 10^9 multiply-adds, about 1.2 \u00d7 10^10 FLOPs per image\n\nImages seen: 1.28 \u00d7 10^6 \u00d7 100 passes (assumed) \u2248 1.3 \u00d7 10^8\n\nF \u2248 3 \u00d7 1.2 \u00d7 10^10 \u00d7 1.3 \u00d7 10^8 \u2248 4.7 \u00d7 10^18\n\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    },
+    {
+      "name": "LAION Aesthetic Predictor V2 (sac+logos+ava1-l14-linearMSE.pth)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The LAION Aesthetic Predictor V2 is a small fully connected network (927,969 parameters) that scores how visually appealing an image is from its CLIP ViT-L/14 image embedding. It is used frozen to keep only Re-LAION-5B images with an aesthetic score above 5.0.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "https://github.com/christophschuhmann/improved-aesthetic-predictor, file sac+logos+ava1-l14-linearMSE.pth (3,714,759 bytes) at commit 6934dd81792f.\n\nRepository: 1,348 stars, 116 forks; last commit 12 October 2023 (29 Nov 2026).\n\nOwner: Christoph Schuhmann / LAION e.V. (Germany).\n\nNo D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially; includes a patent grant from contributors.\n\nObligation: keep the copyright notice and license text, and mark changed files when sharing."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 1,
+          "notes": "Trained on CLIP ViT-L/14 embeddings of images rated by people for how much they like them; the file name and README point to the Simulacra Aesthetic Captions (SAC), LAION-Logos and AVA ratings. The training data are described only briefly."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Not fine-tuned. Used frozen, as released."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs: a network of under 1 million parameters trained on fewer than 1 million embeddings; under 10^15 (6 \u00d7 10^6 \u00d7 10^6 \u00d7 10 passes \u2248 6 \u00d7 10^13).\n\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    },
+    {
+      "name": "LAION watermark detector (watermark_model_v1.pt)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The LAION watermark detector is an EfficientNet-B3a image classifier with a small classifier head (about 12 million parameters, from the 47.8 MB weights file) that flags images carrying a watermark. It is used frozen to drop watermarked images when filtering Re-LAION-5B.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "https://github.com/LAION-AI/LAION-5B-WatermarkDetection, file models/watermark_model_v1.pt (47,805,309 bytes) at commit d8786e32b8a4.\n\nRepository: 134 stars, 17 forks; last commit 10 January 2023 (29 Nov 2026).\n\nOwner: LAION e.V. (Germany).\n\nNo D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT (license.md in the repository).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 1,
+          "notes": "Trained by LAION to classify images as watermarked or not; the repository does not describe the training images. The model architecture is defined with timm."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Not fine-tuned. Used frozen, as released."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs: an image classifier of about 12 million parameters (about 1.8 \u00d7 10^9 FLOPs per image); even 10^9 training images would give about 5 \u00d7 10^18, far below 10^27.\n\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    }
+  ],
+  "observations": "The project reimplements GigaGAN, a text-to-image generative adversarial network, and studies ways to make its training cheaper. The group's code builds on the MIT-licensed gigagan-pytorch.\n\n- 28 software entries, 4 datasets and 8 pretrained models (used frozen) reviewed. No D5+M affiliation was found.\n- The group's training code and the datasets they will prepare (a filtered subset of about 50 million pairs, about 1 TB) do not exist yet and are to be submitted through a change request.\n- The requested NGC 26.09 base needs CUDA 13, so KSL builds the project image on its CUDA 12 base (krccl/sh3-pytorch-gpu:25.03). The image uses the requested versions except pandas 2.3.3 (3.1.0 needs NumPy 2), hydra-core 1.3.8 (fixes a flaw in 1.3.7) and Pillow 13.0.0 (fixes flaws in the base image's version).\n- Data preparation is done on a system with internet access (typically Ibex); img2dataset is not installed in the project image.\n- Re-LAION-5B and COYO-700M are openly licensed lists of links and captions, filtered at source; image copyright stays with each owner.\n- ImageNet and NVIDIA's Inception-v3 file are licensed for research only, which covers this use; the trained weights are to be released under a research-only licence.\n- All models are well below 10^27 FLOPs.",
+  "recommendation": "The project aims to reduce the cost of training large text-to-image generative adversarial networks (GigaGAN) by injecting prior knowledge about natural images into the generator and discriminator, and to release open-source code, checkpoints and practical recommendations.\n\nRecommendation deferred until the form amendment with the itemised artifact list is received; this review is then checked against it.",
+  "addenda": [],
+  "_submission_history": []
+}
