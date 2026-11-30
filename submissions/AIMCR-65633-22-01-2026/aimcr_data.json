@@ -910,6 +910,94 @@
       ],
       "observations": "",
       "recommendation": ""
+    },
+    {
+      "date": "2026-11-30",
+      "category": "datasets_user_files",
+      "artifacts": [
+        {
+          "name": "Zhuang-ABCA-3 MERFISH",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "Zhuang-ABCA-3 is a spatial gene expression dataset of a third adult mouse brain: about 2.1 million segmented cells by 1,122 genes over 23 sections (MERFISH). It is used only to evaluate the existing model on an animal not seen in training; it is not used for training or fine-tuning.\n\nFiles (1.54 GiB):\n- Zhuang-ABCA-3-raw.h5ad: gene expression (628 MiB)\n- cell_metadata.csv: 1,585,843 cells with section and position (352 MiB)\n- cell_metadata_with_cluster_annotation.csv: the same cells with cell-type labels (467 MiB)\n- ccf_coordinates.csv: positions of 1,566,842 cells in the Allen mouse brain reference atlas (126 MiB)\n\nAligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Allen Institute for Brain Science (USA), from the Zhuang lab at Harvard University (USA).\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No prompts or fine-tuning scripts apply to this dataset."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: Allen Institute for Brain Science\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-3.html\n\nRelease: 20230830 (expression matrix and atlas coordinates); 20241115 (cell metadata)\n\nPublication: Zhang et al., Nature 624, 343\u2013354 (2023); 569 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (135 stars, 44 forks; last commit 13 November 2026)"
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0.\n\nPermissions: use, modification and sharing allowed, including commercially.\n\nObligation: attribution."
+            }
+          ]
+        },
+        {
+          "name": "Zhuang-ABCA-4 MERFISH",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "Zhuang-ABCA-4 is a spatial gene expression dataset of a fourth adult mouse brain: about 220,000 segmented cells by 1,122 genes over 3 sections (MERFISH). It is used only to evaluate the existing model on an animal not seen in training; it is not used for training or fine-tuning.\n\nFiles (0.16 GiB):\n- Zhuang-ABCA-4-raw.h5ad: gene expression (61 MiB)\n- cell_metadata.csv: 162,578 cells with section and position (36 MiB)\n- cell_metadata_with_cluster_annotation.csv: the same cells with cell-type labels (48 MiB)\n- ccf_coordinates.csv: positions of 162,361 cells in the Allen mouse brain reference atlas (13 MiB)\n\nAligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Allen Institute for Brain Science (USA), from the Zhuang lab at Harvard University (USA).\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No prompts or fine-tuning scripts apply to this dataset."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: Allen Institute for Brain Science\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-4.html\n\nRelease: 20230830 (expression matrix and atlas coordinates); 20241115 (cell metadata)\n\nPublication: Zhang et al., Nature 624, 343\u2013354 (2023); 569 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (135 stars, 44 forks; last commit 13 November 2026)"
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0.\n\nPermissions: use, modification and sharing allowed, including commercially.\n\nObligation: attribution."
+            }
+          ]
+        }
+      ],
+      "observations": "Change request ticket number: IMS0000245\n\n- 2 new datasets reviewed: Zhuang-ABCA-3 and Zhuang-ABCA-4, spatial gene expression (MERFISH) of two further adult mouse brains, 8 files (1.69 GiB). They are used only to evaluate the existing model on animals not seen in training.\n- Both come from the Allen Brain Cell Atlas, the same source as Zhuang-ABCA-1 and Zhuang-ABCA-2 in Addendum 1, and are public under CC BY 4.0. No D5+M affiliation. No prohibited-use indicators.\n- Section score unchanged at Medium, which comes from Stereo-seq GSE333479 in Addendum 1 and not from this addendum.\n- The staged files have the same sizes as the files published on the Allen Brain Cell Atlas.",
+      "recommendation": "No risk identified in the review. Both datasets are public mouse brain data from the Allen Institute under CC BY 4.0, with no D5+M affiliation.\n\nPositive checks passed.\nNegative checks passed.\n10^27 FLOPS check passed.\n\nRecommended for data movement."
     }
   ]
 }
