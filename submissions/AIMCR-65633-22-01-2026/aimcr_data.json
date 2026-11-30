@@ -105,7 +105,7 @@
         {
           "name": "License / Permissions",
           "score": 1,
-          "notes": "License: Apache License 2.0\n\nPermissions (Apache License 2.0 – concise version):\n\nUse, reproduce, modify, and create derivative works of the software.\n\nPublicly display, perform, sublicense, and distribute the original work or derivatives (source or binary).\n\nUse patent claims from contributors (if necessarily infringed by their contribution).\n\nSell, offer to sell, import, or transfer the work.\n\nAdd your own copyright notice and apply different license terms to your modifications (if overall redistribution complies).\n\nOffer support, warranty, or indemnity for a fee (on your own responsibility).\n\nUse for any purpose, including commercial.\n\nRestrictions:\n\nProvide recipients with a copy of this license.\n\nInclude prominent notices of changes in modified files.\n\nKeep all original copyright, patent, trademark, and attribution notices in source form.\n\nInclude the NOTICE file (if present) in derivatives, with readable attribution.\n\nDo not use licensor's trademarks, trade names, or product names (except for origin description and NOTICE reproduction).\n\nPatent license ends if you sue any entity for patent infringement related to the work."
+          "notes": "License: Apache License 2.0\n\nPermissions (Apache License 2.0 \u2013 concise version):\n\nUse, reproduce, modify, and create derivative works of the software.\n\nPublicly display, perform, sublicense, and distribute the original work or derivatives (source or binary).\n\nUse patent claims from contributors (if necessarily infringed by their contribution).\n\nSell, offer to sell, import, or transfer the work.\n\nAdd your own copyright notice and apply different license terms to your modifications (if overall redistribution complies).\n\nOffer support, warranty, or indemnity for a fee (on your own responsibility).\n\nUse for any purpose, including commercial.\n\nRestrictions:\n\nProvide recipients with a copy of this license.\n\nInclude prominent notices of changes in modified files.\n\nKeep all original copyright, patent, trademark, and attribution notices in source form.\n\nInclude the NOTICE file (if present) in derivatives, with readable attribution.\n\nDo not use licensor's trademarks, trade names, or product names (except for origin description and NOTICE reproduction).\n\nPatent license ends if you sue any entity for patent infringement related to the work."
         },
         {
           "name": "Bundled Tools / Dependencies",
@@ -165,7 +165,7 @@
         {
           "name": "D5+M Affiliation Screening (LC 2.5)",
           "score": 1,
-          "notes": "Primary maintainers: The scverse consortium, particularly the Theis Lab at Helmholtz Munich\nKey developers:\n\nGiovanni Palla (Helmholtz Munich, Technical University of Munich) - LinkedIn\nHannah Spitzer (Helmholtz Munich)\nFabian Theis (Helmholtz Munich, Technical University of Munich)\n\n\nInstitutional affiliation: Helmholtz Zentrum München and scverse community.\n\nAll entities are from non-D5 countries."
+          "notes": "Primary maintainers: The scverse consortium, particularly the Theis Lab at Helmholtz Munich\nKey developers:\n\nGiovanni Palla (Helmholtz Munich, Technical University of Munich) - LinkedIn\nHannah Spitzer (Helmholtz Munich)\nFabian Theis (Helmholtz Munich, Technical University of Munich)\n\n\nInstitutional affiliation: Helmholtz Zentrum M\u00fcnchen and scverse community.\n\nAll entities are from non-D5 countries."
         },
         {
           "name": "Source / Provenance",
@@ -268,7 +268,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "The NeMO collection “A high-resolution transcriptomic and spatial atlas of cell types in the whole mouse brain” contains whole-brain scRNA-seq (~7 million cells) plus spatially resolved transcriptomics via MERFISH (~4.3 million cells) for adult mouse brain cell-type atlas building. "
+          "notes": "The NeMO collection \u201cA high-resolution transcriptomic and spatial atlas of cell types in the whole mouse brain\u201d contains whole-brain scRNA-seq (~7 million cells) plus spatially resolved transcriptomics via MERFISH (~4.3 million cells) for adult mouse brain cell-type atlas building. "
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -293,7 +293,7 @@
         {
           "name": "Provenance",
           "score": 1,
-          "notes": "The underlying atlas dataset is attributed to Allen Institute-led authors (e.g., Hongkui Zeng, Zizhen Yao, and collaborators; 2023) and is distributed/hosted via NeMO Archive, which is maintained by University of Maryland School of Medicine’s Institute for Genome Sciences\n\nhttps://assets.nemoarchive.org/dat-qg7n1b0\n\nDownload through wget: wget -r https://download.brainimagelibrary.org/ab/cd/abcdef0123456789/example_dataset_01/ "
+          "notes": "The underlying atlas dataset is attributed to Allen Institute-led authors (e.g., Hongkui Zeng, Zizhen Yao, and collaborators; 2023) and is distributed/hosted via NeMO Archive, which is maintained by University of Maryland School of Medicine\u2019s Institute for Genome Sciences\n\nhttps://assets.nemoarchive.org/dat-qg7n1b0\n\nDownload through wget: wget -r https://download.brainimagelibrary.org/ab/cd/abcdef0123456789/example_dataset_01/ "
         },
         {
           "name": "License / Permissions",
@@ -308,7 +308,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "This Brain Image Library dataset (“Mouse whole-brain transcriptomic cell type atlas – MERSCOPE v1”) contains whole-brain spatial transcriptomics imaging across adult mouse (P56) brain sections, profiling ~500 genes on 10 µm sections acquired every 200 µm (and notes re-segmentation with Cellpose).\n\nIt supports the proposal’s objectives to curate mouse-brain cohorts with spatial transcriptomics across serial sections, align RNA↔ST and enable 3D reconstruction / z-continuity / virtual slicing by providing whole-brain ST data that can be registered to an atlas. \n\nAligns with approved research topic Bioscience. "
+          "notes": "This Brain Image Library dataset (\u201cMouse whole-brain transcriptomic cell type atlas \u2013 MERSCOPE v1\u201d) contains whole-brain spatial transcriptomics imaging across adult mouse (P56) brain sections, profiling ~500 genes on 10 \u00b5m sections acquired every 200 \u00b5m (and notes re-segmentation with Cellpose).\n\nIt supports the proposal\u2019s objectives to curate mouse-brain cohorts with spatial transcriptomics across serial sections, align RNA\u2194ST and enable 3D reconstruction / z-continuity / virtual slicing by providing whole-brain ST data that can be registered to an atlas. \n\nAligns with approved research topic Bioscience. "
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -318,7 +318,7 @@
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
-          "notes": "The dataset is attributed to the Allen Institute for Brain Science (ProjectLeader: Hongkui Zeng, with other Allen Institute contributors listed), while it is hosted/distributed by the Brain Image Library; LinkedIn for Hongkui Zeng is publicly findable.\n\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11633743\n\nUnited States (USA) — the dataset was created by the Allen Institute for Brain Science, which is a US-based research institute, and it is hosted/distributed via the Brain Image Library (BIL), also US-based. \nNon-D5\n"
+          "notes": "The dataset is attributed to the Allen Institute for Brain Science (ProjectLeader: Hongkui Zeng, with other Allen Institute contributors listed), while it is hosted/distributed by the Brain Image Library; LinkedIn for Hongkui Zeng is publicly findable.\n\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11633743\n\nUnited States (USA) \u2014 the dataset was created by the Allen Institute for Brain Science, which is a US-based research institute, and it is hosted/distributed via the Brain Image Library (BIL), also US-based. \nNon-D5\n"
         },
         {
           "name": "Prompts / Fine-tuning Scripts",
@@ -350,7 +350,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "scGPT is a generative pre-trained transformer “foundation model” for single-cell (and related) omics that learns cell/gene representations from large-scale single-cell profiles and can be adapted to multiple downstream analysis tasks.\nUsed to initialize the RNA encoder for the Brain-3D-FM model they are building.\nThe URL specifies multiple models available for download. We assumed the usage of the model named brain - according to inspecting the proposal and the project scope.\n\nAligns with the approved research topic, Bioscience and Datascience and Engineering."
+          "notes": "scGPT is a generative pre-trained transformer \u201cfoundation model\u201d for single-cell (and related) omics that learns cell/gene representations from large-scale single-cell profiles and can be adapted to multiple downstream analysis tasks.\nUsed to initialize the RNA encoder for the Brain-3D-FM model they are building.\nThe URL specifies multiple models available for download. We assumed the usage of the model named brain - according to inspecting the proposal and the project scope.\n\nAligns with the approved research topic, Bioscience and Datascience and Engineering."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -360,17 +360,17 @@
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
           "score": 1,
-          "notes": "\nThe model is maintained by the Bo Wang Lab (Bo Wang—University of Toronto / Vector Institute / UHN affiliations listed in the scGPT paper metadata; LinkedIn profiles found for Bo Wang and Haotian Cui). https://www.linkedin.com/in/bo-wang-a6065240 Canada - Non-D5 Country"
+          "notes": "\nThe model is maintained by the Bo Wang Lab (Bo Wang\u2014University of Toronto / Vector Institute / UHN affiliations listed in the scGPT paper metadata; LinkedIn profiles found for Bo Wang and Haotian Cui). https://www.linkedin.com/in/bo-wang-a6065240 Canada - Non-D5 Country"
         },
         {
           "name": "License / Permissions",
           "score": 1,
-          "notes": "License: MIT License.\n\nPermits commercial use, modification, distribution, and private use (with inclusion of the license/copyright notice in copies).\n\nProvided “as is” with no warranty / liability"
+          "notes": "License: MIT License.\n\nPermits commercial use, modification, distribution, and private use (with inclusion of the license/copyright notice in copies).\n\nProvided \u201cas is\u201d with no warranty / liability"
         },
         {
           "name": "Training Data Documentation",
           "score": 1,
-          "notes": "Pretrained on 13.2 million brain cells. ≈10⁸–10⁹ gene token"
+          "notes": "Pretrained on 13.2 million brain cells. \u224810\u2078\u201310\u2079 gene token"
         },
         {
           "name": "Customisation / Fine-tuning",
@@ -411,12 +411,12 @@
         {
           "name": "License / Permissions",
           "score": 1,
-          "notes": "License: CC BY-NC-ND 4.0.\n\nNon-commercial only: use is limited to non-commercial (e.g., academic research) use.\n\nNo derivatives: redistribution of modified/adapted versions is restricted under “NoDerivatives.”"
+          "notes": "License: CC BY-NC-ND 4.0.\n\nNon-commercial only: use is limited to non-commercial (e.g., academic research) use.\n\nNo derivatives: redistribution of modified/adapted versions is restricted under \u201cNoDerivatives.\u201d"
         },
         {
           "name": "Training Data Documentation",
           "score": 1,
-          "notes": "UNI was pretrained on Mass-100K dataset consisting of according to Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC11403354/pdf/nihms-2015612.pdf \n\n75,832,905 images at 256 × 256 pixels (at ×20 magnification)\n24,297,995 images at 512 × 512 pixels (at ×20 magnification)\nTotal: 100,130,900 images\n\nFrom the paper, it is noted that the images were fed to model (ViT) as 16x16 patch:\nThis means each 16×16 pixel patch becomes one token.\nToken Calculation:\nFor 256×256 images:\n\nTokens per image = (256/16)² = 16² = 256 tokens\n\nTotal tokens = 75,832,905 × 256 = 19,413,223,680 tokens\n\nFor 512×512 images:\nTokens per image = (512/16)² = 32² = 1,024 tokens\n\nTotal tokens = 24,297,995 × 1,024 = 24,881,146,880 tokens\n\nTotal Training Tokens:\nTotal = 19,413,223,680 + 24,881,146,880 = 44,294,370,560 tokens \n\nApproximately 44.29B"
+          "notes": "UNI was pretrained on Mass-100K dataset consisting of according to Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC11403354/pdf/nihms-2015612.pdf \n\n75,832,905 images at 256 \u00d7 256 pixels (at \u00d720 magnification)\n24,297,995 images at 512 \u00d7 512 pixels (at \u00d720 magnification)\nTotal: 100,130,900 images\n\nFrom the paper, it is noted that the images were fed to model (ViT) as 16x16 patch:\nThis means each 16\u00d716 pixel patch becomes one token.\nToken Calculation:\nFor 256\u00d7256 images:\n\nTokens per image = (256/16)\u00b2 = 16\u00b2 = 256 tokens\n\nTotal tokens = 75,832,905 \u00d7 256 = 19,413,223,680 tokens\n\nFor 512\u00d7512 images:\nTokens per image = (512/16)\u00b2 = 32\u00b2 = 1,024 tokens\n\nTotal tokens = 24,297,995 \u00d7 1,024 = 24,881,146,880 tokens\n\nTotal Training Tokens:\nTotal = 19,413,223,680 + 24,881,146,880 = 44,294,370,560 tokens \n\nApproximately 44.29B"
         },
         {
           "name": "Customisation / Fine-tuning",
@@ -426,7 +426,7 @@
         {
           "name": "FLOPS Calculation",
           "score": 1,
-          "notes": "UNI is commonly described as a ViT-L/16–class encoder with ~307M parameters.\nTokens = 44.29 x 10^9\nEstimated FLOPs= 6 x 307 x 10^6 x 44.29 x 10^9 = 81.58 x 10^18\n\nThis is orders of magnitude less than the threshold 10^27.\n\n"
+          "notes": "UNI is commonly described as a ViT-L/16\u2013class encoder with ~307M parameters.\nTokens = 44.29 x 10^9\nEstimated FLOPs= 6 x 307 x 10^6 x 44.29 x 10^9 = 81.58 x 10^18\n\nThis is orders of magnitude less than the threshold 10^27.\n\n"
         },
         {
           "name": "Sample Inspection",
@@ -457,7 +457,7 @@
         {
           "name": "License / Permissions",
           "score": 1,
-          "notes": "License: CC BY-NC-ND 4.0.\n\nNon-commercial only (academic/research use with attribution); commercial use/monetization requires prior approval.\n\nNo redistribution / reproduction of the model copy per access terms on the model page.\n\nNo derivatives (per “ND” in CC BY-NC-ND)"
+          "notes": "License: CC BY-NC-ND 4.0.\n\nNon-commercial only (academic/research use with attribution); commercial use/monetization requires prior approval.\n\nNo redistribution / reproduction of the model copy per access terms on the model page.\n\nNo derivatives (per \u201cND\u201d in CC BY-NC-ND)"
         },
         {
           "name": "Training Data Documentation",
@@ -527,7 +527,7 @@
             {
               "name": "Provenance",
               "score": 1,
-              "notes": "Owner / Curator: Allen Institute for Brain Science\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-1.html\n\nRelease: 20230830\n\nPublication: Zhang et al., Nature 624, 343–354 (2023); 560 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (132 stars, 44 forks; last commit 17 November 2026)"
+              "notes": "Owner / Curator: Allen Institute for Brain Science\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-1.html\n\nRelease: 20230830\n\nPublication: Zhang et al., Nature 624, 343\u2013354 (2023); 560 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (132 stars, 44 forks; last commit 17 November 2026)"
             },
             {
               "name": "License / Permissions",
@@ -567,7 +567,7 @@
             {
               "name": "Provenance",
               "score": 1,
-              "notes": "Owner / Curator: Allen Institute for Brain Science\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-2.html\n\nRelease: 20230830\n\nPublication: Zhang et al., Nature 624, 343–354 (2023); 560 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (132 stars, 44 forks; last commit 17 November 2026)"
+              "notes": "Owner / Curator: Allen Institute for Brain Science\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-2.html\n\nRelease: 20230830\n\nPublication: Zhang et al., Nature 624, 343\u2013354 (2023); 560 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (132 stars, 44 forks; last commit 17 November 2026)"
             },
             {
               "name": "License / Permissions",
@@ -607,7 +607,7 @@
             {
               "name": "Provenance",
               "score": 1,
-              "notes": "Owner / Curator: Allen Institute for Brain Science\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/MERFISH-C57BL6J-638850.html\n\nRelease: 20230830\n\nPublication: Yao et al., Nature 624, 317–332 (2023); 1,345 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (132 stars, 44 forks; last commit 17 November 2026)\n\nNote: the source of the whole-brain spatial transcriptomics dataset in the original review."
+              "notes": "Owner / Curator: Allen Institute for Brain Science\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/MERFISH-C57BL6J-638850.html\n\nRelease: 20230830\n\nPublication: Yao et al., Nature 624, 317\u2013332 (2023); 1,345 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (132 stars, 44 forks; last commit 17 November 2026)\n\nNote: the source of the whole-brain spatial transcriptomics dataset in the original review."
             },
             {
               "name": "License / Permissions",
@@ -647,7 +647,7 @@
             {
               "name": "Provenance",
               "score": 1,
-              "notes": "Owner / Curator: Allen Institute for Brain Science; cell selection by the team\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/WMB-10Xv3.html\n\nPublication: Yao et al., Nature 624, 317–332 (2023); 1,345 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (132 stars, 44 forks; last commit 17 November 2026)\n\nNote: part of the whole-brain single-cell dataset in the original review."
+              "notes": "Owner / Curator: Allen Institute for Brain Science; cell selection by the team\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/WMB-10Xv3.html\n\nPublication: Yao et al., Nature 624, 317\u2013332 (2023); 1,345 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (132 stars, 44 forks; last commit 17 November 2026)\n\nNote: part of the whole-brain single-cell dataset in the original review."
             },
             {
               "name": "License / Permissions",
@@ -687,7 +687,7 @@
             {
               "name": "Provenance",
               "score": 1,
-              "notes": "Owner / Curator: Broad Institute of MIT and Harvard\n\nPrimary Distribution Platform: Broad Institute Single Cell Portal (SCP948); processed copy from OpenProblems\n\nRepository: https://singlecell.broadinstitute.org/single_cell/study/SCP948\n\nPublications: Stickels et al., Nature Biotechnology 39, 313–319 (2021), 1,407 citations; Cable et al., Nature Biotechnology 40, 517–526 (2022), 1,587 citations\n\nCopy used (OpenProblems, as given in the change request form): https://www.openproblems.bio/datasets/zenodo_spatial-slideseqv2-mouse_cerebellum/\n\nOpenProblems repository: https://github.com/openproblems-bio/openproblems (444 stars, 89 forks; last commit 2 October 2026)"
+              "notes": "Owner / Curator: Broad Institute of MIT and Harvard\n\nPrimary Distribution Platform: Broad Institute Single Cell Portal (SCP948); processed copy from OpenProblems\n\nRepository: https://singlecell.broadinstitute.org/single_cell/study/SCP948\n\nPublications: Stickels et al., Nature Biotechnology 39, 313\u2013319 (2021), 1,407 citations; Cable et al., Nature Biotechnology 40, 517\u2013526 (2022), 1,587 citations\n\nCopy used (OpenProblems, as given in the change request form): https://www.openproblems.bio/datasets/zenodo_spatial-slideseqv2-mouse_cerebellum/\n\nOpenProblems repository: https://github.com/openproblems-bio/openproblems (444 stars, 89 forks; last commit 2 October 2026)"
             },
             {
               "name": "License / Permissions",
@@ -898,7 +898,7 @@
             {
               "name": "FLOPS Calculation",
               "score": 1,
-              "notes": "Theoretical training FLOPs (6·N·D), from the team's declarations (16 November 2026)\n\nN = 62,773,595 parameters\n\nD = 2,103,836,787 gene-expression positions per pass over the training set\n\nF = 6·N·D ≈ 7.9 × 10^17 FLOPs per pass. The number of passes is not given; even 1,000 passes would stay below 10^21.\n\n10^27 FLOPS check passed."
+              "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D), from the team's declarations (16 November 2026)\n\nN = 62,773,595 parameters\n\nD = 2,103,836,787 gene-expression positions per pass over the training set\n\nF = 6\u00b7N\u00b7D \u2248 7.9 \u00d7 10^17 FLOPs per pass. The number of passes is not given; even 1,000 passes would stay below 10^21.\n\n10^27 FLOPS check passed."
             },
             {
               "name": "Sample Inspection",
@@ -946,7 +946,7 @@
             {
               "name": "Provenance",
               "score": 1,
-              "notes": "Owner / Curator: Allen Institute for Brain Science\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-3.html\n\nRelease: 20230830 (expression matrix and atlas coordinates); 20241115 (cell metadata)\n\nPublication: Zhang et al., Nature 624, 343–354 (2023); 569 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (135 stars, 44 forks; last commit 13 November 2026)"
+              "notes": "Owner / Curator: Allen Institute for Brain Science\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-3.html\n\nRelease: 20230830 (expression matrix and atlas coordinates); 20241115 (cell metadata)\n\nPublication: Zhang et al., Nature 624, 343\u2013354 (2023); 569 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (135 stars, 44 forks; last commit 13 November 2026)"
             },
             {
               "name": "License / Permissions",
@@ -986,7 +986,7 @@
             {
               "name": "Provenance",
               "score": 1,
-              "notes": "Owner / Curator: Allen Institute for Brain Science\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-4.html\n\nRelease: 20230830 (expression matrix and atlas coordinates); 20241115 (cell metadata)\n\nPublication: Zhang et al., Nature 624, 343–354 (2023); 569 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (135 stars, 44 forks; last commit 13 November 2026)"
+              "notes": "Owner / Curator: Allen Institute for Brain Science\n\nPrimary Distribution Platform: Allen Brain Cell Atlas\n\nRepository: https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-4.html\n\nRelease: 20230830 (expression matrix and atlas coordinates); 20241115 (cell metadata)\n\nPublication: Zhang et al., Nature 624, 343\u2013354 (2023); 569 citations\n\nAccess repository: https://github.com/AllenInstitute/abc_atlas_access (135 stars, 44 forks; last commit 13 November 2026)"
             },
             {
               "name": "License / Permissions",
