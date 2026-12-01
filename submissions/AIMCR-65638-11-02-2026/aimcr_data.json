@@ -5,7 +5,7 @@
     "proposal_date": "2025-12-09",
     "reviewer_name": "Mohsin Ahmed Shaikh",
     "reviewer_id": "174988",
-    "aimcr_date": "2026-11-18",
+    "aimcr_date": "2026-11-30",
     "project_id": "65638"
   },
   "third_party_software": [
@@ -1492,8 +1492,8 @@
           ]
         }
       ],
-      "observations": "CR Ticket Number: IMS0000209\n\n- 1 dataset, 1 source-code artifact, 12 packages with the GH200 container, and 2 model entries reviewed.\n- The minWM camera-return clips (2,663 clips, about 11 GB) were derived by the PI's team from the Sekai2 videos of Shanghai AI Laboratory, with Beijing Institute of Technology and Shanghai Innovation Institute, China. D5+M affiliation. LC 2.5. Sekai2 is for non-commercial research only and does not allow the clips to be redistributed. Sample inspection found content matching the description.\n- The training code is written by the PI's team and bundles open-source code from Wan2.1 (Alibaba) and minWM (ShengShu / MIN-Lab), both from D5 countries.\n- High CVEs in torch 2.8.0, flash-attn 2.8.3 and diffusers 0.31.0, scored Medium after de-risking: the providers are trusted and the CVEs need crafted checkpoints or remote code, which the project does not load. Only the 12 named packages of the 64-package lock file were reviewed.\n- minWM is by ShengShu / MIN-Lab with Tsinghua University-affiliated authors, on Alibaba's Wan2.1 base, China. D5+M affiliation. LC 2.5. Its sample inspection is pending. The team's own checkpoints inherit the non-commercial terms of the Sekai2-derived data.\n- FLOPS estimated at 8.94x10^23 (upper bound), well below the threshold.\n- CLIP, DINOv2 and the Wan2.1 text encoder and VAE are named in the form but have no model entries.\n- The PI has confirmed no collaboration with any of the organisations above.",
-      "recommendation": "The PI has confirmed no collaboration with Shanghai AI Laboratory, Beijing Institute of Technology and Shanghai Innovation Institute (Sekai source videos) and with ShengShu / MIN-Lab and Tsinghua University (minWM). Together with the existing confirmation for Alibaba, this also covers the Wan2.1 and minWM code bundled in the training code.\n\nKSL will build the container from trusted sources (PyPI, conda-forge and the PyTorch package index) on an NVIDIA CUDA base image, after reviewing the full lock file. The PI is advised to move to torch 2.10.0 and diffusers 0.38.0, which fix the High CVEs, through a change request. Checkpoints are loaded only from the reviewed weights, which limits the checkpoint-loading CVEs in torch and flash-attn.\n\nBefore movement:\n- Sample inspection of minWM: sample outputs generated with neutral prompts and camera paths.\n- CLIP, DINOv2, the Wan2.1 text encoder and the Wan2.1 VAE are not moved until the PI submits model entries for them and they are reviewed.\n\nMonitoring:\n- minWM camera-return clips: the derived clips stay in the project space on Shaheen III GPUP and are not redistributed, as the Sekai2 licence requires.\n- minWM ar_diffusion_tf: D5+M affiliation (ShengShu / MIN-Lab, Alibaba Wan team); periodic check with the PI on collaboration.\n\nPositive checks passed\nNegative checks passed\n10^27 FLOPS check passed\n\nRecommended for data movement once the checks above are complete."
+      "observations": "CR Ticket Number: IMS0000209\n\n- 1 dataset, 1 source-code artifact, 13 packages with the GH200 container, and 4 model entries reviewed.\n- The minWM camera-return clips (2,663 clips, about 11 GB) were derived by the PI's team from the Sekai2 videos of Shanghai AI Laboratory, with Beijing Institute of Technology and Shanghai Innovation Institute, China. D5+M affiliation. LC 2.5. Sekai2 is for non-commercial research only and does not allow the clips to be redistributed. Sample inspection found content matching the description.\n- The training code is written by the PI's team and bundles open-source code from Wan2.1 (Alibaba) and minWM (ShengShu / MIN-Lab), both from D5 countries.\n- High CVEs in torch 2.8.0, flash-attn 2.8.3 and diffusers 0.31.0, scored Medium after de-risking: the providers are trusted and the CVEs need crafted checkpoints or remote code, which the project does not load. Only the 12 named packages of the 64-package lock file were reviewed.\n- minWM is by ShengShu / MIN-Lab with Tsinghua University-affiliated authors, on Alibaba's Wan2.1 base, China. D5+M affiliation. LC 2.5. Its sample inspection is pending. The team's own checkpoints inherit the non-commercial terms of the Sekai2-derived data.\n- FLOPS estimated at 8.94x10^23 (upper bound), well below the threshold.\n- ftfy 6.3.1, CLIP ViT-L/14-336 (OpenAI) and DINOv2 ViT-B/14 (Meta AI) were added after the PI's reply of 2026-11-30. ftfy cleans the text prompt in the Wan2.1 tokenizer. CLIP and DINOv2 are used only to compute evaluation metrics: inference only, frozen and loaded from local files; the SHA-256 checksums the PI gave match the files published on Hugging Face. No D5+M affiliation and no CVEs. ftfy's repository has had no commits since October 2024 (Provenance 2), and the training data of CLIP and DINOv2 is described in their papers but not released (Training Data Documentation 2).\n- The Wan2.1 text encoder and VAE are named in the form but have no model entries.\n- The PI has confirmed no collaboration with any of the organisations above.",
+      "recommendation": "The PI has confirmed no collaboration with Shanghai AI Laboratory, Beijing Institute of Technology and Shanghai Innovation Institute (Sekai source videos) and with ShengShu / MIN-Lab and Tsinghua University (minWM). Together with the existing confirmation for Alibaba, this also covers the Wan2.1 and minWM code bundled in the training code.\n\nKSL will build the container from trusted sources (PyPI, conda-forge and the PyTorch package index) on an NVIDIA CUDA base image, after reviewing the full lock file. The PI is advised to move to torch 2.10.0 and diffusers 0.38.0, which fix the High CVEs, through a change request. Checkpoints are loaded only from the reviewed weights, which limits the checkpoint-loading CVEs in torch and flash-attn.\n\nBefore movement:\n- Sample inspection of minWM: sample outputs generated with neutral prompts and camera paths.\n- The Wan2.1 text encoder and the Wan2.1 VAE are not moved until the PI submits model entries for them and they are reviewed.\n- CLIP and DINOv2 are moved as the exact files the PI listed, checked against their SHA-256 checksums.\n\nMonitoring:\n- minWM camera-return clips: the derived clips stay in the project space on Shaheen III GPUP and are not redistributed, as the Sekai2 licence requires.\n- minWM ar_diffusion_tf: D5+M affiliation (ShengShu / MIN-Lab, Alibaba Wan team); periodic check with the PI on collaboration.\n\nPositive checks passed\nNegative checks passed\n10^27 FLOPS check passed\n\nRecommended for data movement once the checks above are complete."
     },
     {
       "date": "2026-11-16",
@@ -1928,6 +1928,41 @@
           ]
         },
         {
+          "name": "ftfy 6.3.1",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "ftfy 6.3.1 is a library that fixes broken Unicode in text, used once in the Wan2.1 tokenizer to clean the text prompt, for the video world-model memory milestone requested in IMS0000209. Aligns with the approved topic, Data Science and Engineering.\n\nPI clarification (2026-11-30): ftfy 6.3.1 fixes broken Unicode in text; pure Python, no network access; used once, in Wan2.1's tokenizer, to clean the text prompt. Its only dependency is wcwidth 0.9.4 (MIT)."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "ftfy 6.3.1 is developed and maintained by Robyn Speer, based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/rspeer/python-ftfy. Maintainer: Robyn Speer. Last commit: 2024-10-30. Stars: 4,067. Forks: 133. Commits: 674. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: 1 dependency, wcwidth 0.9.4 (Jeff Quast, https://github.com/jquast/wcwidth), from PyPI. Trivy: no vulnerabilities found in ftfy 6.3.1 or wcwidth 0.9.4."
+            }
+          ]
+        },
+        {
           "name": "Next-Lat minWM training environment (GH200 container image)",
           "checks": [
             {
@@ -2061,6 +2096,98 @@
             }
           ],
           "is_proprietary": true
+        },
+        {
+          "name": "CLIP ViT-L/14-336 (openai/clip-vit-large-patch14-336)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "CLIP ViT-L/14-336 is a 428M-parameter image-text encoder used only to compute evaluation metrics (inference only, frozen, unmodified, loaded from local files) for the video world-model memory milestone requested in IMS0000209. Aligns with the approved topic, Data Science and Engineering.\n\nPI clarification (2026-11-30): CLIP is used only to compute evaluation metrics; inference only, frozen, unmodified, loaded from local files (no downloads). Weights: pytorch_model.bin (1.71 GB), loaded with torch.load(weights_only=True), SHA-256 c6032c2e0caae3dc2d4fba35535fa6307dbb49df59c7e182b1bc4b3329b81801, which matches the file published on Hugging Face."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: https://huggingface.co/openai/clip-vit-large-patch14-336. Downloads last month: 808,985. Owned by OpenAI, based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT (OpenAI CLIP repository, https://github.com/openai/CLIP; the Hugging Face card states no license). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 2,
+              "notes": "Pre-trained on WIT, OpenAI's collection of 400 million image-text pairs from the internet (described in arXiv:2103.00020, not released). Estimated training tokens D \u2248 4.5 \u00d7 10^12 (32 epochs of 400M pairs at about 334 tokens per pair, plus one epoch at 336 px), used as the D term in the 6\u00b7N\u00b7D FLOPS estimation."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "This model has not been fine-tuned on any downstream task, according to the model card."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs: F \u2248 6 \u00d7 4.28 \u00d7 10^8 \u00d7 4.5 \u00d7 10^12 = 1.2 \u00d7 10^22. Delivered FLOPs (GPU-hours \u00d7 peak TFLOPS \u00d7 MFU): 73,728 V100 GPU-hours (12 days on 256 V100, arXiv:2103.00020) \u00d7 125 TFLOPS \u00d7 100% (upper bound; MFU not published) \u2248 3.3 \u00d7 10^22. 10\u00b2\u2077 FLOPS check: passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            }
+          ],
+          "is_proprietary": false
+        },
+        {
+          "name": "DINOv2 ViT-B/14 (facebook/dinov2-base)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "DINOv2 ViT-B/14 is an 86M-parameter self-supervised image encoder used only to compute evaluation metrics (inference only, frozen, unmodified, loaded from local files) for the video world-model memory milestone requested in IMS0000209. Aligns with the approved topic, Data Science and Engineering.\n\nPI clarification (2026-11-30): DINOv2 is used only to compute evaluation metrics; inference only, frozen, unmodified, loaded from local files (no downloads). Weights: model.safetensors (346 MB), SHA-256 d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841, which matches the file published on Hugging Face."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: https://huggingface.co/facebook/dinov2-base. Downloads last month: 3,998,992. Owned by Meta AI, based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 2,
+              "notes": "Pre-trained on LVD-142M, Meta's curated collection of 142 million images (curation pipeline described in arXiv:2304.07193, data not released); ViT-B/14 is distilled from the ViT-g/14 model. Estimated training tokens D \u2248 1.2 \u00d7 10^12 (upper bound: 625k iterations \u00d7 2,048 images \u00d7 about 904 patch tokens per image across the multi-crop views), used as the D term in the 6\u00b7N\u00b7D FLOPS estimation."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "This model has not been fine-tuned on any downstream task, according to the model card."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs: F \u2248 6 \u00d7 8.6 \u00d7 10^7 \u00d7 1.2 \u00d7 10^12 = 6.2 \u00d7 10^20. Delivered FLOPs (GPU-hours \u00d7 peak TFLOPS \u00d7 MFU): not published for the distilled ViT-B/14. 10\u00b2\u2077 FLOPS check: passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            }
+          ],
+          "is_proprietary": false
         }
       ],
       "observations": "",
@@ -2526,6 +2653,10 @@
     },
     {
       "timestamp": "2026-11-18T16:34:40.495339",
+      "action": "resubmission"
+    },
+    {
+      "timestamp": "2026-11-30T14:56:20.710140",
       "action": "resubmission"
     }
   ],
