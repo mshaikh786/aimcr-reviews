@@ -555,6 +555,54 @@
       ],
       "observations": "",
       "recommendation": ""
+    },
+    {
+      "date": "2026-11-30",
+      "category": "datasets_user_files",
+      "artifacts": [
+        {
+          "name": "Susceptibility dataset",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The susceptibility dataset is a new set of synthetic 3D subsurface models generated in-house by the group with StructuralGeo. Each file holds one 96\u00d796\u00d796 volume of magnetic susceptibility values, with the rock types used to build it and its generation settings. It adds training samples for the project's magnetic inversion model.\n\nParts:\n- susceptibility_dataset_0.tar.gz: archive, 1.14 TB, 409,492 files (1.45 TB unpacked)\n- susceptibility_dataset_1.tar.gz: archive, 1.08 TB, 388,138 files (1.37 TB unpacked)\n- susceptibility_dataset_3: 100,000 files (354 GB)\n- susceptibility_dataset_4: 100,000 files (354 GB), moved as provided at the group's request: 83,240 named files and 16,760 hidden files that are complete samples under temporary names\n\nsusceptibility_dataset_2 is not part of the request.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Generated in-house by the research group on Shaheen III CPU.\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No prompts or fine-tuning scripts apply to this dataset."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: the research group (PI George Turkiyyah)\n\nGenerated with: StructuralGeo (https://github.com/eldadHaber/StructuralGeo, MIT), approved software in this review\n\nLocation: Shaheen III CPU, /scratch/okhmakv/\n\nFormat: PyTorch tensor files (.pt), about 3.5 MB each. A sample of 12 files, three from each part, was loaded in safe mode (tensors only, no code): each holds one susceptibility volume, its rock-type labels and generation settings, and nothing else.\n\nSame kind of data as sus_model (Addendum 2), with new samples."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "The dataset is owned by the group and authorized for research purposes only. No license required."
+            }
+          ]
+        }
+      ],
+      "observations": "Change request ticket number: IMS0000254\n\n- 1 new dataset reviewed: the susceptibility dataset, synthetic 3D subsurface models generated in-house with StructuralGeo, in four parts (two archives and two folders, about 2.9 TB). It adds training samples.\n- Same kind of data as sus_model in Addendum 2, with new samples. Some file names are the same as in sus_model but the files differ, so the two must stay in separate folders.\n- susceptibility_dataset_4 holds 83,240 named files and 16,760 hidden files, which are complete samples under temporary names; it is moved as provided, at the group's request.\n- No D5+M affiliation. No prohibited-use indicators.",
+      "recommendation": "No risk identified in the review. The dataset is generated in-house by the group for research use only.\n\nPositive checks passed.\nNegative checks passed.\n10^27 FLOPS check passed.\n\nRecommended for data movement."
     }
   ],
   "monitoring": [],
