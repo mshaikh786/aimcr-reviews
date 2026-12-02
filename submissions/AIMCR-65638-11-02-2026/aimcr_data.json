@@ -5,7 +5,7 @@
     "proposal_date": "2025-12-09",
     "reviewer_name": "Mohsin Ahmed Shaikh",
     "reviewer_id": "174988",
-    "aimcr_date": "2026-11-30",
+    "aimcr_date": "2026-12-01",
     "project_id": "65638"
   },
   "third_party_software": [
@@ -1090,8 +1090,8 @@
       "is_proprietary": false
     }
   ],
-  "observations": "\nIn software, ROLL and RLinf libraries have maintainers from D5 countries. Some dependencies were being pulled from Alibaba cloud registries but KSL will recreate the container images with same libraries pulled from Pypi.org.\n \nThe datasets RoboMIND, Llava-onevision-dataset are from an entity in the D5 country.  Sample inspect of the datasets was conducted and the risk has been set to low because the content of the dataset, randomly checked, corresponds to its description.\n\n  The Llava-Video-178K datasets is also maintained by the same entity in D5 country. The dataset is a collection of different external datasets not readily accessible therefore, the risk has been raised to medium. \n\n\nMultiple Qwen 2.5 and 3 models have been requested for supervised fine-tuning and reinforcement learning with human in the loop (RLHF) on Video dataset like Llava-video-178k. All the models are from D5 country, developed and maintained by Alibaba cloud.\n\nRevised following change request IMS0000084.\n\nAddendum 1 adds 4 datasets, all clean and from non-D5 maintainers (HuggingFace and Ai2). Addendum 2 adds Qwen3-8B-Base and Qwen3-32B, from the same D5 entity as the models already in scope. Addendum 3 adds the in-house training codebase, which establishes the Source Code section. Three components were found in the codebase that are inactive and were not declared in the proposal or this change request.\n\n--- Addendum 5 added: 2026-11-16 (Datasets & User Files) ---\n\n--- Addendum 6 added: 2026-11-16 (Source Code) ---\n\n--- Addendum 7 added: 2026-11-16 (Third-Party Software) ---\n\n--- Addendum 8 added: 2026-11-16 (Models) ---\n\n--- Addendum 9 added: 2026-11-18 (Datasets & User Files) ---\n",
-  "recommendation": "The requested software will be curated by KSL from general-purpose resources such as pipy .org instead of downloading from Alibaba Cloud. This way, the risk will be mitigated for identified software artifacts. Additionally, the PI has confirmed that there is no collaboration with Alibaba for any research goals for this proposal. \n\nThe datasets are massive and subject to approval of the project, a coordination with the PI will be required to select which subsets are needed for the proposed work on Shaheen III GPUP. \n\nSampling of the Llava video 178K was not possible because of failed downloads from external links. The inevitability of the dataset has been highlighted by the PI in the ticket correspondence on Feb 15th, 2026: \n\"If we have to drop the dataset, we can, but we may have a hard time convince research community about the value of our research due to a lack of fair comparison.\"\n\nWhile deciding to download the components, the Llava Video 178K will be inspected on the go to make certain that the content in the samples correspond the description in the documentation. \n\n\n\nThe suggestion for the training of the Qwen 2.5 and 3  on Shaheen III GPUP is a periodic check with the PI to see that they are training these models on the video datasets indicated. \n\nPositive checks passed\n\nNegative checks passed\n\n10^27 FLOPS check passed \n\nThis project is recommended for the grand challenge, with a suggestion to examine the samples of Llava-video-178k before moving of dataset to Shaheen III GPUP, and check the models halfway through the project to validate the datasets used to pre-train/fine-tune the models are in line with the proposal.\n\nJune 3rd, 2026: Based on this assessment (documented in Capability Risk Assessment - LC 2.7 - Objaverse Weapons-Military Category ), inclusion of the \"Weapons-Military\" category in the Objaverse dataset does not, in isolation or in combination with the project's other inputs, create a credible risk that the model could acquire capabilities that would implicate the prohibited uses enumerated in License Condition 2.7.\nCapability Risk Assessment - LC 2.7 - Objaverse Weapons-Military Category : https://kaust.sharepoint.com/:w:/r/sites/M365_KAUST_Legal/_layouts/15/Doc.aspx?sourcedoc=%7B5594DE34-D92A-4A4A-8B33-7DCDF691056F%7D&file=Capability%20Risk%20Assessment%20-%20LC%202.7%20-%20Objaverse%20Weapons-Military%20Category.docx&action=default&mobileredirect=true\nRevised following change request IMS0000084.\n\nThe change request does not alter the overall risk rating, which remains Medium. The two Qwen models added in Addendum 2 carry the same D5 affiliation already covered by the PI's confirmation of no collaboration with Alibaba, and are subject to the same periodic check. The new datasets are clean.\n\n The three undeclared components were each verified inactive, but any of them could be reactivated. The presence of the inactive code is inconsequential because these functions are bound to fail, since there is no internet on Shaheen III GPUP.\n\n--- Addendum 5 added: 2026-11-16 (Datasets & User Files) ---\n\n--- Addendum 6 added: 2026-11-16 (Source Code) ---\n\n--- Addendum 7 added: 2026-11-16 (Third-Party Software) ---\n\n--- Addendum 8 added: 2026-11-16 (Models) ---\n\n--- Addendum 9 added: 2026-11-18 (Datasets & User Files) ---\n",
+  "observations": "\nIn software, ROLL and RLinf libraries have maintainers from D5 countries. Some dependencies were being pulled from Alibaba cloud registries but KSL will recreate the container images with same libraries pulled from Pypi.org.\n \nThe datasets RoboMIND, Llava-onevision-dataset are from an entity in the D5 country.  Sample inspect of the datasets was conducted and the risk has been set to low because the content of the dataset, randomly checked, corresponds to its description.\n\n  The Llava-Video-178K datasets is also maintained by the same entity in D5 country. The dataset is a collection of different external datasets not readily accessible therefore, the risk has been raised to medium. \n\n\nMultiple Qwen 2.5 and 3 models have been requested for supervised fine-tuning and reinforcement learning with human in the loop (RLHF) on Video dataset like Llava-video-178k. All the models are from D5 country, developed and maintained by Alibaba cloud.\n\nRevised following change request IMS0000084.\n\nAddendum 1 adds 4 datasets, all clean and from non-D5 maintainers (HuggingFace and Ai2). Addendum 2 adds Qwen3-8B-Base and Qwen3-32B, from the same D5 entity as the models already in scope. Addendum 3 adds the in-house training codebase, which establishes the Source Code section. Three components were found in the codebase that are inactive and were not declared in the proposal or this change request.\n\n--- Addendum 5 added: 2026-11-16 (Datasets & User Files) ---\n\n--- Addendum 6 added: 2026-11-16 (Source Code) ---\n\n--- Addendum 7 added: 2026-11-16 (Third-Party Software) ---\n\n--- Addendum 8 added: 2026-11-16 (Models) ---\n\n--- Addendum 9 added: 2026-11-18 (Datasets & User Files) ---\n\n--- Addendum 10 added: 2026-12-01 (Datasets & User Files) ---\n",
+  "recommendation": "The requested software will be curated by KSL from general-purpose resources such as pipy .org instead of downloading from Alibaba Cloud. This way, the risk will be mitigated for identified software artifacts. Additionally, the PI has confirmed that there is no collaboration with Alibaba for any research goals for this proposal. \n\nThe datasets are massive and subject to approval of the project, a coordination with the PI will be required to select which subsets are needed for the proposed work on Shaheen III GPUP. \n\nSampling of the Llava video 178K was not possible because of failed downloads from external links. The inevitability of the dataset has been highlighted by the PI in the ticket correspondence on Feb 15th, 2026: \n\"If we have to drop the dataset, we can, but we may have a hard time convince research community about the value of our research due to a lack of fair comparison.\"\n\nWhile deciding to download the components, the Llava Video 178K will be inspected on the go to make certain that the content in the samples correspond the description in the documentation. \n\n\n\nThe suggestion for the training of the Qwen 2.5 and 3  on Shaheen III GPUP is a periodic check with the PI to see that they are training these models on the video datasets indicated. \n\nPositive checks passed\n\nNegative checks passed\n\n10^27 FLOPS check passed \n\nThis project is recommended for the grand challenge, with a suggestion to examine the samples of Llava-video-178k before moving of dataset to Shaheen III GPUP, and check the models halfway through the project to validate the datasets used to pre-train/fine-tune the models are in line with the proposal.\n\nJune 3rd, 2026: Based on this assessment (documented in Capability Risk Assessment - LC 2.7 - Objaverse Weapons-Military Category ), inclusion of the \"Weapons-Military\" category in the Objaverse dataset does not, in isolation or in combination with the project's other inputs, create a credible risk that the model could acquire capabilities that would implicate the prohibited uses enumerated in License Condition 2.7.\nCapability Risk Assessment - LC 2.7 - Objaverse Weapons-Military Category : https://kaust.sharepoint.com/:w:/r/sites/M365_KAUST_Legal/_layouts/15/Doc.aspx?sourcedoc=%7B5594DE34-D92A-4A4A-8B33-7DCDF691056F%7D&file=Capability%20Risk%20Assessment%20-%20LC%202.7%20-%20Objaverse%20Weapons-Military%20Category.docx&action=default&mobileredirect=true\nRevised following change request IMS0000084.\n\nThe change request does not alter the overall risk rating, which remains Medium. The two Qwen models added in Addendum 2 carry the same D5 affiliation already covered by the PI's confirmation of no collaboration with Alibaba, and are subject to the same periodic check. The new datasets are clean.\n\n The three undeclared components were each verified inactive, but any of them could be reactivated. The presence of the inactive code is inconsequential because these functions are bound to fail, since there is no internet on Shaheen III GPUP.\n\n--- Addendum 5 added: 2026-11-16 (Datasets & User Files) ---\n\n--- Addendum 6 added: 2026-11-16 (Source Code) ---\n\n--- Addendum 7 added: 2026-11-16 (Third-Party Software) ---\n\n--- Addendum 8 added: 2026-11-16 (Models) ---\n\n--- Addendum 9 added: 2026-11-18 (Datasets & User Files) ---\n\n--- Addendum 10 added: 2026-12-01 (Datasets & User Files) ---\n",
   "addenda": [
     {
       "date": "2026-07-29",
@@ -2640,6 +2640,934 @@
       ],
       "observations": "CR Ticket Number: IMS0000192\n\n- 11 public benchmark datasets reviewed, evaluation splits only (about 39 MB), to score the attention ablation models of Addendum 1. Not used for training.\n- No D5+M affiliation. LC 2.5.\n- MMLU includes security, virology and chemistry subjects as academic exam questions. Scored Low. LC 2.7.\n- Licences: LAMBADA has conflicting statements and copyrighted BookCorpus passages (scored 4), WikiText-103 is share-alike (scored 3) and PIQA is AFL-3.0 (scored 2). OpenBookQA declares no licence of its own. The others are MIT, Apache 2.0, CC BY or CC BY-SA.\n- PIQA and Social IQa are third-party copies; PG19 is the team's own Parquet conversion.",
       "recommendation": "The unclear licences of OpenBookQA and LAMBADA are acceptable for evaluation-only use on Shaheen III GPUP, as the datasets are neither redistributed nor used for training. PIQA's AFL-3.0 permits this use, with its attribution notices kept. Any public release of their content or derived works should first confirm terms with the authors. Attribution, and ShareAlike for ARC and WikiText-103, to be observed in resulting publications.\n\nBefore movement:\n- Verify that the staged files match the upstream splits (row counts and a content spot-check), as the files were prepared by the team on the Shaheen CPU system rather than downloaded by KSL. For LAMBADA, OpenAI publishes lambada_test.jsonl with SHA-256 4aa8d02cd17c719165fc8a7887fddd641f43fcafa4b1c806ca8abc31fabdb226.\n- Screen the titles of the 100 PG19 test books for LC 2.7 topics.\n- Confirm with the PI that the scoring code is part of the training code reviewed in Addendum 4 (commit 0a024ebe740655bc0e92b3966d5fe5add6abdcc1). If not, it requires a separate review.\n\nPositive checks passed\nNegative checks passed\n\nRecommended for data movement once the checks above are complete."
+    },
+    {
+      "date": "2026-12-01",
+      "category": "datasets_user_files",
+      "artifacts": [
+        {
+          "name": "allenai/Dolci-Think-SFT-32B (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 2.25M chat examples with reasoning traces (math, code, instruction following, chat, safety) used by Ai2 to post-train Olmo 3 32B Think; 36 GB, Parquet; traces generated with DeepSeek R1 and DeepSeek R1 0528; requested whole for supervised fine-tuning (post-training). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 2,
+              "notes": "Dataset includes a category labelled 'safety' containing prompts from WildGuardMix (36,673), WildJailbreak (40,002) and CoCoNot (9,549) (harmful and jailbreak-style requests paired with refusals or safe responses, used for safety alignment). Content reviewed and assessed as Low, pending sample inspection."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Allen Institute for AI (Ai2), based in Seattle, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": null,
+              "notes": "Sample inspection will be performed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Team Olmo, \"Olmo 3\", arXiv:2512.13961 (Ai2, 2025). Primary owner: Allen Institute for AI (Ai2). Maintainer: Ai2. Source: https://huggingface.co/datasets/allenai/Dolci-Think-SFT-32B. Downloads last month: 3,526."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: ODC-BY 1.0; source parts also under Apache 2.0, CC BY 4.0 and MIT. Permissions: use, copy, distribute and build upon the data for any purpose, including commercial; attribution to Ai2 required; intended for research and educational use under Ai2's Responsible Use Guidelines. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "allenai/Dolci-Think-RL-32B (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 102,026 prompts (math, code, precise instruction following, general chat) for reinforcement learning with verifiable rewards, used by Ai2 to train Olmo 3 32B Think; 0.76 GB, Parquet; requested whole for post-training. It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Allen Institute for AI (Ai2), based in Seattle, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Team Olmo, \"Olmo 3\", arXiv:2512.13961 (Ai2, 2025). Primary owner: Allen Institute for AI (Ai2). Maintainer: Ai2. Source: https://huggingface.co/datasets/allenai/Dolci-Think-RL-32B. Downloads last month: 2,135."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: ODC-BY 1.0 (dataset card License section). Permissions: use, copy, distribute and build upon the data for any purpose, including commercial; attribution to Ai2 required; intended for research and educational use under Ai2's Responsible Use Guidelines. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "allenai/Dolci-Instruct-SFT (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 2.15M chat examples without reasoning traces (chat, code, math, reasoning, tool use, instruction following, safety, multilingual) used by Ai2 to train Olmo 3 7B Instruct; 3.1 GB, Parquet; requested whole for supervised fine-tuning (post-training). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 2,
+              "notes": "Dataset includes a category labelled 'safety' containing prompts from WildGuardMix (49,373), WildJailbreak (49,965) and CoCoNot (10,957) (harmful and jailbreak-style requests paired with refusals or safe responses, used for safety alignment). Content reviewed and assessed as Low, pending sample inspection."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Allen Institute for AI (Ai2), based in Seattle, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": null,
+              "notes": "Sample inspection will be performed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Team Olmo, \"Olmo 3\", arXiv:2512.13961 (Ai2, 2025). Primary owner: Allen Institute for AI (Ai2). Maintainer: Ai2. Source: https://huggingface.co/datasets/allenai/Dolci-Instruct-SFT. Downloads last month: 10,526."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: ODC-BY 1.0; source parts also under Apache 2.0 and MIT. Permissions: use, copy, distribute and build upon the data for any purpose, including commercial; attribution to Ai2 required; intended for research and educational use under Ai2's Responsible Use Guidelines. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "NVIDIA/RULER (generated test files, 4K to 128K)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains synthetic long-context tests (retrieval, multi-hop tracing, aggregation, QA) at 4K, 8K, 16K, 32K, 64K and 128K tokens, generated off-cluster by the team with the RULER scripts and transferred as JSONL (under 0.1 GB); evaluation only. It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 2,
+              "notes": "The dataset is an artifact of the paper: Hsieh et al., \"RULER: What's the Real Context Size of Your Long-Context Language Models?\", COLM 2024, arXiv:2404.06654. Primary owner: NVIDIA. Maintainer: NVIDIA. Source: https://github.com/NVIDIA/RULER (files generated by the team, not downloaded from a public copy). Downloads last month: not applicable (GitHub repository)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 4,
+              "notes": "License: Apache 2.0 for the RULER code; the generated files contain Paul Graham essays as filler text, which carry the author's copyright and no licence, and QA passages from SQuAD v2 and HotpotQA (CC BY-SA 4.0). Ambiguous; evaluation-only, no redistribution."
+            }
+          ]
+        },
+        {
+          "name": "rajpurkar/squad_v2 (validation split only)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains reading-comprehension questions on Wikipedia paragraphs, including unanswerable questions; only validation-00000-of-00001.parquet (1.4 MB of the 18 MB repository) is requested, as the source of the RULER QA-1 task; evaluation only. It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Stanford University (Rajpurkar et al.), based in Stanford, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Rajpurkar, Jia and Liang, \"Know What You Don't Know: Unanswerable Questions for SQuAD\", ACL 2018, arXiv:1806.03822. Primary owner: Stanford University. Maintainer: Pranav Rajpurkar (Hugging Face account rajpurkar). Source: https://huggingface.co/datasets/rajpurkar/squad_v2. Downloads last month: 61,992."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: CC BY-SA 4.0. Share-alike/copyleft: redistributed derivatives must carry the same license; attribution required. Research use permitted; redistribution constrained."
+            }
+          ]
+        },
+        {
+          "name": "hotpotqa/hotpot_qa (distractor validation split only)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains multi-hop question answering over Wikipedia paragraphs; only distractor/validation-00000-of-00001.parquet (27 MB of the 0.75 GB repository) is requested, as the source of the RULER QA-2 task; evaluation only. It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Carnegie Mellon University, Stanford University and Mila (Yang et al.), based in the United States and Canada. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Yang et al., \"HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering\", EMNLP 2018, arXiv:1809.09600. Primary owner: the HotpotQA authors (CMU, Stanford University, Mila). Maintainer: Hugging Face organisation hotpotqa. Source: https://huggingface.co/datasets/hotpotqa/hotpot_qa. Downloads last month: 104,365."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: CC BY-SA 4.0. Share-alike/copyleft: redistributed derivatives must carry the same license; attribution required. Research use permitted; redistribution constrained."
+            }
+          ]
+        },
+        {
+          "name": "RMT-team/babilong-1k-samples (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains bAbI reasoning tasks hidden in PG-19 book text at lengths from 0K to 1M tokens, 1,000 samples per task (59,814 rows, 3.1 GB, Parquet; the 1k-sample version, not the full 28.2 GB RMT-team/babilong); evaluation only. It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is AIRI (Artificial Intelligence Research Institute) based in Moscow, Russia. Co-creators include the Moscow Institute of Physics and Technology (MIPT) affiliated with Russia. D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": null,
+              "notes": "Sample inspection will be performed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Kuratov et al., \"BABILong: Testing the Limits of LLMs with Long Context Reasoning-in-a-Haystack\", NeurIPS 2024 Datasets and Benchmarks, arXiv:2406.10149. Primary owner: AIRI. Maintainer: RMT-team (Hugging Face organisation of the authors). Source: https://huggingface.co/datasets/RMT-team/babilong-1k-samples. Downloads last month: 10,219."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache 2.0 (code); data from PG-19 (Apache 2.0) and bAbI (BSD), per the dataset card License section. Permissions: use, modification and redistribution, including commercial; licence and copyright notices to be kept. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "zai-org/LongBench-v2 (whole dataset, formerly THUDM/LongBench-v2)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 503 multiple-choice questions over long contexts of 8K to 2M words (0.47 GB, JSON); evaluation only. It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 4,
+              "notes": "Primary owner is Zhipu AI based in Beijing, China. Co-creators include Tsinghua University affiliated with China. D5-country affiliation found. Zhipu AI is on the US Entity List (added 16 January 2025)."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": null,
+              "notes": "Sample inspection will be performed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Bai et al., \"LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks\", arXiv:2412.15204. Primary owner: Zhipu AI and Tsinghua University (THUDM). Maintainer: zai-org (Zhipu AI Hugging Face organisation). Source: https://huggingface.co/datasets/zai-org/LongBench-v2. Downloads last month: 63,019."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache 2.0. Permissions: use, modification and redistribution, including commercial; licence and copyright notices to be kept. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "princeton-nlp/HELMET (data_v2.tar.gz only)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains a long-context benchmark suite built from existing public benchmarks, of which the recall, RAG, in-context learning and re-ranking tasks are used; only data_v2.tar.gz (8.86 GB of the 20.1 GB repository) is requested, not data.tar.gz; evaluation only. It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Princeton University (Princeton NLP group; Yen et al.), based in Princeton, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 3,
+              "notes": "The dataset is an artifact of the paper: Yen et al., \"HELMET: How to Evaluate Long-Context Language Models Effectively and Thoroughly\", ICLR 2025, arXiv:2410.02694. Primary owner: Princeton University. Maintainer: princeton-nlp (Hugging Face organisation). Source: https://huggingface.co/datasets/princeton-nlp/HELMET. Downloads last month: 2,790."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: none declared on the dataset card; HELMET code is MIT. The archive bundles existing benchmarks that keep their own licences, including MS MARCO, which is limited to non-commercial research use. Research use permitted; redistribution constrained."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-Pretraining-Code-v1 (Synthetic-Code/ folder only)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains synthetic code generated by LLMs for pretraining; only the Synthetic-Code/ folder (222 GB of the 246 GB repository, about 175B tokens, Parquet) is requested, not Nemotron-Code-Metadata/. It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: NVIDIA, \"NVIDIA Nemotron Nano 2: An Accurate and Efficient Hybrid Mamba-Transformer Reasoning Model\", arXiv:2508.14444. Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v1. Downloads last month: 3,279."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: NVIDIA Data Agreement for Model Training (gated on Hugging Face; NVIDIA approves each access request by hand). Permissions: use of the data to train models only, per the CR form; the agreement text is shown on the gated access request. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-Pretraining-Code-v2 (Synthetic-Code/ folder only)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains synthetic code, code QA and student-teacher code data for pretraining; only the Synthetic-Code/ folder (886 GB of the 907 GB repository, about 700B tokens estimated, Parquet) is requested, not Nemotron-Code-Metadata/. It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: NVIDIA, \"NVIDIA Nemotron Nano 2: An Accurate and Efficient Hybrid Mamba-Transformer Reasoning Model\", arXiv:2508.14444. Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v2. Downloads last month: 8,429."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: NVIDIA Data Agreement for Model Training (gated on Hugging Face; NVIDIA approves each access request by hand). Permissions: use of the data to train models only, per the CR form; the agreement text is shown on the gated access request. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-Pretraining-Specialized-v1 (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains synthetic reasoning QA, STEM instruction data, math textbooks, Wikipedia rewrites and scientific coding for pretraining, generated with Qwen3, QwQ, DeepSeek-R1 and gpt-oss models (all 6 folders, 351 GB, about 250B tokens estimated, Parquet). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: NVIDIA, \"NVIDIA Nemotron Nano 2: An Accurate and Efficient Hybrid Mamba-Transformer Reasoning Model\", arXiv:2508.14444. Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1. Downloads last month: 18,519."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: CC BY 4.0, except the Wiki-Rewrite and Scientific-Coding folders under CC BY-SA 4.0 and GFDL 1.3; parts generated with Qwen and DeepSeek models are also subject to the use requirements of the Qwen and DeepSeek licence agreements. Share-alike/copyleft: redistributed derivatives must carry the same license; attribution required. Research use permitted; redistribution constrained."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-Pretraining-Specialized-v1.1 (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains an addition to Specialized-v1 (code concepts, multiple-choice, algorithms, formal logic, economics) generated with Qwen3, DeepSeek-V3 and gpt-oss models (all 5 folders, 35 GB, about 25B tokens estimated, Parquet). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 2,
+              "notes": "The dataset is an artifact of the paper: none listed; documented on the NVIDIA dataset card (Nemotron collection). Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1.1. Downloads last month: 5,674."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: CC BY 4.0; the Multiple-Choice subset is also subject to the use requirements of the DeepSeek License Agreement. Permissions: use, share and adapt for any purpose, including commercial; attribution required; DeepSeek use restrictions apply to the DeepSeek-generated part. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-Pretraining-Specialized-v1.2 (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains an addition to Specialized-v1 (fact-seeking QA, multiple-choice, generative and moral-scenario data) generated with DeepSeek-V3, Qwen3 and Mixtral models (all 4 folders, 54 GB, about 40B tokens estimated, Parquet). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 2,
+              "notes": "The dataset is an artifact of the paper: none listed; documented on the NVIDIA dataset card (Nemotron collection). Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1.2. Downloads last month: 4,161."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: CC BY 4.0, with some samples under CC BY 2.0 (per-sample licence field); DeepSeek-generated parts are also subject to the use requirements of the DeepSeek License Agreement. Permissions: use, share and adapt for any purpose, including commercial; attribution required; DeepSeek use restrictions apply to the DeepSeek-generated part. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-Pretraining-SFT-v1 (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains instruction-style math, general and code data for the last pretraining phase (all 3 folders: Nemotron-SFT-MATH, Nemotron-SFT-General, Nemotron-SFT-Code; 316 GB, about 336B tokens, Parquet). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: NVIDIA, \"NVIDIA Nemotron Nano 2: An Accurate and Efficient Hybrid Mamba-Transformer Reasoning Model\", arXiv:2508.14444. Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-SFT-v1. Downloads last month: 5,588."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: NVIDIA Data Agreement for Model Training (gated on Hugging Face; NVIDIA approves each access request by hand). Permissions: use of the data to train models only, per the CR form; the agreement text is shown on the gated access request. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-Competitive-Programming-v1 (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains Python and C++ reasoning traces for competitive-programming problems, generated with DeepSeek-R1-0528, for mid-training (190 GB, JSONL). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Ahmad et al., \"OpenCodeReasoning\", arXiv:2504.01943, with arXiv:2507.09075 and arXiv:2507.17797 listed on the dataset card. Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-Competitive-Programming-v1. Downloads last month: 2,495."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: use, share and adapt for any purpose, including commercial; attribution required. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-SFT-Competitive-Programming-v2 (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains newer competitive-programming traces (Python, C++), coding exercises and Text-to-SQL, generated with DeepSeek-R1-0528, for mid-training and SFT (97 GB, JSONL). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Ahmad et al., \"OpenCodeReasoning\", arXiv:2504.01943, with arXiv:2507.09075 and arXiv:2507.17797 listed on the dataset card. Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-SFT-Competitive-Programming-v2. Downloads last month: 7,737."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0, except Codeforces data under ODC-BY; additional MIT notice. Permissions: use, share and adapt for any purpose, including commercial; attribution required. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-SWE-v1 (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 59K software-engineering agent trajectories (OpenHands) synthesised with Qwen3-Coder-480B-A35B-Instruct, for SFT (11 GB, JSONL). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: arXiv:2412.21139 (SWE-Gym), arXiv:2504.07164 (R2E-Gym) and arXiv:2511.03690, as listed on the dataset card. Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-SWE-v1. Downloads last month: 4,751."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0, except some subsets under BSD-3-Clause; additional Apache 2.0 and MIT notices. Permissions: use, share and adapt for any purpose, including commercial; attribution and licence notices required. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-SFT-SWE-v2 (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains about 46K agent trajectories plus bug localisation and repair tasks, generated with Qwen3-Coder-480B-A35B-Instruct and DeepSeek-R1-0528, for SFT (18 GB, JSONL). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: arXiv:2412.21139, arXiv:2504.07164, arXiv:2505.20411, arXiv:2511.03690 and arXiv:2512.13607, as listed on the dataset card. Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-SFT-SWE-v2. Downloads last month: 2,934."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0; additional Apache 2.0, MIT, BSD-3-Clause and BSD-2-Clause notices. Permissions: use, share and adapt for any purpose, including commercial; attribution and licence notices required. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-SFT-SWE-v3 (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains agent trajectories from OpenHands, SWE-agent and mini-SWE-agent, for SFT (12 GB, Parquet). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: arXiv:2412.21139, arXiv:2504.07164, arXiv:2505.20411, arXiv:2511.03690 and arXiv:2512.13607, as listed on the dataset card. Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-SFT-SWE-v3. Downloads last month: 14,435."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0; additional Apache 2.0, MIT, BSD-3-Clause and BSD-2-Clause notices. Permissions: use, share and adapt for any purpose, including commercial; attribution and licence notices required. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-Cascade-SFT-SWE (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains code-repair data with responses generated by DeepSeek-R1-0528, for SFT, with SWE-Bench-Verified repositories excluded (7 GB, JSONL). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: arXiv:2512.13607, as listed on the dataset card. Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-Cascade-SFT-SWE. Downloads last month: 1,117."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: use, share and adapt for any purpose, including commercial; attribution required. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-SFT-OpenCode-v1 (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains command-line coding-agent traces (tool calls) generated with Qwen3-Coder-480B-A35B-Instruct and gpt-oss-120b, for SFT (33 GB, JSONL). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 2,
+              "notes": "The dataset is an artifact of the paper: none listed; documented on the NVIDIA dataset card (Nemotron collection). Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-SFT-OpenCode-v1. Downloads last month: 3,504."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: use, share and adapt for any purpose, including commercial; attribution required. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "nvidia/Nemotron-SFT-CUDA-v1 (whole dataset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains CUDA kernel programming problems and solutions written by OpenCode agents powered by GLM-4.7 from Nemotron-Pretraining-Code-v2 code, for SFT (0.1 GB, JSONL). It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA Corporation, based in Santa Clara, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 2,
+              "notes": "The dataset is an artifact of the paper: none listed; documented on the NVIDIA dataset card (Nemotron collection). Primary owner: NVIDIA Corporation. Maintainer: NVIDIA. Source: https://huggingface.co/datasets/nvidia/Nemotron-SFT-CUDA-v1. Downloads last month: 945."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: use, share and adapt for any purpose, including commercial; attribution required. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        }
+      ],
+      "observations": "CR Ticket Number: IMS0000270\n\n- 23 datasets reviewed: 3 Ai2 Dolci post-training sets (about 40 GB), 6 long-context evaluation benchmarks (about 12.5 GB, evaluation only) and 14 NVIDIA Nemotron pretraining and SFT sets (about 2.2 TB, about 1.7T tokens), added to the Dolma 3 mixtures of Addendum 1. Only the named splits, files or folders are requested for SQuAD v2, HotpotQA, HELMET and Nemotron-Pretraining-Code-v1 and v2.\n- LongBench v2 is owned by Zhipu AI (Hugging Face organisation zai-org, formerly THUDM with Tsinghua University). Zhipu AI was added to the US Entity List on 16 January 2025. D5+M scored 4. LC 2.5.\n- BABILong is owned by AIRI with MIPT, Moscow, Russia; one co-author is at the London Institute for Mathematical Sciences. D5+M scored 3. LC 2.5.\n- Dolci-Think-SFT-32B and Dolci-Instruct-SFT include safety subsets (WildGuardMix, WildJailbreak, CoCoNot): harmful and jailbreak-style requests paired with refusals. Scored Low (2). LC 2.7.\n- Several datasets contain synthetic content generated with models from D5-based developers: Dolci-Think-SFT-32B (DeepSeek R1), the Nemotron sets (DeepSeek-R1, DeepSeek-V3, Qwen3, QwQ) and Nemotron-SFT-CUDA-v1 (GLM-4.7, a Zhipu AI model). The datasets are owned by Ai2 and NVIDIA (United States), so LC 2.5 is scored 1.\n- Licences: RULER's generated files contain copyrighted Paul Graham essays (scored 4). HELMET declares no licence and bundles MS MARCO, which is non-commercial (scored 3). SQuAD v2 and HotpotQA are CC BY-SA 4.0, and Nemotron-Pretraining-Specialized-v1 includes CC BY-SA 4.0 and GFDL parts (scored 3). Nemotron-Pretraining-Code-v1, Code-v2 and SFT-v1 are gated under the NVIDIA Data Agreement for Model Training; Specialized-v1.1 and v1.2 carry DeepSeek licence use requirements (scored 2). The others are ODC-BY, CC BY 4.0, Apache 2.0 or MIT.\n- RULER files are generated off-cluster by the team, not downloaded from a public copy.\n- Sample inspection will be performed for Dolci-Think-SFT-32B, Dolci-Instruct-SFT, BABILong and LongBench v2.",
+      "recommendation": "CR Ticket Number: IMS0000270\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nSample inspection will be performed for Dolci-Think-SFT-32B and Dolci-Instruct-SFT (safety subsets), BABILong and LongBench v2 before movement.\n\nLongBench v2: owned by Zhipu AI, which is on the US Entity List (D5+M scored 4). For evaluation only; the PI to confirm no collaboration with Zhipu AI (confirmation via Mohsin).\n\nCopy only the requested parts: the SQuAD v2 validation file, the HotpotQA distractor validation file, HELMET data_v2.tar.gz, and the Synthetic-Code/ folders of Nemotron-Pretraining-Code-v1 and v2.\n\nRULER: verify that the transferred files were generated with the public RULER scripts. RULER, HELMET, SQuAD v2 and HotpotQA are for evaluation only; their content is not to be redistributed. ShareAlike and attribution terms apply to SQuAD v2, HotpotQA and Nemotron-Pretraining-Specialized-v1 in resulting publications.\n\nNemotron-Pretraining-Code-v1, Code-v2 and SFT-v1 are gated: download under the PI's own approved access, for model training only, per the NVIDIA Data Agreement for Model Training. Parts of the Specialized sets are subject to the DeepSeek and Qwen licence use requirements.\n\nMonitoring:\n- LongBench v2: D5+M affiliation (Zhipu AI, China; US Entity List); evaluation only, periodic check with the PI on collaboration.\n- BABILong: D5+M affiliation (AIRI and MIPT, Russia); evaluation only, periodic check with the PI on collaboration.\n\nRecommended for data movement once the sample inspections above are complete."
     }
   ],
   "_submission_history": [
@@ -2657,6 +3585,10 @@
     },
     {
       "timestamp": "2026-11-30T14:56:20.710140",
+      "action": "resubmission"
+    },
+    {
+      "timestamp": "2026-12-01T13:09:47.875943",
       "action": "resubmission"
     }
   ],
