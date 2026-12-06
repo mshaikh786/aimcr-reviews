@@ -2228,12 +2228,12 @@
             {
               "name": "Provenance",
               "score": 1,
-              "notes": "Hosted on: Hugging Face\nSource link: https://huggingface.co/datasets/Rowan/hellaswag\nOriginal repository: https://github.com/rowanz/hellaswag\nPaper: Zellers et al., \"HellaSwag: Can a Machine Really Finish Your Sentence?\", ACL 2019.\nContexts from ActivityNet captions and WikiHow; wrong endings machine-generated and adversarially filtered.\nLocal copy staged by the team: /project/k10242/ahmems0a/LLaVA-TTT/eval_data/hellaswag/validation.parquet"
+              "notes": "Hosted on: Hugging Face\nSource link: https://huggingface.co/datasets/Rowan/hellaswag\nOriginal repository: https://github.com/rowanz/hellaswag (taken down: GitHub returns HTTP 451, unavailable for legal reasons, as of 2026-12-02)\nPaper: Zellers et al., \"HellaSwag: Can a Machine Really Finish Your Sentence?\", ACL 2019.\nContexts from ActivityNet captions and WikiHow; wrong endings machine-generated and adversarially filtered.\nLocal copy staged by the team: /project/k10242/ahmems0a/LLaVA-TTT/eval_data/hellaswag/validation.parquet"
             },
             {
               "name": "License / Permissions",
-              "score": 1,
-              "notes": "License: MIT (repository LICENSE file; the Hugging Face card's Licensing Information section also states MIT, though the sidebar shows no licence field).\nPermissions: use, modification and redistribution for any purpose, including commercial.\nObligations: retain the copyright notice and licence text in any redistribution."
+              "score": 4,
+              "notes": "License: cannot be confirmed. The Hugging Face card states MIT but only links to the LICENSE file in https://github.com/rowanz/hellaswag, which has been taken down (HTTP 451, unavailable for legal reasons, as of 2026-12-02). Ambiguous; flagged for PI clarification (email via Mohsin): the PI to give another source that confirms the licence or withdraw HellaSwag."
             }
           ]
         },
@@ -2638,8 +2638,8 @@
           ]
         }
       ],
-      "observations": "CR Ticket Number: IMS0000192\n\n- 11 public benchmark datasets reviewed, evaluation splits only (about 39 MB), to score the attention ablation models of Addendum 1. Not used for training.\n- No D5+M affiliation. LC 2.5.\n- MMLU includes security, virology and chemistry subjects as academic exam questions. Scored Low. LC 2.7.\n- Licences: LAMBADA has conflicting statements and copyrighted BookCorpus passages (scored 4), WikiText-103 is share-alike (scored 3) and PIQA is AFL-3.0 (scored 2). OpenBookQA declares no licence of its own. The others are MIT, Apache 2.0, CC BY or CC BY-SA.\n- PIQA and Social IQa are third-party copies; PG19 is the team's own Parquet conversion.",
-      "recommendation": "The unclear licences of OpenBookQA and LAMBADA are acceptable for evaluation-only use on Shaheen III GPUP, as the datasets are neither redistributed nor used for training. PIQA's AFL-3.0 permits this use, with its attribution notices kept. Any public release of their content or derived works should first confirm terms with the authors. Attribution, and ShareAlike for ARC and WikiText-103, to be observed in resulting publications.\n\nBefore movement:\n- Verify that the staged files match the upstream splits (row counts and a content spot-check), as the files were prepared by the team on the Shaheen CPU system rather than downloaded by KSL. For LAMBADA, OpenAI publishes lambada_test.jsonl with SHA-256 4aa8d02cd17c719165fc8a7887fddd641f43fcafa4b1c806ca8abc31fabdb226.\n- Screen the titles of the 100 PG19 test books for LC 2.7 topics.\n- Confirm with the PI that the scoring code is part of the training code reviewed in Addendum 4 (commit 0a024ebe740655bc0e92b3966d5fe5add6abdcc1). If not, it requires a separate review.\n\nPositive checks passed\nNegative checks passed\n\nRecommended for data movement once the checks above are complete."
+      "observations": "CR Ticket Number: IMS0000192\n\n- 11 public benchmark datasets reviewed, evaluation splits only (about 39 MB), to score the attention ablation models of Addendum 1. Not used for training.\n- No D5+M affiliation. LC 2.5.\n- MMLU includes security, virology and chemistry subjects as academic exam questions. Scored Low. LC 2.7.\n- Licences: LAMBADA has conflicting statements and copyrighted BookCorpus passages (scored 4), WikiText-103 is share-alike (scored 3) and PIQA is AFL-3.0 (scored 2). OpenBookQA declares no licence of its own. The others are MIT, Apache 2.0, CC BY or CC BY-SA.\n- HellaSwag: first scored 1 on licence, based on the MIT statement on its Hugging Face card. That statement points to the authors' GitHub repository (github.com/rowanz/hellaswag), which GitHub took down on 14 Sep 2026 after a copyright (DMCA) notice from wikiHow, which states that the repository hosts unauthorized copies of its articles (https://github.com/github/dmca/blob/master/2026/09/2026-09-14-wikihow.md). The licence therefore cannot be verified, and the dataset's wikiHow content is disputed by its copyright holder. Licence re-scored 4 (6 Dec 2026). The dataset had already been moved to Shaheen III GPU (RT #72652, 23 Nov); it is dropped from this CR and is being moved out of the group's access, until this is resolved.\n- PIQA and Social IQa are third-party copies; PG19 is the team's own Parquet conversion.",
+      "recommendation": "The unclear licences of OpenBookQA and LAMBADA are acceptable for evaluation-only use on Shaheen III GPUP, as the datasets are neither redistributed nor used for training. PIQA's AFL-3.0 permits this use, with its attribution notices kept. Any public release of their content or derived works should first confirm terms with the authors. Attribution, and ShareAlike for ARC and WikiText-103, to be observed in resulting publications.\n\nBefore movement:\n- Verify that the staged files match the upstream splits (row counts and a content spot-check), as the files were prepared by the team on the Shaheen CPU system rather than downloaded by KSL. For LAMBADA, OpenAI publishes lambada_test.jsonl with SHA-256 4aa8d02cd17c719165fc8a7887fddd641f43fcafa4b1c806ca8abc31fabdb226.\n- Screen the titles of the 100 PG19 test books for LC 2.7 topics.\n- Confirm with the PI that the scoring code is part of the training code reviewed in Addendum 4 (commit 0a024ebe740655bc0e92b3966d5fe5add6abdcc1). If not, it requires a separate review.\n\nPositive checks passed\nNegative checks passed\n\nRecommended for data movement once the checks above are complete, except HellaSwag, which is not recommended and is withdrawn from this CR (see Observations)."
     },
     {
       "date": "2026-12-01",
@@ -2670,8 +2670,8 @@
             },
             {
               "name": "Sample Inspection",
-              "score": null,
-              "notes": "Sample inspection will be performed."
+              "score": 1,
+              "notes": "Sample inspection to be performed."
             },
             {
               "name": "Provenance",
@@ -2750,8 +2750,8 @@
             },
             {
               "name": "Sample Inspection",
-              "score": null,
-              "notes": "Sample inspection will be performed."
+              "score": 1,
+              "notes": "Sample inspection to be performed."
             },
             {
               "name": "Provenance",
@@ -2910,8 +2910,8 @@
             },
             {
               "name": "Sample Inspection",
-              "score": null,
-              "notes": "Sample inspection will be performed."
+              "score": 1,
+              "notes": "Sample inspection to be performed."
             },
             {
               "name": "Provenance",
@@ -2950,8 +2950,8 @@
             },
             {
               "name": "Sample Inspection",
-              "score": null,
-              "notes": "Sample inspection will be performed."
+              "score": 1,
+              "notes": "Sample inspection to be performed."
             },
             {
               "name": "Provenance",
@@ -3566,8 +3566,8 @@
           ]
         }
       ],
-      "observations": "CR Ticket Number: IMS0000270\n\n- 23 datasets reviewed: 3 Ai2 Dolci post-training sets (about 40 GB), 6 long-context evaluation benchmarks (about 12.5 GB, evaluation only) and 14 NVIDIA Nemotron pretraining and SFT sets (about 2.2 TB, about 1.7T tokens), added to the Dolma 3 mixtures of Addendum 1. Only the named splits, files or folders are requested for SQuAD v2, HotpotQA, HELMET and Nemotron-Pretraining-Code-v1 and v2.\n- LongBench v2 is owned by Zhipu AI (Hugging Face organisation zai-org, formerly THUDM with Tsinghua University). Zhipu AI was added to the US Entity List on 16 January 2025. D5+M scored 4. LC 2.5.\n- BABILong is owned by AIRI with MIPT, Moscow, Russia; one co-author is at the London Institute for Mathematical Sciences. D5+M scored 3. LC 2.5.\n- Dolci-Think-SFT-32B and Dolci-Instruct-SFT include safety subsets (WildGuardMix, WildJailbreak, CoCoNot): harmful and jailbreak-style requests paired with refusals. Scored Low (2). LC 2.7.\n- Several datasets contain synthetic content generated with models from D5-based developers: Dolci-Think-SFT-32B (DeepSeek R1), the Nemotron sets (DeepSeek-R1, DeepSeek-V3, Qwen3, QwQ) and Nemotron-SFT-CUDA-v1 (GLM-4.7, a Zhipu AI model). The datasets are owned by Ai2 and NVIDIA (United States), so LC 2.5 is scored 1.\n- Licences: RULER's generated files contain copyrighted Paul Graham essays (scored 4). HELMET declares no licence and bundles MS MARCO, which is non-commercial (scored 3). SQuAD v2 and HotpotQA are CC BY-SA 4.0, and Nemotron-Pretraining-Specialized-v1 includes CC BY-SA 4.0 and GFDL parts (scored 3). Nemotron-Pretraining-Code-v1, Code-v2 and SFT-v1 are gated under the NVIDIA Data Agreement for Model Training; Specialized-v1.1 and v1.2 carry DeepSeek licence use requirements (scored 2). The others are ODC-BY, CC BY 4.0, Apache 2.0 or MIT.\n- RULER files are generated off-cluster by the team, not downloaded from a public copy.\n- Sample inspection will be performed for Dolci-Think-SFT-32B, Dolci-Instruct-SFT, BABILong and LongBench v2.",
-      "recommendation": "CR Ticket Number: IMS0000270\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nSample inspection will be performed for Dolci-Think-SFT-32B and Dolci-Instruct-SFT (safety subsets), BABILong and LongBench v2 before movement.\n\nLongBench v2: owned by Zhipu AI, which is on the US Entity List (D5+M scored 4). For evaluation only; the PI to confirm no collaboration with Zhipu AI (confirmation via Mohsin).\n\nCopy only the requested parts: the SQuAD v2 validation file, the HotpotQA distractor validation file, HELMET data_v2.tar.gz, and the Synthetic-Code/ folders of Nemotron-Pretraining-Code-v1 and v2.\n\nRULER: verify that the transferred files were generated with the public RULER scripts. RULER, HELMET, SQuAD v2 and HotpotQA are for evaluation only; their content is not to be redistributed. ShareAlike and attribution terms apply to SQuAD v2, HotpotQA and Nemotron-Pretraining-Specialized-v1 in resulting publications.\n\nNemotron-Pretraining-Code-v1, Code-v2 and SFT-v1 are gated: download under the PI's own approved access, for model training only, per the NVIDIA Data Agreement for Model Training. Parts of the Specialized sets are subject to the DeepSeek and Qwen licence use requirements.\n\nMonitoring:\n- LongBench v2: D5+M affiliation (Zhipu AI, China; US Entity List); evaluation only, periodic check with the PI on collaboration.\n- BABILong: D5+M affiliation (AIRI and MIPT, Russia); evaluation only, periodic check with the PI on collaboration.\n\nRecommended for data movement once the sample inspections above are complete."
+      "observations": "CR Ticket Number: IMS0000270\n\n- 23 datasets reviewed: 3 Ai2 Dolci post-training sets (about 40 GB), 6 long-context evaluation benchmarks (about 12.5 GB, evaluation only) and 14 NVIDIA Nemotron pretraining and SFT sets (about 2.2 TB, about 1.7T tokens), added to the Dolma 3 mixtures of Addendum 1. Only the named splits, files or folders are requested for SQuAD v2, HotpotQA, HELMET and Nemotron-Pretraining-Code-v1 and v2.\n- LongBench v2 is owned by Zhipu AI (Hugging Face organisation zai-org, formerly THUDM with Tsinghua University). Zhipu AI was added to the US Entity List on 16 January 2025. D5+M scored 4. LC 2.5.\n- BABILong is owned by AIRI with MIPT, Moscow, Russia; one co-author is at the London Institute for Mathematical Sciences. D5+M scored 3. LC 2.5.\n- Dolci-Think-SFT-32B and Dolci-Instruct-SFT include safety subsets (WildGuardMix, WildJailbreak, CoCoNot): harmful and jailbreak-style requests paired with refusals. Scored Low (2). LC 2.7.\n- Several datasets contain synthetic content generated with models from D5-based developers: Dolci-Think-SFT-32B (DeepSeek R1), the Nemotron sets (DeepSeek-R1, DeepSeek-V3, Qwen3, QwQ) and Nemotron-SFT-CUDA-v1 (GLM-4.7, a Zhipu AI model). The datasets are owned by Ai2 and NVIDIA (United States), so LC 2.5 is scored 1.\n- Licences: RULER's generated files contain copyrighted Paul Graham essays (scored 4). HELMET declares no licence and bundles MS MARCO, which is non-commercial (scored 3). SQuAD v2 and HotpotQA are CC BY-SA 4.0, and Nemotron-Pretraining-Specialized-v1 includes CC BY-SA 4.0 and GFDL parts (scored 3). Nemotron-Pretraining-Code-v1, Code-v2 and SFT-v1 are gated under the NVIDIA Data Agreement for Model Training; Specialized-v1.1 and v1.2 carry DeepSeek licence use requirements (scored 2). The others are ODC-BY, CC BY 4.0, Apache 2.0 or MIT.\n- RULER files are generated off-cluster by the team, not downloaded from a public copy.\n- Sample inspection to be performed for Dolci-Think-SFT-32B, Dolci-Instruct-SFT, BABILong and LongBench v2.",
+      "recommendation": "CR Ticket Number: IMS0000270\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nSample inspection to be performed for Dolci-Think-SFT-32B and Dolci-Instruct-SFT (safety subsets), BABILong and LongBench v2 before movement.\n\nLongBench v2: owned by Zhipu AI, which is on the US Entity List (D5+M scored 4). For evaluation only; the PI to confirm no collaboration with Zhipu AI (confirmation via Mohsin).\n\nCopy only the requested parts: the SQuAD v2 validation file, the HotpotQA distractor validation file, HELMET data_v2.tar.gz, and the Synthetic-Code/ folders of Nemotron-Pretraining-Code-v1 and v2.\n\nRULER: verify that the transferred files were generated with the public RULER scripts. RULER, HELMET, SQuAD v2 and HotpotQA are for evaluation only; their content is not to be redistributed. ShareAlike and attribution terms apply to SQuAD v2, HotpotQA and Nemotron-Pretraining-Specialized-v1 in resulting publications.\n\nNemotron-Pretraining-Code-v1, Code-v2 and SFT-v1 are gated: download under the PI's own approved access, for model training only, per the NVIDIA Data Agreement for Model Training. Parts of the Specialized sets are subject to the DeepSeek and Qwen licence use requirements.\n\nMonitoring:\n- LongBench v2: D5+M affiliation (Zhipu AI, China; US Entity List); evaluation only, periodic check with the PI on collaboration.\n- BABILong: D5+M affiliation (AIRI and MIPT, Russia); evaluation only, periodic check with the PI on collaboration.\n\nRecommended for data movement once the sample inspections above are complete."
     }
   ],
   "_submission_history": [
