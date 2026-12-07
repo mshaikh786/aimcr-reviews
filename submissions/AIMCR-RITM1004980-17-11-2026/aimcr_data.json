@@ -3,8 +3,8 @@
     "proposal_title": "Soccer Video Understanding Foundational Model",
     "principal_investigator": "Bernard Ghanem",
     "proposal_date": "2026-10-28",
-    "reviewer_name": "",
-    "reviewer_id": "",
+    "reviewer_name": "Adil Salhi",
+    "reviewer_id": "132961",
     "aimcr_date": "2026-12-06",
     "project_id": "RITM1004980"
   },
@@ -15,7 +15,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "accelerate is a library for running PyTorch training across distributed hardware configurations. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+          "notes": "accelerate is a library for running PyTorch training across distributed hardware configurations. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -50,7 +50,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "albumentations is a library for image augmentation in deep learning and computer vision. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "albumentations is a library for image augmentation in deep learning and computer vision. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -85,7 +85,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "decord2 is a video loader and decoder (aarch64-compatible fork of dmlc/decord), used by qwen-vl-utils and SoccerMaster video captioning. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "decord2 is a video loader and decoder (aarch64-compatible fork of dmlc/decord), used by qwen-vl-utils and SoccerMaster video captioning. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -95,12 +95,12 @@
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
-          "notes": "decord2 is developed and maintained by Johnny N\u00fa\u00f1ez (NVIDIA, University of Barcelona), based in Spain. No D5+M affiliation found."
+          "notes": "decord2 is developed and maintained by Johnny Núñez (NVIDIA, University of Barcelona), based in Spain. No D5+M affiliation found."
         },
         {
           "name": "Source / Provenance",
           "score": 2,
-          "notes": "Source: https://github.com/johnnynunez/decord2. Maintainer: Johnny N\u00fa\u00f1ez (NVIDIA, University of Barcelona). Last commit: 2026-10-12. Stars: 69. Forks: 10. Commits: 440. Activity health: Active."
+          "notes": "Source: https://github.com/johnnynunez/decord2. Maintainer: Johnny Núñez (NVIDIA, University of Barcelona). Last commit: 2026-10-12. Stars: 69. Forks: 10. Commits: 440. Activity health: Active."
         },
         {
           "name": "License / Permissions",
@@ -120,7 +120,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "easyocr is a library for optical character recognition (OCR). It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "easyocr is a library for optical character recognition (OCR). It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -155,7 +155,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "einops is a library for tensor rearrangement operations. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "einops is a library for tensor rearrangement operations. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -190,7 +190,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "filterpy is a Kalman filtering and optimal estimation library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "filterpy is a Kalman filtering and optimal estimation library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -225,7 +225,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "flash_attn is a library of fast, memory-efficient exact attention CUDA kernels, used by the Qwen2.5-VL jersey-number and role modules. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "flash_attn is a library of fast, memory-efficient exact attention CUDA kernels, used by the Qwen2.5-VL jersey-number and role modules. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -295,7 +295,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "huggingface_hub is a client library for downloading and publishing models and datasets on the Hugging Face Hub. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "huggingface_hub is a client library for downloading and publishing models and datasets on the Hugging Face Hub. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -330,7 +330,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "hydra-core is a framework for configuring complex applications. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "hydra-core is a framework for configuring complex applications. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -365,7 +365,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "iopath is a library providing I/O abstraction. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "iopath is a library providing I/O abstraction. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -400,7 +400,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "kornia is a differentiable computer vision library for PyTorch. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "kornia is a differentiable computer vision library for PyTorch. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -435,7 +435,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "lap is a linear assignment problem solver (LAPJV/LAPMOD). It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "lap is a linear assignment problem solver (LAPJV/LAPMOD). It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -470,7 +470,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "lightning is a deep learning training framework for PyTorch. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "lightning is a deep learning training framework for PyTorch. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -505,7 +505,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "lsq-ellipse is a least-squares ellipse fitting library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "lsq-ellipse is a least-squares ellipse fitting library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -540,7 +540,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "matplotlib is a Python plotting library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "matplotlib is a Python plotting library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -575,7 +575,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "MultiScaleDeformableAttention is a custom CUDA operator for multi-scale deformable attention, used by the SoccerMaster detection heads. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "MultiScaleDeformableAttention is a custom CUDA operator for multi-scale deformable attention, used by the SoccerMaster detection heads. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -602,7 +602,14 @@
           "score": 3,
           "notes": "Not available from a standard registry at the requested version; installed locally from codes/SoccerMaster/models/deformable_detr/ops, so its dependencies could not be resolved or scanned with pip and Trivy. Recommend installing from the official release or providing the code for review."
         }
-      ]
+      ],
+      "monitoring": {
+        "candidate": true,
+        "flagged_date": "2026-12-06",
+        "notes": [
+          "D5+M affiliation (SenseTime and USTC, China; US Entity List); periodic check with the PI on collaboration."
+        ]
+      }
     },
     {
       "name": "numpy 1.26.4",
@@ -610,7 +617,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "numpy is a fundamental array computing library for Python. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "numpy is a fundamental array computing library for Python. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -645,7 +652,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "omegaconf is a hierarchical configuration library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "omegaconf is a hierarchical configuration library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -680,7 +687,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "opencv-python is a Python binding package for the OpenCV computer vision library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "opencv-python is a Python binding package for the OpenCV computer vision library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -715,7 +722,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "openmim is a package manager for installing OpenMMLab packages. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "openmim is a package manager for installing OpenMMLab packages. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -742,7 +749,14 @@
           "score": 1,
           "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: version changed from the listed 0.3.9 to 0.3.8 (same release date, 2023-06-28), which does not depend on opendatalab, so the D5+M-affiliated openxlab and opendatalab (Shanghai AI Laboratory) and the Alibaba Cloud SDKs, with their pinned old urllib3 and setuptools (9 HIGH CVEs), are no longer installed. pip dry-run of openmim==0.3.8 resolved 22 packages, all from PyPI (files.pythonhosted.org). Trivy 0.76.2 (database 2026-12-06) found no vulnerabilities in these packages."
         }
-      ]
+      ],
+      "monitoring": {
+        "candidate": true,
+        "flagged_date": "2026-12-06",
+        "notes": [
+          "D5+M affiliation (OpenMMLab, Shanghai AI Laboratory, China); periodic check with the PI on collaboration."
+        ]
+      }
     },
     {
       "name": "pandas 2.3.3",
@@ -750,7 +764,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "pandas is a data analysis and manipulation library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "pandas is a data analysis and manipulation library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -785,7 +799,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "pillow is a Python imaging library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "pillow is a Python imaging library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -820,7 +834,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "posetrack21 is a PoseTrack21 evaluation kit for pose estimation and pose tracking (bundled in tracklab). It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "posetrack21 is a PoseTrack21 evaluation kit for pose estimation and pose tracking (bundled in tracklab). It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -830,12 +844,12 @@
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
-          "notes": "posetrack21 is developed and maintained by Andreas D\u00f6ring (University of Bonn), based in Germany. No D5+M affiliation found."
+          "notes": "posetrack21 is developed and maintained by Andreas Döring (University of Bonn), based in Germany. No D5+M affiliation found."
         },
         {
           "name": "Source / Provenance",
           "score": 3,
-          "notes": "Source: https://github.com/anDoer/PoseTrack21. Not installed from a package registry: installed locally from the bundled copy in tracklab; the copy's integrity against the upstream repository cannot be verified. Maintainer: Andreas D\u00f6ring (University of Bonn). Last commit: 2024-06-05. Stars: 89. Forks: 11. Commits: 107."
+          "notes": "Source: https://github.com/anDoer/PoseTrack21. Not installed from a package registry: installed locally from the bundled copy in tracklab; the copy's integrity against the upstream repository cannot be verified. Maintainer: Andreas Döring (University of Bonn). Last commit: 2024-06-05. Stars: 89. Forks: 11. Commits: 107."
         },
         {
           "name": "License / Permissions",
@@ -855,7 +869,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "posetrack21_mot is a PoseTrack21 multi-object tracking evaluation kit (bundled in tracklab). It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "posetrack21_mot is a PoseTrack21 multi-object tracking evaluation kit (bundled in tracklab). It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -865,12 +879,12 @@
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
-          "notes": "posetrack21_mot is developed and maintained by Andreas D\u00f6ring (University of Bonn), based in Germany. No D5+M affiliation found."
+          "notes": "posetrack21_mot is developed and maintained by Andreas Döring (University of Bonn), based in Germany. No D5+M affiliation found."
         },
         {
           "name": "Source / Provenance",
           "score": 3,
-          "notes": "Source: https://github.com/anDoer/PoseTrack21. Not installed from a package registry: installed locally from the bundled copy in tracklab; the copy's integrity against the upstream repository cannot be verified. Maintainer: Andreas D\u00f6ring (University of Bonn). Last commit: 2024-06-05. Stars: 89. Forks: 11. Commits: 107."
+          "notes": "Source: https://github.com/anDoer/PoseTrack21. Not installed from a package registry: installed locally from the bundled copy in tracklab; the copy's integrity against the upstream repository cannot be verified. Maintainer: Andreas Döring (University of Bonn). Last commit: 2024-06-05. Stars: 89. Forks: 11. Commits: 107."
         },
         {
           "name": "License / Permissions",
@@ -890,7 +904,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "poseval is a pose estimation and tracking evaluation tool. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "poseval is a pose estimation and tracking evaluation tool. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -925,7 +939,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "prtreid is a person re-identification library used for player re-identification. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "prtreid is a person re-identification library used for player re-identification. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -960,7 +974,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "pycocotools is a Python API for MS-COCO dataset annotations and evaluation. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "pycocotools is a Python API for MS-COCO dataset annotations and evaluation. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -987,7 +1001,14 @@
           "score": 1,
           "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: pip dry-run of pycocotools==2.0.11 resolved 2 packages, all from PyPI (files.pythonhosted.org). Trivy 0.76.2 found no vulnerabilities in these packages."
         }
-      ]
+      ],
+      "monitoring": {
+        "candidate": true,
+        "flagged_date": "2026-12-06",
+        "notes": [
+          "D5+M affiliation (maintainer at Moonshot AI, China); periodic check with the PI on collaboration."
+        ]
+      }
     },
     {
       "name": "pytorch-lightning 2.6.6",
@@ -995,7 +1016,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "pytorch-lightning is a lightweight PyTorch training wrapper. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "pytorch-lightning is a lightweight PyTorch training wrapper. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1030,7 +1051,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "PyYAML is a YAML parser and emitter for Python. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "PyYAML is a YAML parser and emitter for Python. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1065,7 +1086,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "qwen-vl-utils is a utility library for Qwen vision-language model input processing. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "qwen-vl-utils is a utility library for Qwen vision-language model input processing. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1092,7 +1113,14 @@
           "score": 1,
           "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: pip dry-run of qwen-vl-utils==0.0.8 resolved 9 packages, all from PyPI (files.pythonhosted.org). Trivy 0.76.2 found no vulnerabilities in these packages."
         }
-      ]
+      ],
+      "monitoring": {
+        "candidate": true,
+        "flagged_date": "2026-12-06",
+        "notes": [
+          "D5+M affiliation (Qwen Team, Alibaba Cloud, China); periodic check with the PI on collaboration."
+        ]
+      }
     },
     {
       "name": "requests 2.34.2",
@@ -1100,7 +1128,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "requests is a HTTP client library for Python. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "requests is a HTTP client library for Python. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1135,7 +1163,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "rich is a library for rich text and progress output in the terminal. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "rich is a library for rich text and progress output in the terminal. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1170,7 +1198,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "safetensors is a safe file format for storing tensors (model weights). It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "safetensors is a safe file format for storing tensors (model weights). It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1205,7 +1233,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "SAM-2 is a codebase for Segment Anything Model 2 (SAM 2), used for image and video segmentation. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "SAM-2 is a codebase for Segment Anything Model 2 (SAM 2), used for image and video segmentation. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1240,7 +1268,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "scikit-image is a library for image processing. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "scikit-image is a library for image processing. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1275,7 +1303,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "scikit-learn is a machine learning library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "scikit-learn is a machine learning library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1310,7 +1338,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "scipy is a scientific computing library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "scipy is a scientific computing library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1345,7 +1373,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "seaborn is a statistical data visualization library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "seaborn is a statistical data visualization library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1380,7 +1408,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "sentencepiece is a library for unsupervised text tokenization. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "sentencepiece is a library for unsupervised text tokenization. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1415,7 +1443,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "shapely is a library for manipulating geometric objects. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "shapely is a library for manipulating geometric objects. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1450,7 +1478,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "six is a Python 2 and 3 compatibility library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "six is a Python 2 and 3 compatibility library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1485,7 +1513,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "sn-gamestate is a SoccerNet Game State Recognition pipeline (detection, tracking, calibration, jersey number and role recognition). It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "sn-gamestate is a SoccerNet Game State Recognition pipeline (detection, tracking, calibration, jersey number and role recognition). It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1495,12 +1523,12 @@
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
-          "notes": "sn-gamestate is developed and maintained by SoccerNet (UCLouvain, University of Li\u00e8ge, KAUST), based in Belgium and Saudi Arabia. No D5+M affiliation found."
+          "notes": "sn-gamestate is developed and maintained by SoccerNet (UCLouvain, University of Liège, KAUST), based in Belgium and Saudi Arabia. No D5+M affiliation found."
         },
         {
           "name": "Source / Provenance",
           "score": 3,
-          "notes": "Source: https://github.com/SoccerNet/sn-gamestate. Not installed from a package registry: installed locally from codes/sn-gamestate; the copy's integrity against the upstream repository cannot be verified. Maintainer: SoccerNet (UCLouvain, University of Li\u00e8ge, KAUST). Last commit: 2026-05-02. Stars: 475. Forks: 103. Commits: 284."
+          "notes": "Source: https://github.com/SoccerNet/sn-gamestate. Not installed from a package registry: installed locally from codes/sn-gamestate; the copy's integrity against the upstream repository cannot be verified. Maintainer: SoccerNet (UCLouvain, University of Liège, KAUST). Last commit: 2026-05-02. Stars: 475. Forks: 103. Commits: 284."
         },
         {
           "name": "License / Permissions",
@@ -1520,7 +1548,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "sn-trackeval is a tracking evaluation library for SoccerNet. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "sn-trackeval is a tracking evaluation library for SoccerNet. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1530,12 +1558,12 @@
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
-          "notes": "sn-trackeval is developed and maintained by SoccerNet (UCLouvain, University of Li\u00e8ge, KAUST), based in Belgium and Saudi Arabia. No D5+M affiliation found."
+          "notes": "sn-trackeval is developed and maintained by SoccerNet (UCLouvain, University of Liège, KAUST), based in Belgium and Saudi Arabia. No D5+M affiliation found."
         },
         {
           "name": "Source / Provenance",
           "score": 2,
-          "notes": "Source: https://github.com/SoccerNet/sn-trackeval. Maintainer: SoccerNet (UCLouvain, University of Li\u00e8ge, KAUST). Last commit: 2025-07-29. Stars: 5. Forks: 2. Commits: 165. Activity health: Low."
+          "notes": "Source: https://github.com/SoccerNet/sn-trackeval. Maintainer: SoccerNet (UCLouvain, University of Liège, KAUST). Last commit: 2025-07-29. Stars: 5. Forks: 2. Commits: 165. Activity health: Low."
         },
         {
           "name": "License / Permissions",
@@ -1555,7 +1583,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "SoccerNet is a SDK for downloading and handling SoccerNet data. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "SoccerNet is a SDK for downloading and handling SoccerNet data. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1565,12 +1593,12 @@
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
-          "notes": "SoccerNet is developed and maintained by SoccerNet (KAUST, University of Li\u00e8ge), based in Saudi Arabia and Belgium. No D5+M affiliation found."
+          "notes": "SoccerNet is developed and maintained by SoccerNet (KAUST, University of Liège), based in Saudi Arabia and Belgium. No D5+M affiliation found."
         },
         {
           "name": "Source / Provenance",
           "score": 2,
-          "notes": "Source: https://github.com/SoccerNet/SoccerNet. Maintainer: SoccerNet (KAUST, University of Li\u00e8ge). Last commit: 2026-10-04. Stars: 55. Forks: 13. Commits: 95. Activity health: Active."
+          "notes": "Source: https://github.com/SoccerNet/SoccerNet. Maintainer: SoccerNet (KAUST, University of Liège). Last commit: 2026-10-04. Stars: 55. Forks: 13. Commits: 95. Activity health: Active."
         },
         {
           "name": "License / Permissions",
@@ -1590,7 +1618,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "sympy is a computer algebra library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "sympy is a computer algebra library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1625,7 +1653,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "tabulate is a library for pretty-printing tabular data. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "tabulate is a library for pretty-printing tabular data. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1660,7 +1688,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "timm is a library of PyTorch image models. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "timm is a library of PyTorch image models. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1695,7 +1723,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "torch is a deep learning framework with GPU acceleration. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "torch is a deep learning framework with GPU acceleration. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1730,7 +1758,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "torchaudio is a audio library for PyTorch. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "torchaudio is a audio library for PyTorch. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1765,7 +1793,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "torchmetrics is a library of PyTorch metrics. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "torchmetrics is a library of PyTorch metrics. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1800,7 +1828,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "torchreid is a person re-identification library (BPBreID) used for player re-identification. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "torchreid is a person re-identification library (BPBreID) used for player re-identification. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1835,7 +1863,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "torchvision is a library of image and video datasets, transforms and models for PyTorch. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "torchvision is a library of image and video datasets, transforms and models for PyTorch. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1870,7 +1898,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "tqdm is a progress bar library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "tqdm is a progress bar library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1905,7 +1933,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "track-bench-track is a set of tracker plugins bundled with tracklab. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "track-bench-track is a set of tracker plugins bundled with tracklab. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1940,7 +1968,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "tracklab is a modular multi-object tracking framework used to run the SoccerMaster game-state pipeline. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "tracklab is a modular multi-object tracking framework used to run the SoccerMaster game-state pipeline. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1975,7 +2003,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "tracklab-calibration is a camera calibration plugin for sn-gamestate. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "tracklab-calibration is a camera calibration plugin for sn-gamestate. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -1985,12 +2013,12 @@
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
-          "notes": "tracklab-calibration is developed and maintained by SoccerNet (UCLouvain, University of Li\u00e8ge, KAUST), based in Belgium and Saudi Arabia. No D5+M affiliation found."
+          "notes": "tracklab-calibration is developed and maintained by SoccerNet (UCLouvain, University of Liège, KAUST), based in Belgium and Saudi Arabia. No D5+M affiliation found."
         },
         {
           "name": "Source / Provenance",
           "score": 3,
-          "notes": "Source: https://github.com/SoccerNet/sn-gamestate. Not installed from a package registry: installed locally from codes/sn-gamestate/plugins/calibration; the copy's integrity against the upstream repository cannot be verified. Maintainer: SoccerNet (UCLouvain, University of Li\u00e8ge, KAUST). Last commit: 2026-05-02. Stars: 475. Forks: 103. Commits: 284."
+          "notes": "Source: https://github.com/SoccerNet/sn-gamestate. Not installed from a package registry: installed locally from codes/sn-gamestate/plugins/calibration; the copy's integrity against the upstream repository cannot be verified. Maintainer: SoccerNet (UCLouvain, University of Liège, KAUST). Last commit: 2026-05-02. Stars: 475. Forks: 103. Commits: 284."
         },
         {
           "name": "License / Permissions",
@@ -2010,7 +2038,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "transformers is a library of pre-trained transformer models. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "transformers is a library of pre-trained transformer models. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -2045,7 +2073,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "ultralytics is a library for YOLOv8 object detection, tracking and segmentation. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "ultralytics is a library for YOLOv8 object detection, tracking and segmentation. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -2080,7 +2108,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "wandb is a client library for the Weights & Biases experiment tracking service. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "wandb is a client library for the Weights & Biases experiment tracking service. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -2115,7 +2143,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "xmltodict is a library for converting XML to Python dictionaries. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "xmltodict is a library for converting XML to Python dictionaries. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -2150,7 +2178,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "yacs is a configuration system library. It is used for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
+          "notes": "yacs is a configuration system library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization.\n\nPI clarification: listed in the SoccerFM development libraries document provided in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -2223,7 +2251,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "The dataset contains 87,939 annotated group-activity events from FIFA World Cup 2022 broadcast matches (62,159 train, 12,091 validation, 13,689 test), with video frames (frames branch) and player and ball tracking data (tracking-full branch). It is required for Objective O1 \u2014 Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization.\n\nPI clarification: SoccerNet-GAR frames and tracking-full branches requested in response to SCTASK1005325."
+          "notes": "The dataset contains 87,939 annotated group-activity events from FIFA World Cup 2022 broadcast matches (62,159 train, 12,091 validation, 13,689 test), with video frames (frames branch) and player and ball tracking data (tracking-full branch). It is required for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization.\n\nPI clarification: SoccerNet-GAR frames and tracking-full branches requested in response to SCTASK1005325."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -2233,7 +2261,7 @@
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
-          "notes": "Dataset is owned and maintained by KAUST and the University of Li\u00e8ge, based in Saudi Arabia and Belgium. No D5+M affiliation found."
+          "notes": "Dataset is owned and maintained by KAUST and the University of Liège, based in Saudi Arabia and Belgium. No D5+M affiliation found."
         },
         {
           "name": "Prompts / Fine-tuning Scripts",
@@ -2259,8 +2287,45 @@
     }
   ],
   "models": [],
-  "observations": "",
-  "recommendation": "",
+  "observations": "- 63 third-party libraries from the SoccerFM development libraries document (provided in response to SCTASK1005325) and one dataset, SoccerNet-GAR (frames and tracking-full branches), reviewed. 34 libraries scored 1 on every check.\n- Versions changed to remove known vulnerabilities: pillow 12.3.0 to pillow 13.0.0 (5 CRITICAL, 26 HIGH CVEs), hydra-core 1.3.7 to hydra-core 1.3.8 (1 HIGH), transformers 4.57.6 to transformers 5.26.0 (4 HIGH) and openmim 0.3.9 to openmim 0.3.8 (0.3.9 installs openxlab and opendatalab from Shanghai AI Laboratory and the Alibaba Cloud SDKs, which pin old urllib3 and setuptools with 9 HIGH CVEs). The new versions have no known CVEs and were scored as such.\n- yt-dlp 2026.8.19: no owner or maintainer affiliation could be identified. D5+M scored 5, so the Third-Party Software section fails. No matching objective was found in the proposal (scored 3), and it is an internet downloader while compute nodes have no outbound internet access. The PI was asked to provide its owner or maintainers, otherwise it is dropped.\n- MultiScaleDeformableAttention 1.0: the Deformable-DETR CUDA operators by SenseTime Research, with co-authors from USTC; both are on the US Entity List. D5+M scored 4. LC 2.5.\n- openmim 0.3.8 (OpenMMLab, Shanghai AI Laboratory) and qwen-vl-utils 0.0.8 (Qwen Team, Alibaba Cloud) are owned by organisations in China (D5+M scored 3); pycocotools 2.0.11 is maintained by Yuxin Wu, affiliated with Moonshot AI, China (D5+M scored 2). LC 2.5.\n- Confirmation of no collaboration with SenseTime, USTC, Shanghai AI Laboratory, Alibaba Cloud and Moonshot AI requested from the PI (email via Mohsin).\n- torchreid 1.2.4 and prtreid 1.3.1 are under the Hippocratic License 3.0, not MIT as stated in the PI's list; it restricts use in law enforcement, military, surveillance and other listed activities (scored 4). sn-gamestate 0.2.0 and tracklab-calibration 1.0.2 are GPL-3.0 upstream, with no licence file in the PI's bundled copies, and ultralytics 8.0.100 is AGPL-3.0 (scored 3).\n- 12 libraries are installed from local copies or development builds, not from a package registry: SAM-2 1.0, sn-gamestate 0.2.0, tracklab 1.1.2, track-bench-track 1.0.1, tracklab-calibration 1.0.2, posetrack21 0.2, posetrack21_mot 0.2, poseval 0.1.0, prtreid 1.3.1, torchreid 1.2.4, lap 0.5.dev0 and MultiScaleDeformableAttention 1.0. Their integrity against upstream cannot be verified and their dependencies could not be scanned (Source and Dependencies scored 3).\n- gdown 4.7.3: no matching objective was found in the proposal (scored 3); 1 MEDIUM CVE (CVE-2026-40491, fixed in 5.2.2). accelerate 1.8.1: 1 MEDIUM CVE (CVE-2026-69112) with no fix available (scored 2).\n- Less prominent or inactive sources (Source scored 2): albumentations 1.4.19 (repository archived on 2025-06-25), yacs 0.1.8, lsq-ellipse 2.2.1, sn-trackeval 0.4.0, iopath 0.1.10, SoccerNet 0.1.62, decord2 3.4.0 and openmim 0.3.8.\n- OpenSportsLab/SoccerNet-GAR (frames and tracking-full branches) is owned by KAUST and the University of Liège; the PI is a co-author. It is gated on Hugging Face and requires a signed SoccerNet Non-Disclosure Agreement; research and non-commercial use only, and the data may not be shared (licence scored 3). No D5+M affiliation; sample inspection skipped.",
+  "recommendation": "Positive check passed.\n\nNegative check failed: yt-dlp 2026.8.19 has no identifiable owner or maintainers (D5+M scored 5), so the Third-Party Software section fails and is escalated. yt-dlp is not recommended unless the PI provides its owner or maintainers; otherwise it is dropped from the request.\n\n10^27 check passed.\n\nKSL will install pillow 13.0.0, hydra-core 1.3.8, transformers 5.26.0 and openmim 0.3.8 instead of the listed versions. The PI to confirm that the SoccerMaster code runs with transformers 5.26.0.\n\nThe PI to confirm no collaboration with SenseTime, USTC, Shanghai AI Laboratory, Alibaba Cloud and Moonshot AI (email via Mohsin).\n\nThe PI to confirm that the use of torchreid and prtreid complies with the Hippocratic License 3.0, and to state what gdown is needed for.\n\nThe 12 locally installed libraries to be installed from their official upstream repositories, or the PI to provide the code for review.\n\nThe SoccerNet Non-Disclosure Agreement to be signed before SoccerNet-GAR is downloaded; the data stays in the project space and is not shared. Non-commercial terms apply to SoccerNet-GAR, and copyleft terms apply to sn-gamestate, tracklab-calibration (GPL-3.0) and ultralytics (AGPL-3.0) if redistributed.\n\nMonitoring:\n- MultiScaleDeformableAttention: D5+M affiliation (SenseTime and USTC, China; US Entity List); periodic check with the PI on collaboration.\n- openmim, qwen-vl-utils and pycocotools: D5+M affiliation (Shanghai AI Laboratory, Alibaba Cloud and Moonshot AI, China); periodic check with the PI on collaboration.\n\nThe other 62 libraries and SoccerNet-GAR are recommended once the PI's confirmations above are complete. yt-dlp is pending the PI's reply.",
   "addenda": [],
-  "monitoring": []
+  "monitoring": [
+    {
+      "section": "third_party_software",
+      "location": "Third-Party Software",
+      "artifact_name": "MultiScaleDeformableAttention 1.0",
+      "flagged_date": "2026-12-06",
+      "notes": [
+        "D5+M affiliation (SenseTime and USTC, China; US Entity List); periodic check with the PI on collaboration."
+      ]
+    },
+    {
+      "section": "third_party_software",
+      "location": "Third-Party Software",
+      "artifact_name": "openmim 0.3.8",
+      "flagged_date": "2026-12-06",
+      "notes": [
+        "D5+M affiliation (OpenMMLab, Shanghai AI Laboratory, China); periodic check with the PI on collaboration."
+      ]
+    },
+    {
+      "section": "third_party_software",
+      "location": "Third-Party Software",
+      "artifact_name": "pycocotools 2.0.11",
+      "flagged_date": "2026-12-06",
+      "notes": [
+        "D5+M affiliation (maintainer at Moonshot AI, China); periodic check with the PI on collaboration."
+      ]
+    },
+    {
+      "section": "third_party_software",
+      "location": "Third-Party Software",
+      "artifact_name": "qwen-vl-utils 0.0.8",
+      "flagged_date": "2026-12-06",
+      "notes": [
+        "D5+M affiliation (Qwen Team, Alibaba Cloud, China); periodic check with the PI on collaboration."
+      ]
+    }
+  ]
 }
