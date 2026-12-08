@@ -1075,6 +1075,1341 @@
   ],
   "observations": "- TRELLIS-500K was created by a PhD student from Tsinghua University who also works at Microsoft Research Aisa since 2021. Inspection of samples revealed nothing sensitive.\n- Same is the case with the model TRELLIS-image-large. The developer and maintainer has the same affiliation as above. \n- The licensing scheme for Objaverse-xl is slightly complex, and the PI must be notified to check if their ultimate release of the model doesn't violate any condition of individual objects from different sources containing their own license. \n- Although there is no documentation to scan for the pre-generated data by Infinigen, sample inspection was used to screen for LC2.7. This too was de-risked and set to low risk after inspection. This is a scene of landscape with different rendering filters applied to it to focus on different features in the same object.\n- Infinigen was identified as model in \u201cadditional information\u201d but review deems it as a software because it is not an AI model in traditional term.\n- In the Objaverse-xl dataset, \"weapons-military\" category was inspected and had pictures of avatars of modern and historic e.g. knives, swords, pistols and guns.\n- In ScanNet++ dataset, an account needs to be created: https://scannetpp.mlsg.cit.tum.de/scannetpp/ to download the data\n- The PI had originally requested a model from D5+M country which was trained on a self-generated large dataset with no information on provenance or number of objects in it. This was escalated with TPSC and was discussed with the PI who agreed to drop this model from the project.\n",
   "recommendation": "- Positive check passed.\n\nThe TRELLIS model and datasets maintainers have affiliations with academic institutions from a D5 country but are also employed at Microsoft Research Aisa. Also, Objaverse-XL has weapons and military-related objects that are categorized differently from Objaverse v1.0. Objaverse v1.0 has been escalated with the TPSC in another project proposal (65638), which is pending decision on a proposed mitigation which is to isolate the object and delete it from the dataset before transferring it to Shaheen III GPUP.  Depending on the decision, the same mitigation will be applied to Objaverse-XL. KSL AI/ML team is going to isolate the related objects to delete and repackage the datasets. Sample inspection, however, rules out any sensitivity or concerns for the use of the included information for designing or enabling prohibited use.\nPI have confirmed there is no active or planned collaboration with Tsinghua University.\nThe models are from the same developers/maintainers. The risk level is set to low because there is a confirmation from the PI that there is no collaboration with the developers/maintainers.  \n- Negative check passed.\n\n- 10^27 FLOPS check passed.\n\n\nFinal recommendation is to approve the grand challenge.",
+  "addenda": [
+    {
+      "date": "2026-12-08",
+      "category": "datasets_user_files",
+      "artifacts": [
+        {
+          "name": "TRELLIS-500K voxel occupancy and splits",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset holds voxel versions of the TRELLIS-500K objects, at 64\u00b3 and 512\u00b3, for 177,747 objects of five subsets (Objaverse-XL Sketchfab, 3D-FUTURE, HSSD, ABO and Toys4k), with the training, test and evaluation lists. It is used to train and evaluate JoVox.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is produced and maintained by the PI's group at KAUST (Saudi Arabia), from the TRELLIS-500K objects already approved for this project.\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No prompts or fine-tuning scripts apply to this dataset."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: the PI's group, KAUST\n\nRepository: Ibex, /ibex/project/c2243/TRELLIS-500K-blender (voxels, dual_grid_512 and splits)\n\nSize: 18 GB: 355,494 .vxz voxel files and the split lists\n\nSource: produced by the group from the TRELLIS-500K meshes (https://huggingface.co/datasets/JeffreyXiang/TRELLIS-500K)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: the license of each source object applies: TRELLIS-500K list MIT; Objaverse-XL ODC-By with per-object licenses; ABO CC BY 4.0; 3D-FUTURE terms of use; HSSD CC BY-NC 4.0; Toys4k per-object attribution.\n\nPermissions: research use; the HSSD and 3D-FUTURE parts are for non-commercial use only.\n\nObligation: credit the sources; keep the data in the project space."
+            }
+          ]
+        },
+        {
+          "name": "Toys4k evaluation ground truth",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset holds the ground truth for 1,000 Toys4k test objects: voxels, renders and reference image features. It is used to evaluate JoVox.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is produced and maintained by the PI's group at KAUST (Saudi Arabia), from the Toys4k objects of TRELLIS-500K. Toys4k is owned by the Rehg Lab, Georgia Institute of Technology (United States).\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No prompts or fine-tuning scripts apply to this dataset."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: the PI's group, KAUST\n\nRepository: Ibex, /ibex/project/c2243/gen/toys4k_eval2/gt\n\nSize: 7.1 GB: 16,000 PNG renders, 3,000 .vxz voxel files, 1,009 .npz feature files and the object lists\n\nSource: Toys4k (Stojanov et al., CVPR 2021), through TRELLIS-500K."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Toys4k per-object attribution licenses; the authors ask that the data is not redistributed.\n\nPermissions: research use.\n\nObligation: credit the object authors; keep the data in the project space."
+            }
+          ]
+        }
+      ],
+      "observations": "Change request ticket number: IMS0000279\n\n- 2 datasets, 2 source-code artifacts, 24 software artifacts with the container image, and 6 models reviewed. The datasets and the JoVox models were produced by the PI's group from TRELLIS-500K.\n- Already approved, not reviewed again: the TRELLIS-500K renders, TRELLIS.2-4B, PyTorch, torchvision, NumPy, pandas, PyTorch3D, tqdm and OpenCV. The VGG16 weights in the torch hub cache are not on the form and are not moved.\n- CuMesh and FlexGEMM (Tsinghua University) and utils3d (USTC) are D5+M affiliated; the PI's confirmations for both are on record.\n- pillow, transformers and flash-attn have High or Critical vulnerabilities, scored Medium after de-risking.\n- Non-commercial licenses: RMBG-2.0, flow_matching, nvdiffrast, and the HSSD and 3D-FUTURE parts of the voxel data.\n- The unreleased JoVox checkpoints hold pickle files; picklescan found no dangerous imports.\n- KSL builds the container with the form's versions; PyTorch 2.6.0 and torchvision 0.21.0 are the CUDA 12.6 builds, as no CUDA 12.4 build exists for the GH200 nodes.",
+      "recommendation": "The project aims at 4D reconstruction and generative modelling of 3D objects. JoVox, the group's image-to-3D model, continues this work with the group's own code, data and models.\n\nThe PI confirmed on 8 Dec 2026 that the group does not intend to collaborate with the University of Science and Technology of China (utils3d). The existing confirmation for Tsinghua University covers CuMesh, FlexGEMM and TRELLIS.2.\n\nPositive checks passed.\nNegative checks passed.\n10^27 FLOPS check passed.\n\nRecommended for data movement."
+    },
+    {
+      "date": "2026-12-08",
+      "category": "source_code",
+      "artifacts": [
+        {
+          "name": "JoVox (commit ef8d3a2)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "JoVox is the group's image-to-3D model code: a flow-matching transformer that generates 64\u00b3 voxel structures of an object from one image, with its training, sampling and evaluation scripts. It is the core code of the project's image-to-3D research.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7.\n\nThe code (42 text files) was screened in full for prohibited-use terms, with no matches."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Non-D5.\n\nGitHub: https://github.com/yuyujunjun/JoVox\n\nOwner: the PI's group at KAUST (Xiangjun Tang, Jianqi Chen, Peter Wonka), Saudi Arabia\n\nPublication: arXiv:2611.10690\n\nReviewed snapshot: commit ef8d3a2 (18 November 2026), the folder named on the form; the git history is not moved."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license and copyright notices in copies, and state what was changed."
+            },
+            {
+              "name": "Dependencies / Bundled Components",
+              "score": 1,
+              "notes": "Dependencies: the packages listed in the form's requirements file and the GPU extensions, all reviewed in this addendum or already approved. TRELLIS.2 is used from its own reviewed copy."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "The code was inspected: the voxelgen package (model, training, sampling and evaluation), 8 scripts and 2 configurations. No prohibited content was found, and a credential scan returned no keys, tokens or private keys.\n\nTwo links in the folder point to files outside it (a model folder and a checkpoint folder on Ibex) and are not moved."
+            }
+          ]
+        },
+        {
+          "name": "TRELLIS.2 (commit 5565d24)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "TRELLIS.2 is Microsoft's open-source image-to-3D code. The group uses its model code and data tools: JoVox calls its second stage to turn generated structures into meshes, and the data tools render and voxelise the training objects.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7.\n\nThe code (111 text files) was screened in full for prohibited-use terms, with no matches."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 2,
+              "notes": "GitHub: https://github.com/microsoft/TRELLIS.2\n\nOwner: Microsoft\n\nContributors: Jianfeng Xiang (Tsinghua University and Microsoft Research), with Microsoft Research Asia\n\nStars: 13,523. Forks: 1,632.\n\nReviewed snapshot: commit 5565d24 (10 January 2026, \"Release Training Code\"); the copy holds the trellis2 and data_toolkit folders and the license file, identical to upstream at that commit.\n\nThe lead developer is affiliated with Tsinghua University, China. The PI confirmed in the original review that the group does not and will not collaborate with Tsinghua University."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+            },
+            {
+              "name": "Dependencies / Bundled Components",
+              "score": 1,
+              "notes": "Dependencies: PyTorch, flash-attn, nvdiffrast, CuMesh, FlexGEMM, o-voxel, utils3d, easydict and the other packages reviewed in this addendum or already approved.\n\nIts rendering script downloads Blender 3.0.1 from the internet if Blender is missing; on Shaheen III GPUP it must use the Blender in the image (/opt/blender/blender)."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "The copy was compared file by file with the upstream code at commit 5565d24 and is identical. No prohibited content was found, and a credential scan returned no keys, tokens or private keys."
+            }
+          ]
+        }
+      ],
+      "observations": "",
+      "recommendation": ""
+    },
+    {
+      "date": "2026-12-08",
+      "category": "third_party_software",
+      "artifacts": [
+        {
+          "name": "flash-attn 2.7.3",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "FlashAttention is a library of fast attention kernels for GPUs. It is used by the JoVox and TRELLIS.2 transformer models.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "FlashAttention is developed and maintained by Dao-AILab (Tri Dao, Princeton University and Together AI), based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/Dao-AILab/flash-attention\n\nMaintainer: Dao-AILab\n\nRelease: v2.7.3, released 2025-01-12.\n\nStars: 25,395. Forks: 3,297. Last commit: 2026-12-08.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD 3-Clause.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies; the authors' names may not be used to promote products."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 3,
+              "notes": "Built from the PyPI source release for the GH200 GPUs (sm_90); no prebuilt package exists for them. Requires torch and einops.\n\n1 High vulnerability (CVE-2026-31253, unsafe loading of checkpoint files; no fixed release).\n\nDe-risking: FlashAttention is developed by a trusted non-D5+M provider and is widely used (278,093 downloads from PyPI in the last month, 25,395 GitHub stars). The vulnerability needs a crafted checkpoint, and the project loads only the reviewed weights. This de-risks its use; the risk is scored Medium, 3."
+            }
+          ]
+        },
+        {
+          "name": "nvdiffrast 0.3.1",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "nvdiffrast is NVIDIA's library for fast, differentiable rendering of triangle meshes on the GPU. It is used by TRELLIS.2 and the JoVox evaluation to render meshes and voxels.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "nvdiffrast is developed and maintained by NVIDIA Research (NVlabs), based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/NVlabs/nvdiffrast\n\nMaintainer: NVIDIA Research\n\nRelease: v0.3.1, commit c5caf7b.\n\nStars: 1,952. Forks: 247. Last commit: 2025-12-08.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: NVIDIA Source Code License (read in the repository's LICENSE file).\n\nPermissions: free to use, change and share for research or evaluation only, not for commercial gain.\n\nObligation: keep the license and notices in copies; derived works carry the same non-commercial limit."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Installed from the pinned commit. Its GPU plugin is compiled on first use with the image's CUDA compiler and ninja; no other dependencies. No known vulnerabilities."
+            }
+          ]
+        },
+        {
+          "name": "CuMesh (commit c4ad612)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "CuMesh is a library of GPU mesh-processing operations (cleaning, simplification and remeshing). It is used by TRELLIS.2 to turn the generated structures into meshes.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "CuMesh is developed and maintained by Jianfeng Xiang, a PhD student at Tsinghua University (China) and the lead developer of TRELLIS.2 at Microsoft Research.\n\nOwner is D5+M affiliated; the code is public, small and openly licensed, and is part of the published TRELLIS.2 release.\n\nThe PI confirmed in the original review that the group does not and will not collaborate with Tsinghua University."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/JeffreyXiang/CuMesh\n\nMaintainer: Jianfeng Xiang\n\nRelease: commit c4ad6125924fcedfd13f0bd61520ca2d24eb7a87 (with its cubvh submodule at ce92267)\n\nStars: 228. Forks: 69. Last commit: 2026-05-09.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Built from source at the pinned commit, against the image's PyTorch, for the GH200 GPUs (sm_90). No known vulnerabilities."
+            }
+          ]
+        },
+        {
+          "name": "FlexGEMM (commit 6f4147d)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "FlexGEMM is a library of GPU kernels for sparse convolution and matrix multiplication, written with Triton. It is used by TRELLIS.2 for its sparse 3D structures.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "FlexGEMM is developed and maintained by Jianfeng Xiang, a PhD student at Tsinghua University (China) and the lead developer of TRELLIS.2 at Microsoft Research.\n\nOwner is D5+M affiliated; the code is public, small and openly licensed, and is part of the published TRELLIS.2 release.\n\nThe PI confirmed in the original review that the group does not and will not collaborate with Tsinghua University."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/JeffreyXiang/FlexGEMM\n\nMaintainer: Jianfeng Xiang\n\nRelease: commit 6f4147d7a22017f491167d2b6b37ce673566e8ee\n\nStars: 168. Forks: 66. Last commit: 2026-06-25.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Built from source at the pinned commit, against the image's PyTorch, for the GH200 GPUs (sm_90). No known vulnerabilities.\n\nIt needs Triton, which is not on the form: triton 3.5.1 from PyPI (OpenAI / triton-lang, United States; MIT), the first release built for the GH200 GPUs with Python 3.10. No known vulnerabilities."
+            }
+          ]
+        },
+        {
+          "name": "o-voxel-gpu (commit fa9ae23)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "o-voxel-gpu is the group's GPU version of the voxelisation tool of TRELLIS.2 (o-voxel). It converts meshes into voxel grids and is used to produce the voxel data of this request.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "o-voxel-gpu is developed and maintained by Xiangjun Tang, a postdoctoral fellow in the PI's group at KAUST, based in Saudi Arabia. It ports o-voxel from TRELLIS.2 (Microsoft). No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/yuyujunjun/o-voxel-gpu\n\nMaintainer: Xiangjun Tang (KAUST)\n\nRelease: commit fa9ae23eaefacfeee77e0608bb7c52e78d127a6a (2026-11-03), with its Eigen submodule at 21e4582.\n\nStars: 7. Forks: 0. Created: 2026-06-17.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: none; the group's own code, owned by KAUST.\n\nPermissions: the code it ports, o-voxel from TRELLIS.2, is under MIT, which allows use, change and sharing, including commercially.\n\nObligation: keep the MIT notice for the ported parts."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Built from source at the pinned commit, against the image's PyTorch, for the GH200 GPUs (sm_90). No known vulnerabilities. Installed without its own dependencies (CuMesh and FlexGEMM are installed at their reviewed commits)."
+            }
+          ]
+        },
+        {
+          "name": "Blender 5.3.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "Blender is an open-source 3D creation suite. It is used without a display by the TRELLIS.2 data tools to render the condition images of 3D objects.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Blender is developed and maintained by the Blender Foundation, based in the Netherlands. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://projects.blender.org/blender/blender\n\nMaintainer: Blender Foundation\n\nRelease: v5.3.0 (commit 02f0899), the latest release; the form asks for the latest release.\n\nActivity health: Active.\n\nNote: there is no official Blender build for the GH200 (ARM) nodes, so KSL builds it from the release source, without a display and with GPU rendering for the GH200."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: GNU GPL version 3 or later (the program as a whole; some parts are under other open-source licenses).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: changed versions that are shared must be shared under the same license, with their source."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Built from source with the libraries the Blender project publishes for ARM Linux (lib-linux_arm64, blender-v5.3-release). No known vulnerabilities in 5.3.0; the vulnerabilities published in October 2026 were fixed in 5.2.3."
+            }
+          ]
+        },
+        {
+          "name": "accelerate 1.12.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "Accelerate is a Hugging Face library that runs PyTorch training on one or several GPUs. It runs the JoVox training loop and saves its checkpoints.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "accelerate is developed and maintained by Hugging Face, based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/huggingface/accelerate\n\nMaintainer: Hugging Face\n\nRelease: v1.12.0, released 2025-11-21.\n\nStars: 9,969. Forks: 1,634. Last commit: 2026-11-30.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license and copyright notices in copies, and state what was changed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\n1 Moderate vulnerability (CVE-2026-69112, a crafted sharded checkpoint can write outside its folder or stall loading); no fixed release. The project loads only its own checkpoints."
+            }
+          ]
+        },
+        {
+          "name": "easydict 1.9",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "easydict is a small library that gives Python dictionaries attribute access. It is used by TRELLIS.2 for its configuration.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "easydict is developed and maintained by Makina Corpus, based in France. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/makinacorpus/easydict\n\nMaintainer: Makina Corpus\n\nRelease: v1.9, released 2018-10-18.\n\nStars: 315. Forks: 48. Last commit: 2026-12-01.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: GNU LGPL version 3.\n\nPermissions: free to use, change and share, including commercially and inside other programs.\n\nObligation: changes to easydict itself that are shared must be shared under the same license."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "flow-matching 1.0.9",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "flow_matching is Meta's PyTorch library for flow-matching generative models. It provides the probability paths and samplers used by JoVox.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "flow-matching is developed and maintained by Meta AI (FAIR), based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/facebookresearch/flow_matching\n\nMaintainer: Meta AI (FAIR)\n\nRelease: v1.0.9, released 2024-12-10.\n\nStars: 4,875. Forks: 390. Last commit: 2026-01-05.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Creative Commons Attribution-NonCommercial 4.0 (read in the repository's LICENSE file; the package metadata also lists MIT, but the license file and the source headers state CC BY-NC).\n\nPermissions: free to use, change and share for non-commercial purposes.\n\nObligation: credit the authors; no commercial use."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "huggingface-hub 0.36.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "huggingface_hub is the Hugging Face library for downloading and caching models. It reads the model caches from local storage; downloads are not used on Shaheen III GPUP.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "huggingface-hub is developed and maintained by Hugging Face, based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/huggingface/huggingface_hub\n\nMaintainer: Hugging Face\n\nRelease: v0.36.0, released 2025-10-23.\n\nStars: 4,114. Forks: 1,389. Last commit: 2026-12-08.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license and copyright notices in copies, and state what was changed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "imageio 2.36.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "imageio is a library for reading and writing images and videos. It saves renders and generated images.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "imageio is developed and maintained by the imageio open-source community, based in the Netherlands. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/imageio/imageio\n\nMaintainer: imageio contributors\n\nRelease: v2.36.0, released 2024-10-14.\n\nStars: 1,728. Forks: 387. Last commit: 2026-11-16.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD 2-Clause.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "kornia 0.7.4",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "Kornia is a library of differentiable image-processing operations for PyTorch. It is used for image transforms in training and evaluation.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "kornia is developed and maintained by the Kornia open-source community, based in Spain. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/kornia/kornia\n\nMaintainer: Kornia team\n\nRelease: v0.7.4, released 2024-11-05.\n\nStars: 12,527. Forks: 1,569. Last commit: 2026-12-07.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license and copyright notices in copies, and state what was changed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "lpips 0.1.4",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "LPIPS is a perceptual image-similarity metric. It computes the LPIPS_V evaluation metric, with the AlexNet weights in the torch hub cache.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "lpips is developed and maintained by Richard Zhang (Adobe Research, formerly UC Berkeley), based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/richzhang/PerceptualSimilarity\n\nMaintainer: Richard Zhang\n\nRelease: v0.1.4, released 2021-08-25.\n\nStars: 4,312. Forks: 521. Last commit: 2024-07-02.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD 2-Clause.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "ninja 1.13.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "ninja is the Python package of the Ninja build system. It compiles the GPU extensions, including nvdiffrast's plugin on first use.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "ninja is developed and maintained by the scikit-build community (Kitware), based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/scikit-build/ninja-python-distributions\n\nMaintainer: scikit-build\n\nRelease: v1.13.0, released 2025-08-11.\n\nStars: 90. Forks: 22. Last commit: 2026-11-30.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license and copyright notices in copies, and state what was changed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "omegaconf 2.3.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "OmegaConf is a library for YAML-based configuration. It reads the JoVox model and training configurations.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "omegaconf is developed and maintained by the Hydra ecosystem (Omry Yadan, originally at Meta AI), based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/hydra-ecosystem/omegaconf\n\nMaintainer: Hydra ecosystem\n\nRelease: v2.3.0, released 2022-12-08.\n\nStars: 2,446. Forks: 165. Last commit: 2026-12-07.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD 3-Clause.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies; the authors' names may not be used to promote products."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "pillow 11.3.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "Pillow is the standard Python imaging library. It reads and writes the condition images and renders.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "pillow is developed and maintained by the Pillow open-source community, based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/python-pillow/Pillow\n\nMaintainer: Pillow maintainers\n\nRelease: v11.3.0, released 2025-07-01.\n\nStars: 14,049. Forks: 2,695. Last commit: 2026-12-08.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT-CMU (the historical PIL license).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 3,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\n5 Critical and 36 High vulnerabilities, all in the decoding or saving of crafted image files (TIFF, BMP, PDF and other formats). All are fixed in pillow 13.0.0, which needs Python 3.11 or newer; no release for Python 3.10 fixes the Critical ones.\n\nDe-risking: Pillow is developed by a trusted non-D5+M community and is very widely used (710,133,355 downloads from PyPI in the last month). The vulnerabilities need crafted image files; the project reads its own renders and the reviewed datasets, on a system with no internet access. This de-risks its use; the risk is scored Medium, 3."
+            }
+          ]
+        },
+        {
+          "name": "plyfile 1.1",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "plyfile reads and writes PLY files (meshes and point clouds). It saves the generated meshes.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "plyfile is developed and maintained by Darsh Ranjan, based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/dranjan/python-plyfile\n\nMaintainer: Darsh Ranjan\n\nRelease: v1.1, released 2024-08-05.\n\nStars: 515. Forks: 85. Last commit: 2026-10-15.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: GNU GPL version 3 or later.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: programs that include it and are shared must be shared under the same license, with their source."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "safetensors 0.4.5",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "safetensors is a safe file format for model weights. It loads and saves the JoVox weights.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "safetensors is developed and maintained by Hugging Face, based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/safetensors/safetensors\n\nMaintainer: Hugging Face\n\nRelease: v0.4.5, released 2024-09-05.\n\nStars: 4,147. Forks: 431. Last commit: 2026-12-08.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license and copyright notices in copies, and state what was changed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "tensorboard 2.19.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "TensorBoard is a dashboard for training logs. It records the training curves.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "tensorboard is developed and maintained by Google, based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/tensorflow/tensorboard\n\nMaintainer: Google\n\nRelease: v2.19.0, released 2025-02-12.\n\nStars: 7,254. Forks: 1,733. Last commit: 2026-12-07.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license and copyright notices in copies, and state what was changed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "timm 1.0.25",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "timm (PyTorch Image Models) is a library of vision model building blocks. It provides layers used by the JoVox and RMBG-2.0 model code.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "timm is developed and maintained by Hugging Face (Ross Wightman), based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/huggingface/pytorch-image-models\n\nMaintainer: Hugging Face\n\nRelease: v1.0.25, released 2026-02-23.\n\nStars: 37,329. Forks: 5,239. Last commit: 2026-12-05.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license and copyright notices in copies, and state what was changed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "transformers 4.57.3",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "Transformers is the Hugging Face library for pretrained models. It loads the DINOv3 image encoder and the RMBG-2.0 model from local files.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "transformers is developed and maintained by Hugging Face, based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/huggingface/transformers\n\nMaintainer: Hugging Face\n\nRelease: v4.57.3, released 2025-11-25.\n\nStars: 169,737. Forks: 35,434. Last commit: 2026-12-08.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license and copyright notices in copies, and state what was changed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 3,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\n4 High and 1 Moderate vulnerabilities, about remote code downloaded from the internet, crafted checkpoint files and a path issue when saving; they are fixed from transformers 5.10.0.\n\nDe-risking: Transformers is developed by a trusted non-D5+M provider and is very widely used (117,381,435 downloads from PyPI in the last month, 169,737 GitHub stars). The project loads only the reviewed model files from local storage, on a system with no internet access. This de-risks its use; the risk is scored Medium, 3."
+            }
+          ]
+        },
+        {
+          "name": "trimesh 4.5.1",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "trimesh is a library for loading and processing triangle meshes. It handles meshes in data preparation and evaluation.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "trimesh is developed and maintained by Michael Dawson-Haggerty, based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/mikedh/trimesh\n\nMaintainer: Michael Dawson-Haggerty\n\nRelease: v4.5.1, released 2024-10-22.\n\nStars: 3,748. Forks: 743. Last commit: 2026-12-08.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "zstandard 0.25.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "zstandard is the Python binding of the Zstandard compression library. It compresses and reads the .vxz voxel files.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "zstandard is developed and maintained by Gregory Szorc, based in United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/indygreg/python-zstandard\n\nMaintainer: Gregory Szorc\n\nRelease: v0.25.0, released 2025-09-14.\n\nStars: 652. Forks: 127. Last commit: 2026-12-06.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD 3-Clause.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies; the authors' names may not be used to promote products."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI).\n\nNo known vulnerabilities in this version."
+            }
+          ]
+        },
+        {
+          "name": "utils3d (commit 9a4eb15)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "utils3d is a library of 3D geometry helpers (cameras, projections, mesh and point operations). It is used by TRELLIS.2.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "utils3d is developed and maintained by Ruicheng Wang, a PhD student at the University of Science and Technology of China (USTC, China) and an intern at Microsoft Research Asia, and a co-author of TRELLIS.2.\n\nOwner is D5+M affiliated (USTC is on the US Entity List); the code is public, small and openly licensed, and is part of the published TRELLIS.2 release.\n\nThe PI confirmed on 8 Dec 2026 that the group does not intend to collaborate with the University of Science and Technology of China."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/EasternJournalist/utils3d\n\nMaintainer: Ruicheng Wang\n\nRelease: commit 9a4eb15e4021b67b12c460c7057d642626897ec8\n\nStars: 297. Forks: 41. Last commit: 2026-11-27.\n\nActivity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI). Pure Python, installed from the pinned commit; it adds moderngl 5.13.0 (MIT). No known vulnerabilities."
+            }
+          ]
+        },
+        {
+          "name": "65637-Wonka-jovox-v1 container image",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The container image holds the software environment for JoVox and TRELLIS.2: Python 3.10, PyTorch 2.6.0 and the packages reviewed in this addendum, with GPU builds for the GH200 nodes. The request lists no container; KSL builds the image from the form's package list.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "The image is built on NVIDIA's CUDA image (NVIDIA, United States) with the KSL network libraries for Shaheen III (libfabric, MPICH and the NCCL network plugin), and the packages reviewed in this addendum. The D5+M affiliations of CuMesh, FlexGEMM and utils3d are recorded in their own entries."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: Dockerfile by KSL (Dockerfiles/GPU/65637-Wonka-jovox-v1.dockerfile in kaust-rccl/sh3-gpu-images, merge 1486f0c)\n\nBase image: krccl/sh3-gpu-base:cuda12_6_3 (sha256:52e5b4909643eda47377237d0ec9d4b81d74313493ee295fa038d685a14687e3), nvidia/cuda:12.6.3-cudnn-devel-ubuntu22.04 with the KSL network layers (Dockerfiles/GPU/mpich-cuda-libfabric.dockerfile)\n\nImage: krccl/sh3-gpu-stack:65637-Wonka-jovox-v1, digest sha256:557e3e8d1fcb2f52a970c2d5dcab2d90f2a0053777968cbc0f963531cc2e714d\n\nSingularity image: sh3-gpu-images_65637-Wonka-jovox-v1.sif, 8,250,531,840 bytes, SHA-256 be09c023f67cc3a36684dfb173d563d91d62ba2009c0790c25bff5dc135748c7"
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: per component. The base image is under NVIDIA's CUDA license terms; the packages added are under the licenses recorded for each entry in this addendum."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 3,
+              "notes": "Versions as on the form, with these differences: PyTorch 2.6.0 and torchvision 0.21.0 are the CUDA 12.6 builds, as no CUDA 12.4 build exists for the GH200 nodes; Blender 5.3.0 is built from source; triton 3.5.1, einops, iopath 0.1.10 and moderngl 5.13.0 are added as dependencies.\n\nPyTorch, torchvision, NumPy, pandas, PyTorch3D, tqdm and OpenCV are already approved for this project.\n\nVersions changed for security, not on the form: setuptools 84.2.1 and wheel 0.48.0 (build tools), the newest releases with no known vulnerabilities for Python 3.10.\n\nCVE scan (Trivy, 8 Dec 2026), compared with the NVIDIA CUDA base image: the added layers bring 5 Critical and 62 High vulnerabilities.\n- pillow 11.3.0 (5 Critical, 36 High), transformers 4.57.3 (4 High) and flash-attn 2.7.3 (1 High): de-risked in their own entries above.\n- PyTorch 2.6.0 (1 High, fixed in 2.10.0): the version on the form; PyTorch is already approved for this project.\n- filelock 4.1.0 (1 High, file-locking issue in shared folders): a PyTorch dependency; the fixed release needs Python 3.11.\n- Python packages bundled inside Blender (urllib3 2.4.0, jaraco.context 5.3.0 and wheel 0.45.1, and urllib3 2.7.0, msgpack 1.1.2 and setuptools 70.3.0 inside its pip; 13 High): used only by Blender's own Python, which runs headless and offline.\n- Slurm PMI libraries of the KSL network layers (libpmi2-0, libslurm37; 6 High): Ubuntu packages with no fix, the same as in the other KSL images.\n\nDe-risking: the vulnerabilities need crafted input files, internet access or other local users' files; the project reads only its own data and the reviewed models, on a system with no internet access. This de-risks its use; the risk is scored Medium, 3."
+            }
+          ]
+        }
+      ],
+      "observations": "",
+      "recommendation": ""
+    },
+    {
+      "date": "2026-12-08",
+      "category": "models",
+      "artifacts": [
+        {
+          "name": "JoVox-64",
+          "is_proprietary": false,
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "JoVox-64 is the group's image-conditioned flow-matching transformer (1.54 billion parameters) that generates 64\u00b3 voxel structures from one image. It is used for inference, as the released model of the project's image-to-3D research.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: https://huggingface.co/xiangjuntang/JoVox-64\n\nDevelopers: Xiangjun Tang, Jianqi Chen, Peter Wonka (KAUST, Saudi Arabia)\n\nPublication: arXiv:2611.10690\n\nOwner: the PI's group at KAUST.\n\nNo D5+M affiliation found.\n\nThe weight file on Ibex is identical to the published one; their SHA-256 checksums match. Its config.yaml, needed to load the model, is moved with it."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license and copyright notices in copies, and state what was changed."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 1,
+              "notes": "Trained from scratch by the group on TRELLIS-500K (Sketchfab, 3D-FUTURE, HSSD and ABO subsets: 174,528 objects, about 50 rendered views each), approved for this project, and the voxel data of this addendum."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "Not fine-tuned. Trained from scratch for image-to-3D generation; used for inference on Shaheen III GPUP."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 1.54 \u00d7 10^9 parameters\n\nD \u2248 4.8 \u00d7 10^10 tokens (708,000 steps \u00d7 256 samples \u00d7 about 266 tokens per sample, from the 0.82 TFLOPs per forward pass the group reports)\n\nF \u2248 6 \u00d7 1.54 \u00d7 10^9 \u00d7 4.8 \u00d7 10^10 \u2248 4.5 \u00d7 10^20\n\n10^27 FLOPS check passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped. The weights are in safetensors format."
+            }
+          ]
+        },
+        {
+          "name": "JoVox-64 checkpoint 708000",
+          "is_proprietary": true,
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "JoVox-64 checkpoint 708000 is the full training state of JoVox-64 (weights, averaged weights, optimizer and random-number states), unreleased. It is used to continue training JoVox-64 on Shaheen III GPUP.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: Ibex, /ibex/project/c2243/exps/best_ckpt_backup/voxel_fm_64_xl_2l_global_b3_n36108_gkliid_b256_aug_anneal/708000\n\nDevelopers: Xiangjun Tang, Jianqi Chen, Peter Wonka (KAUST, Saudi Arabia)\n\nPublication: arXiv:2611.10690\n\nOwner: the PI's group at KAUST.\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: none; unreleased model owned by KAUST."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 1,
+              "notes": "Trained from scratch by the group on TRELLIS-500K (Sketchfab, 3D-FUTURE, HSSD and ABO subsets: 174,528 objects, about 50 rendered views each), approved for this project, and the voxel data of this addendum."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "Not fine-tuned. Trained from scratch; the group will continue full training of its own model on Shaheen III GPUP."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 1.54 \u00d7 10^9 parameters\n\nD \u2248 4.8 \u00d7 10^10 tokens (708,000 steps \u00d7 256 samples \u00d7 about 266 tokens per sample, from the 0.82 TFLOPs per forward pass the group reports)\n\nF \u2248 6 \u00d7 1.54 \u00d7 10^9 \u00d7 4.8 \u00d7 10^10 \u2248 4.5 \u00d7 10^20\n\n10^27 FLOPS check passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped.\n\nThe training-state files that use Python pickle (custom_checkpoint_0.pkl, random_states_0.pkl, optimizer.bin) were scanned with picklescan and modelscan: they hold only tensors, NumPy arrays and standard containers, and no code."
+            }
+          ]
+        },
+        {
+          "name": "JoVox 256\u00b3 checkpoint 740000",
+          "is_proprietary": true,
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "JoVox 256\u00b3 checkpoint 740000 is the full training state of JoVox extended to 256\u00b3 voxels (1.54 billion parameters), unreleased. It is used to continue training at the higher resolution on Shaheen III GPUP.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: Ibex, /ibex/project/c2243/release_extract/r256/release_ckpt/voxelgen/voxel_fm_256/740000\n\nDevelopers: Xiangjun Tang, Jianqi Chen, Peter Wonka (KAUST, Saudi Arabia)\n\nPublication: arXiv:2611.10690\n\nOwner: the PI's group at KAUST.\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: none; unreleased model owned by KAUST."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 1,
+              "notes": "Fine-tuned by the group from JoVox-64 checkpoint 708000 on the same data. Trained from scratch by the group on TRELLIS-500K (Sketchfab, 3D-FUTURE, HSSD and ABO subsets: 174,528 objects, about 50 rendered views each), approved for this project, and the voxel data of this addendum."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "Fine-tuned from the group's own 64\u00b3 model to 256\u00b3 on the same data; the group will continue full training on Shaheen III GPUP."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 1.54 \u00d7 10^9 parameters\n\nD: the group gives no token count. Even at 100 times the tokens per sample of the 64\u00b3 model (about 26,600) for 740,000 steps of 256 samples, D \u2248 5.0 \u00d7 10^12\n\nF \u2248 6 \u00d7 1.54 \u00d7 10^9 \u00d7 5.0 \u00d7 10^12 \u2248 4.7 \u00d7 10^22, added to the 4.5 \u00d7 10^20 of the 64\u00b3 model\n\n10^27 FLOPS check passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped.\n\nThe training-state files that use Python pickle (custom_checkpoint_0.pkl, random_states_0.pkl, optimizer.bin) were scanned with picklescan and modelscan: they hold only tensors, NumPy arrays and standard containers, and no code."
+            }
+          ]
+        },
+        {
+          "name": "DINOv3 ViT-L/16 (facebook/dinov3-vitl16-pretrain-lvd1689m)",
+          "is_proprietary": false,
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "DINOv3 ViT-L/16 is Meta's self-supervised image encoder (0.3 billion parameters). It encodes the condition image for JoVox; frozen, inference only.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m, revision ea8dc28 (the current one)\n\nDownloads last month: 632,759\n\nOwner: Meta AI (United States).\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: DINOv3 License (Meta), read on the model's repository.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license with copies; acknowledge DINOv3 in publications; not for military, weapons, nuclear or espionage uses, or uses subject to arms-export rules."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 2,
+              "notes": "Pre-trained on LVD-1689M, Meta's curated collection of 1.689 billion web images (described in arXiv:2508.10104, not released); ViT-L/16 is distilled from the 7-billion-parameter DINOv3 model."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "This model has not been fine-tuned on any downstream task, according to the model card."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 3.0 \u00d7 10^8 parameters\n\nD \u2248 1.7 \u00d7 10^13 tokens (upper bound: 10 passes over 1.689 billion images at about 1,000 patch tokens each)\n\nF \u2248 6 \u00d7 3.0 \u00d7 10^8 \u00d7 1.7 \u00d7 10^13 \u2248 3.1 \u00d7 10^22; with the teacher's forward passes (2 \u00d7 6.7 \u00d7 10^9 \u00d7 1.7 \u00d7 10^13 \u2248 2.3 \u00d7 10^23), below 3 \u00d7 10^23\n\n10^27 FLOPS check passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped. The weights are in safetensors format."
+            }
+          ]
+        },
+        {
+          "name": "RMBG-2.0 (briaai/RMBG-2.0)",
+          "is_proprietary": false,
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "RMBG-2.0 is BRIA AI's background-removal model (0.22 billion parameters). It removes the background of input images before they are given to JoVox; inference only.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 2,
+              "notes": "The model card has no mention of sensitive terms. The model code, loaded with the model, holds the 219 category names of the DIS5K segmentation benchmark, mostly everyday objects, among them a few weapon and military names (such as Missile, Rifle, Tank and UAV). The list is used only by an optional training head that is switched off; the model only separates an object from its background and has no category output."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: https://huggingface.co/briaai/RMBG-2.0, revision 31cc7f7, with its model code (birefnet.py, from the open BiRefNet project of Peng Zheng, now at the University of Trento, Italy; MIT)\n\nDownloads last month: 369,887\n\nOwner: BRIA AI (Israel).\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Creative Commons Attribution-NonCommercial 4.0 (BRIA's RMBG-2.0 terms, accepted on the model page).\n\nPermissions: free to use, change and share for non-commercial purposes (personal, academic or non-profit).\n\nObligation: credit BRIA AI; commercial use needs a separate agreement with BRIA."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 2,
+              "notes": "Trained on more than 15,000 manually labelled images licensed by BRIA (described on the model card, not released)."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "This model has not been fine-tuned on any downstream task, according to the model card."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 2.2 \u00d7 10^8 parameters\n\nD \u2248 2.5 \u00d7 10^11 tokens (upper bound: 15,000 images, 1,000 passes, about 16,000 patch tokens per image)\n\nF \u2248 6 \u00d7 2.2 \u00d7 10^8 \u00d7 2.5 \u00d7 10^11 \u2248 3.3 \u00d7 10^20\n\n10^27 FLOPS check passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "Inspection completed. The model code (birefnet.py and its configuration, and the copy in the transformers module cache) was inspected: the matches are names in the benchmark's category list, which the model does not use. The code makes no network calls and runs no outside code. The weights are in safetensors format."
+            }
+          ]
+        },
+        {
+          "name": "Torch hub cache (DINOv2 ViT-L/14, AlexNet)",
+          "is_proprietary": false,
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The torch hub cache holds DINOv2 ViT-L/14 (with and without registers, 0.3 billion parameters each) and AlexNet (61 million parameters), with the DINOv2 hub code. They compute the DINO_V and LPIPS_V evaluation metrics; frozen, inference only.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: Ibex, /ibex/project/c2243/torch_hub (dinov2_vitl14_pretrain.pth, dinov2_vitl14_reg4_pretrain.pth, alexnet-owt-7be5be79.pth and facebookresearch_dinov2_main)\n\nOwner: Meta AI (DINOv2; United States) and the PyTorch project (AlexNet weights in torchvision; United States).\n\nThe AlexNet file's SHA-256 matches the published checksum in its name.\n\nNo D5+M affiliation found.\n\nThe cache also holds VGG16 weights (vgg16-397923af.pth), which are not on the form; they are not reviewed and not moved."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache License 2.0 (DINOv2 code and weights); BSD 3-Clause (torchvision AlexNet weights).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license and copyright notices in copies."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 2,
+              "notes": "DINOv2: pre-trained on LVD-142M, Meta's curated collection of 142 million images (described in arXiv:2304.07193, not released). AlexNet: trained on ImageNet-1k (1.28 million images)."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "These models have not been fine-tuned on any downstream task."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nDINOv2 ViT-L/14: N = 3.0 \u00d7 10^8; D \u2248 1.2 \u00d7 10^12 tokens (upper bound: 625,000 iterations \u00d7 2,048 images \u00d7 about 904 tokens); F \u2248 2.2 \u00d7 10^21 for each of the two models\n\nAlexNet: about 0.7 GFLOPs per image \u00d7 3 \u00d7 1.28 million images \u00d7 90 passes \u2248 2.4 \u00d7 10^17\n\n10^27 FLOPS check passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped.\n\nThe weight files were scanned with picklescan and modelscan; no unsafe content was found."
+            }
+          ]
+        }
+      ],
+      "observations": "",
+      "recommendation": ""
+    }
+  ],
   "_submission_history": [
     {
       "timestamp": "2026-05-03T20:51:19.670331",
