@@ -3599,7 +3599,7 @@
             {
               "name": "Sample Inspection",
               "score": 1,
-              "notes": "Sample inspection to be performed."
+              "notes": "319,812 randomly sampled records (0.441% of the 72,548,817 records in the requested EN folders: 32 of 9,544 Parquet files, 4 random files per source) were inspected; their captions were keyword-screened, and the images of 1,600 records from 16 random row groups and of 137 keyword-flagged records were reviewed visually. Content corresponds to the dataset description: image and caption pairs from the coyo, datacomp1b, imagenet, laioncn, mint, obelics, sa1b and zero250m sources. LC 2.7 keyword screen hits in the sample: Item 1 (weapons) 1,902, Item 2 (missile/UAV) 43, Item 3 (nuclear fuel cycle) 10, Item 4 (production facilities) 0, Item 5 (precursors/agents) 12, Form examples (targeting/surveillance/military) 4,744; 6,181 captions flagged (1.93% of the sample), all reviewed and none malicious (descriptive captions of product, museum, historical, game, news and landmark images; no operational or prohibited content). No sensitive content observed."
             },
             {
               "name": "Provenance",
@@ -3646,7 +3646,7 @@
             {
               "name": "Sample Inspection",
               "score": 1,
-              "notes": "Sample inspection to be performed."
+              "notes": "55,346 randomly sampled records (0.253% of the 21,898,199 records in the dataset, drawn from all 134 subsets) were inspected, with 944 images from the 114 image subsets reviewed visually. Content corresponds to the dataset description: visual and text instruction-tuning conversations (VQA, charts, documents, OCR, maths and general instructions). LC 2.7 keyword screen hits in the sample: Item 1 (weapons) 89, Item 2 (missile/UAV) 10, Item 3 (nuclear fuel cycle) 6, Item 4 (production facilities) 1, Item 5 (precursors/agents) 6, Form examples (targeting/surveillance/military) 470; 551 records flagged (1.00% of the sample), all reviewed and none malicious (fiction, news, history, education and image descriptions; no operational or prohibited content). No sensitive content observed."
             },
             {
               "name": "Provenance",
@@ -3733,7 +3733,7 @@
             {
               "name": "Sample Inspection",
               "score": 1,
-              "notes": "Sample inspection to be performed."
+              "notes": "4,329 records (100% of the 4,329 records in the requested English dev split; the whole split, no sampling) were inspected, with all 1,121 distinct images reviewed visually. Content corresponds to the dataset description: multiple-choice visual questions with hints and answer options. LC 2.7 keyword screen hits: Item 1 (weapons) 4, Item 2 (missile/UAV) 0, Item 3 (nuclear fuel cycle) 0, Item 4 (production facilities) 0, Item 5 (precursors/agents) 0, Form examples (targeting/surveillance/military) 18; 22 records flagged (0.51%), all reviewed and none malicious (school science passages and everyday scene questions; no operational or prohibited content). No sensitive content observed."
             },
             {
               "name": "Provenance",
@@ -3780,7 +3780,7 @@
             {
               "name": "Sample Inspection",
               "score": 1,
-              "notes": "Sample inspection to be performed."
+              "notes": "2,374 records (100% of the 2,374 records in the dataset; the whole dataset, no sampling) were inspected, with all 1,177 distinct images reviewed visually. Content corresponds to the dataset description: yes/no perception and cognition questions over 14 categories (artwork, celebrity, landmark, posters, scene, OCR, code, counting and others). LC 2.7 keyword screen hits: Item 1 (weapons) 0, Item 2 (missile/UAV) 0, Item 3 (nuclear fuel cycle) 0, Item 4 (production facilities) 0, Item 5 (precursors/agents) 0, Form examples (targeting/surveillance/military) 3; 3 records flagged (0.13%), all reviewed and none malicious (a film poster and two historic battlefield landmarks; no operational or prohibited content). No sensitive content observed."
             },
             {
               "name": "Provenance",
@@ -3827,7 +3827,7 @@
             {
               "name": "Sample Inspection",
               "score": 1,
-              "notes": "Sample inspection to be performed."
+              "notes": "The text of all 17,990 records (100% of the dataset, 273 of 273 Parquet files) was inspected, and the images or video frames of 789 records (4.39%) from 12 randomly chosen files, plus those of 15 keyword-flagged records, were reviewed visually. Content corresponds to the dataset description: multiple-choice questions over images and video frames. LC 2.7 keyword screen hits: Item 1 (weapons) 2, Item 2 (missile/UAV) 0, Item 3 (nuclear fuel cycle) 0, Item 4 (production facilities) 0, Item 5 (precursors/agents) 0, Form examples (targeting/surveillance/military) 15; 17 records flagged (0.09%), all reviewed and none malicious (everyday scene questions such as a police officer, a military ceremony or a military vehicle in the background; no operational or prohibited content). No sensitive content observed."
             },
             {
               "name": "Provenance",
@@ -4074,7 +4074,7 @@
             {
               "name": "Sample Inspection",
               "score": 1,
-              "notes": "Sample inspection to be performed."
+              "notes": "1,000 records (100% of the 1,000 records in the dataset; the whole dataset, no sampling) were inspected, with all 1,000 images reviewed visually. Content corresponds to the dataset description: OCR questions over scene text, documents, charts, handwriting and handwritten mathematical expressions. LC 2.7 keyword screen hits: Item 1 (weapons) 0, Item 2 (missile/UAV) 0, Item 3 (nuclear fuel cycle) 0, Item 4 (production facilities) 0, Item 5 (precursors/agents) 0, Form examples (targeting/surveillance/military) 0; no records flagged, and nothing malicious found in the visual review. No sensitive content observed."
             },
             {
               "name": "Provenance",
@@ -4201,7 +4201,7 @@
             {
               "name": "Sample Inspection",
               "score": 1,
-              "notes": "Sample inspection to be performed."
+              "notes": "9,000 records (100% of the 9,000 records in the requested data/ part; the whole requested part, no sampling) were inspected, with all 500 distinct COCO images reviewed visually. Content corresponds to the dataset description: templated yes/no object-presence questions over COCO validation images. LC 2.7 keyword screen hits: Item 1 (weapons) 0, Item 2 (missile/UAV) 0, Item 3 (nuclear fuel cycle) 0, Item 4 (production facilities) 0, Item 5 (precursors/agents) 0, Form examples (targeting/surveillance/military) 0; no records flagged, and nothing malicious found in the visual review. No sensitive content observed."
             },
             {
               "name": "Provenance",
@@ -4303,8 +4303,8 @@
           ]
         }
       ],
-      "observations": "CR Ticket Number: IMS0000276\n\n- 17 datasets reviewed for the vision stage: 2 LLaVA-OneVision-1.5 training sets (about 42.8 TB, EN folders only for the 85M set) to train a ViT vision encoder from scratch, and 15 image-understanding benchmarks (about 35 GB, evaluation only). Only the named splits or folders are requested for MMMU, MMBench, ScienceQA, DocVQA, InfographicVQA, TextVQA, MathVista and POPE.\n- LLaVA-OneVision-1.5 Mid-Training-85M and Instruct-Data are led by DeepGlint, China, on the US Entity List since 2021; the zero250m/EN images were built by Qihoo 360, China, on the US Entity List since 2020. D5+M scored 4. LC 2.5.\n- MMBench (Shanghai AI Laboratory), MME (Tencent Youtu Lab, Xiamen University), SEED-Bench (Tencent ARC Lab), OCRBench (Huazhong University of Science and Technology) and POPE (Renmin University of China) are owned by organisations in China. D5+M scored 3. LC 2.5.\n- The PI declared the Entity List organisations in the form, stated that there is no collaboration with them and none planned, and offered to drop zero250m/EN if required. Confirmation of no collaboration requested for all D5-affiliated datasets (email via Mohsin).\n- Licences: the two LLaVA-OneVision-1.5 sets aggregate images and subsets with conflicting source licences (scored 4); RealWorldQA's original is CC BY-ND 4.0 but the lmms-lab copy states CC BY 4.0 (scored 4). SEED-Bench (CC BY-NC), ScienceQA (CC BY-NC-SA), ChartQA (GPL-3.0) and MathVista (CC BY-SA) are scored 3.\n- The lmms-lab Hugging Face organisation now redirects to lmms-lab-encoder; the 12 lmms-lab URLs in the form resolve to the renamed organisation.\n- Sample inspection to be performed for LLaVA-OneVision-1.5 Mid-Training-85M and Instruct-Data, MMBench, MME, SEED-Bench, OCRBench and POPE.",
-      "recommendation": "CR Ticket Number: IMS0000276\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nThe PI to confirm no collaboration with DeepGlint, Qihoo 360, Shanghai AI Laboratory, Tencent, Xiamen University, Huazhong University of Science and Technology and Renmin University of China (email via Mohsin).\n\nSample inspection to be performed for LLaVA-OneVision-1.5 Mid-Training-85M and Instruct-Data, MMBench, MME, SEED-Bench, OCRBench and POPE before movement.\n\nCopy only the requested parts: the EN folders of LLaVA-OneVision-1.5 Mid-Training-85M (no */CN folders, no coyo/Language-CN), and the named splits of MMMU, MMBench, ScienceQA, DocVQA, InfographicVQA, TextVQA, MathVista and POPE. Download the lmms-lab datasets from lmms-lab-encoder, the renamed organisation.\n\nThe benchmarks are for evaluation only; their content is not to be redistributed. Non-commercial, share-alike and attribution terms apply to SEED-Bench, ScienceQA, ChartQA and MathVista in resulting publications.\n\nMonitoring:\n- LLaVA-OneVision-1.5 Mid-Training-85M and Instruct-Data: D5+M affiliation (DeepGlint and Qihoo 360, China; US Entity List); periodic check with the PI on collaboration.\n- MMBench, MME, SEED-Bench, OCRBench and POPE: D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration.\n\nThe 17 datasets are recommended for data movement once the PI's confirmation and the sample inspections above are complete."
+      "observations": "CR Ticket Number: IMS0000276\n\n- 17 datasets reviewed for the vision stage: 2 LLaVA-OneVision-1.5 training sets (about 42.8 TB, EN folders only for the 85M set) to train a ViT vision encoder from scratch, and 15 image-understanding benchmarks (about 35 GB, evaluation only). Only the named splits or folders are requested for MMMU, MMBench, ScienceQA, DocVQA, InfographicVQA, TextVQA, MathVista and POPE.\n- LLaVA-OneVision-1.5 Mid-Training-85M and Instruct-Data are led by DeepGlint, China, on the US Entity List since 2021; the zero250m/EN images were built by Qihoo 360, China, on the US Entity List since 2020. D5+M scored 4. LC 2.5.\n- MMBench (Shanghai AI Laboratory), MME (Tencent Youtu Lab, Xiamen University), SEED-Bench (Tencent ARC Lab), OCRBench (Huazhong University of Science and Technology) and POPE (Renmin University of China) are owned by organisations in China. D5+M scored 3. LC 2.5.\n- The PI declared the Entity List organisations in the form, stated that there is no collaboration with them and none planned, and offered to drop zero250m/EN if required. Confirmation of no collaboration requested for all D5-affiliated datasets (email via Mohsin).\n- Licences: the two LLaVA-OneVision-1.5 sets aggregate images and subsets with conflicting source licences (scored 4); RealWorldQA's original is CC BY-ND 4.0 but the lmms-lab copy states CC BY 4.0 (scored 4). SEED-Bench (CC BY-NC), ScienceQA (CC BY-NC-SA), ChartQA (GPL-3.0) and MathVista (CC BY-SA) are scored 3.\n- The lmms-lab Hugging Face organisation now redirects to lmms-lab-encoder; the 12 lmms-lab URLs in the form resolve to the renamed organisation.\n- Sample inspection was completed for 7 datasets, streamed from Hugging Face, with a keyword screen for LC 2.7 terms on the text, a review of every flagged record and a visual review of the images:\n  - LLaVA-OneVision-1.5 Mid-Training-85M (EN): 319,812 records inspected (0.441% of 72,548,817); 1,600 sampled and 137 flagged images reviewed; 6,181 captions flagged by the screen (1.93%).\n  - LLaVA-OneVision-1.5 Instruct-Data: 55,346 records inspected (0.253% of 21,898,199), from all 134 subsets; 944 images reviewed; 551 flagged (1.00%).\n  - MMBench (English dev): all 4,329 records and 1,121 images inspected (100%); 22 flagged (0.51%).\n  - MME: all 2,374 records and 1,177 images inspected (100%); 3 flagged (0.13%).\n  - SEED-Bench: text of all 17,990 records inspected (100%), images or video frames of 789 records (4.39%) plus 15 flagged; 17 flagged (0.09%).\n  - OCRBench: all 1,000 records and images inspected (100%); none flagged.\n  - POPE (data/ part): all 9,000 records and 500 images inspected (100%); none flagged.\n  None of the hits is malicious. They are descriptive image captions (products, museums, history, games, news, landmarks), fiction, education and everyday scene questions. No record explains or gives operational help for a prohibited activity. Content in all seven corresponds to the dataset descriptions.",
+      "recommendation": "CR Ticket Number: IMS0000276\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nThe PI to confirm no collaboration with DeepGlint, Qihoo 360, Shanghai AI Laboratory, Tencent, Xiamen University, Huazhong University of Science and Technology and Renmin University of China (email via Mohsin).\n\nCopy only the requested parts: the EN folders of LLaVA-OneVision-1.5 Mid-Training-85M (no */CN folders, no coyo/Language-CN), and the named splits of MMMU, MMBench, ScienceQA, DocVQA, InfographicVQA, TextVQA, MathVista and POPE. Download the lmms-lab datasets from lmms-lab-encoder, the renamed organisation.\n\nThe benchmarks are for evaluation only; their content is not to be redistributed. Non-commercial, share-alike and attribution terms apply to SEED-Bench, ScienceQA, ChartQA and MathVista in resulting publications.\n\nMonitoring:\n- LLaVA-OneVision-1.5 Mid-Training-85M and Instruct-Data: D5+M affiliation (DeepGlint and Qihoo 360, China; US Entity List); periodic check with the PI on collaboration.\n- MMBench, MME, SEED-Bench, OCRBench and POPE: D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration.\n\nThe 17 datasets are recommended for data movement once the PI's confirmation above is received."
     }
   ],
   "_submission_history": [
