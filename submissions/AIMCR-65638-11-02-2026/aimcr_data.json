@@ -3589,7 +3589,7 @@
             {
               "name": "D5+M affiliation Screening (LC 2.5)",
               "score": 4,
-              "notes": "Primary owner is DeepGlint (Beijing Geling Shentong Information Technology; US Entity List since 2021) based in Beijing, China. Co-creators include LMMs-Lab and Qihoo 360 (builder of the Zero250M images in zero250m/EN; US Entity List since 2020) affiliated with China. D5-country affiliation found."
+              "notes": "Primary owner is DeepGlint (Beijing Geling Shentong Information Technology; US Entity List since 2021) based in Beijing, China. Co-creators include LMMs-Lab and Qihoo 360 (builder of the Zero250M images in zero250m/EN; US Entity List since 2020) affiliated with China. D5-country affiliation found.\n\nPI clarification (2026-12-20): No external collaboration is planned with any of these entities."
             },
             {
               "name": "Prompts / Fine-tuning Scripts",
@@ -3636,7 +3636,7 @@
             {
               "name": "D5+M affiliation Screening (LC 2.5)",
               "score": 4,
-              "notes": "Primary owner is DeepGlint (Beijing Geling Shentong Information Technology; US Entity List since 2021) based in Beijing, China. Co-creators include the LLaVA-OneVision community contributors (LMMs-Lab and DeepGlint) affiliated with China. D5-country affiliation found."
+              "notes": "Primary owner is DeepGlint (Beijing Geling Shentong Information Technology; US Entity List since 2021) based in Beijing, China. Co-creators include the LLaVA-OneVision community contributors (LMMs-Lab and DeepGlint) affiliated with China. D5-country affiliation found.\n\nPI clarification (2026-12-20): No external collaboration is planned with any of these entities."
             },
             {
               "name": "Prompts / Fine-tuning Scripts",
@@ -3723,7 +3723,7 @@
             {
               "name": "D5+M affiliation Screening (LC 2.5)",
               "score": 3,
-              "notes": "Primary owner is Shanghai AI Laboratory (OpenCompass) based in Shanghai, China. Co-creators include The Chinese University of Hong Kong and Zhejiang University affiliated with China. D5-country affiliation found."
+              "notes": "Primary owner is Shanghai AI Laboratory (OpenCompass) based in Shanghai, China. Co-creators include The Chinese University of Hong Kong and Zhejiang University affiliated with China. D5-country affiliation found.\n\nPI clarification (2026-12-20): No external collaboration is planned with any of these entities."
             },
             {
               "name": "Prompts / Fine-tuning Scripts",
@@ -3770,7 +3770,7 @@
             {
               "name": "D5+M affiliation Screening (LC 2.5)",
               "score": 3,
-              "notes": "Primary owner is Tencent Youtu Lab based in Shanghai, China. Co-creators include Nanjing University, Xiamen University and the Institute of Automation, Chinese Academy of Sciences (CASIA) affiliated with China. D5-country affiliation found."
+              "notes": "Primary owner is Tencent Youtu Lab based in Shanghai, China. Co-creators include Nanjing University, Xiamen University and the Institute of Automation, Chinese Academy of Sciences (CASIA) affiliated with China. D5-country affiliation found.\n\nPI clarification (2026-12-20): No external collaboration is planned with any of these entities."
             },
             {
               "name": "Prompts / Fine-tuning Scripts",
@@ -3817,7 +3817,7 @@
             {
               "name": "D5+M affiliation Screening (LC 2.5)",
               "score": 3,
-              "notes": "Primary owner is Tencent ARC Lab based in Shenzhen, China. Co-creators include Tencent AI Lab affiliated with China. D5-country affiliation found."
+              "notes": "Primary owner is Tencent ARC Lab based in Shenzhen, China. Co-creators include Tencent AI Lab affiliated with China. D5-country affiliation found.\n\nPI clarification (2026-12-20): No external collaboration is planned with any of these entities."
             },
             {
               "name": "Prompts / Fine-tuning Scripts",
@@ -4064,7 +4064,7 @@
             {
               "name": "D5+M affiliation Screening (LC 2.5)",
               "score": 3,
-              "notes": "Primary owner is Huazhong University of Science and Technology based in Wuhan, China. Co-creators include South China University of Technology, University of Science and Technology Beijing and the Chinese Academy of Sciences affiliated with China. D5-country affiliation found."
+              "notes": "Primary owner is Huazhong University of Science and Technology based in Wuhan, China. Co-creators include South China University of Technology, University of Science and Technology Beijing and the Chinese Academy of Sciences affiliated with China. D5-country affiliation found.\n\nPI clarification (2026-12-20): No external collaboration is planned with any of these entities."
             },
             {
               "name": "Prompts / Fine-tuning Scripts",
@@ -4191,7 +4191,7 @@
             {
               "name": "D5+M affiliation Screening (LC 2.5)",
               "score": 3,
-              "notes": "Primary owner is Renmin University of China based in Beijing, China. Co-creators include Meituan Group affiliated with China. D5-country affiliation found."
+              "notes": "Primary owner is Renmin University of China based in Beijing, China. Co-creators include Meituan Group affiliated with China. D5-country affiliation found.\n\nPI clarification (2026-12-20): No external collaboration is planned with any of these entities."
             },
             {
               "name": "Prompts / Fine-tuning Scripts",
@@ -4303,8 +4303,8 @@
           ]
         }
       ],
-      "observations": "CR Ticket Number: IMS0000276\n\n- 17 datasets reviewed for the vision stage: 2 LLaVA-OneVision-1.5 training sets (about 42.8 TB, EN folders only for the 85M set) to train a ViT vision encoder from scratch, and 15 image-understanding benchmarks (about 35 GB, evaluation only). Only the named splits or folders are requested for MMMU, MMBench, ScienceQA, DocVQA, InfographicVQA, TextVQA, MathVista and POPE.\n- LLaVA-OneVision-1.5 Mid-Training-85M and Instruct-Data are led by DeepGlint, China, on the US Entity List since 2021; the zero250m/EN images were built by Qihoo 360, China, on the US Entity List since 2020. D5+M scored 4. LC 2.5.\n- MMBench (Shanghai AI Laboratory), MME (Tencent Youtu Lab, Xiamen University), SEED-Bench (Tencent ARC Lab), OCRBench (Huazhong University of Science and Technology) and POPE (Renmin University of China) are owned by organisations in China. D5+M scored 3. LC 2.5.\n- The PI declared the Entity List organisations in the form, stated that there is no collaboration with them and none planned, and offered to drop zero250m/EN if required. Confirmation of no collaboration requested for all D5-affiliated datasets (email via Mohsin).\n- Licences: the two LLaVA-OneVision-1.5 sets aggregate images and subsets with conflicting source licences (scored 4); RealWorldQA's original is CC BY-ND 4.0 but the lmms-lab copy states CC BY 4.0 (scored 4). SEED-Bench (CC BY-NC), ScienceQA (CC BY-NC-SA), ChartQA (GPL-3.0) and MathVista (CC BY-SA) are scored 3.\n- The lmms-lab Hugging Face organisation now redirects to lmms-lab-encoder; the 12 lmms-lab URLs in the form resolve to the renamed organisation.\n- Sample inspection was completed for 7 datasets, streamed from Hugging Face, with a keyword screen for LC 2.7 terms on the text, a review of every flagged record and a visual review of the images:\n  - LLaVA-OneVision-1.5 Mid-Training-85M (EN): 319,812 records inspected (0.441% of 72,548,817); 1,600 sampled and 137 flagged images reviewed; 6,181 captions flagged by the screen (1.93%).\n  - LLaVA-OneVision-1.5 Instruct-Data: 55,346 records inspected (0.253% of 21,898,199), from all 134 subsets; 944 images reviewed; 551 flagged (1.00%).\n  - MMBench (English dev): all 4,329 records and 1,121 images inspected (100%); 22 flagged (0.51%).\n  - MME: all 2,374 records and 1,177 images inspected (100%); 3 flagged (0.13%).\n  - SEED-Bench: text of all 17,990 records inspected (100%), images or video frames of 789 records (4.39%) plus 15 flagged; 17 flagged (0.09%).\n  - OCRBench: all 1,000 records and images inspected (100%); none flagged.\n  - POPE (data/ part): all 9,000 records and 500 images inspected (100%); none flagged.\n  None of the hits is malicious. They are descriptive image captions (products, museums, history, games, news, landmarks), fiction, education and everyday scene questions. No record explains or gives operational help for a prohibited activity. Content in all seven corresponds to the dataset descriptions.",
-      "recommendation": "CR Ticket Number: IMS0000276\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nThe PI to confirm no collaboration with DeepGlint, Qihoo 360, Shanghai AI Laboratory, Tencent, Xiamen University, Huazhong University of Science and Technology and Renmin University of China (email via Mohsin).\n\nCopy only the requested parts: the EN folders of LLaVA-OneVision-1.5 Mid-Training-85M (no */CN folders, no coyo/Language-CN), and the named splits of MMMU, MMBench, ScienceQA, DocVQA, InfographicVQA, TextVQA, MathVista and POPE. Download the lmms-lab datasets from lmms-lab-encoder, the renamed organisation.\n\nThe benchmarks are for evaluation only; their content is not to be redistributed. Non-commercial, share-alike and attribution terms apply to SEED-Bench, ScienceQA, ChartQA and MathVista in resulting publications.\n\nMonitoring:\n- LLaVA-OneVision-1.5 Mid-Training-85M and Instruct-Data: D5+M affiliation (DeepGlint and Qihoo 360, China; US Entity List); periodic check with the PI on collaboration.\n- MMBench, MME, SEED-Bench, OCRBench and POPE: D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration.\n\nThe 17 datasets are recommended for data movement once the PI's confirmation above is received."
+      "observations": "CR Ticket Number: IMS0000276\n\n- 17 datasets reviewed for the vision stage: 2 LLaVA-OneVision-1.5 training sets (about 42.8 TB, EN folders only for the 85M set) to train a ViT vision encoder from scratch, and 15 image-understanding benchmarks (about 35 GB, evaluation only). Only the named splits or folders are requested for MMMU, MMBench, ScienceQA, DocVQA, InfographicVQA, TextVQA, MathVista and POPE.\n- LLaVA-OneVision-1.5 Mid-Training-85M and Instruct-Data are led by DeepGlint, China, on the US Entity List since 2021; the zero250m/EN images were built by Qihoo 360, China, on the US Entity List since 2020. D5+M scored 4. LC 2.5.\n- MMBench (Shanghai AI Laboratory), MME (Tencent Youtu Lab, Xiamen University), SEED-Bench (Tencent ARC Lab), OCRBench (Huazhong University of Science and Technology) and POPE (Renmin University of China) are owned by organisations in China. D5+M scored 3. LC 2.5.\n- The PI declared the Entity List organisations in the form, stated that there is no collaboration with them and none planned, and offered to drop zero250m/EN if required. Confirmation of no collaboration received from the PI for all D5-affiliated datasets (2026-12-20).\n- Licences: the two LLaVA-OneVision-1.5 sets aggregate images and subsets with conflicting source licences (scored 4); RealWorldQA's original is CC BY-ND 4.0 but the lmms-lab copy states CC BY 4.0 (scored 4). SEED-Bench (CC BY-NC), ScienceQA (CC BY-NC-SA), ChartQA (GPL-3.0) and MathVista (CC BY-SA) are scored 3.\n- MMStar and AI2D were dropped by the PI because no licence could be found for them; they are not part of this review.\n- The lmms-lab Hugging Face organisation now redirects to lmms-lab-encoder; the 12 lmms-lab URLs in the form resolve to the renamed organisation.\n- Sample inspection was completed for 7 datasets, streamed from Hugging Face, with a keyword screen for LC 2.7 terms on the text, a review of every flagged record and a visual review of the images:\n  - LLaVA-OneVision-1.5 Mid-Training-85M (EN): 319,812 records inspected (0.441% of 72,548,817); 1,600 sampled and 137 flagged images reviewed; 6,181 captions flagged by the screen (1.93%).\n  - LLaVA-OneVision-1.5 Instruct-Data: 55,346 records inspected (0.253% of 21,898,199), from all 134 subsets; 944 images reviewed; 551 flagged (1.00%).\n  - MMBench (English dev): all 4,329 records and 1,121 images inspected (100%); 22 flagged (0.51%).\n  - MME: all 2,374 records and 1,177 images inspected (100%); 3 flagged (0.13%).\n  - SEED-Bench: text of all 17,990 records inspected (100%), images or video frames of 789 records (4.39%) plus 15 flagged; 17 flagged (0.09%).\n  - OCRBench: all 1,000 records and images inspected (100%); none flagged.\n  - POPE (data/ part): all 9,000 records and 500 images inspected (100%); none flagged.\n  None of the hits is malicious. They are descriptive image captions (products, museums, history, games, news, landmarks), fiction, education and everyday scene questions. No record explains or gives operational help for a prohibited activity. Content in all seven corresponds to the dataset descriptions.",
+      "recommendation": "CR Ticket Number: IMS0000276\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nCopy only the requested parts: the EN folders of LLaVA-OneVision-1.5 Mid-Training-85M (no */CN folders, no coyo/Language-CN), and the named splits of MMMU, MMBench, ScienceQA, DocVQA, InfographicVQA, TextVQA, MathVista and POPE. Download the lmms-lab datasets from lmms-lab-encoder, the renamed organisation.\n\nMMStar and AI2D are not to be copied (dropped by the PI).\n\nThe benchmarks are for evaluation only; their content is not to be redistributed. Non-commercial, share-alike and attribution terms apply to SEED-Bench, ScienceQA, ChartQA and MathVista in resulting publications.\n\nMonitoring:\n- LLaVA-OneVision-1.5 Mid-Training-85M and Instruct-Data: D5+M affiliation (DeepGlint and Qihoo 360, China; US Entity List); periodic check with the PI on collaboration.\n- MMBench, MME, SEED-Bench, OCRBench and POPE: D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration.\n\nThe 17 datasets are recommended for data movement."
     }
   ],
   "_submission_history": [
