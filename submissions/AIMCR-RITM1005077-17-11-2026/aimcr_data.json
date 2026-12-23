@@ -969,8 +969,8 @@
         },
         {
           "name": "License / Permissions",
-          "score": 3,
-          "notes": "License: Apache-2.0 on the model card and GitHub repository, However the weights are derived from Meta-Llama-3.1-8B-Instruct, which has the Llama 3.1 Community License. Permissions: research and commercial use, modification and redistribution, royalty-free. Restrictions: user-threshold clause."
+          "score": 2,
+          "notes": "Apache-2.0 (per model card) + Llama 3.1 Community License (base model). Use for fundamental research is permitted, subject to Meta's Acceptable Use Policy; redistribution of the model or derivatives requires including both licenses, attribution notices and \"Built with Llama\" labeling."
         },
         {
           "name": "Training Data Documentation",
@@ -993,16 +993,29 @@
           "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
         }
       ],
-      "is_proprietary": false
+      "is_proprietary": false,
+      "monitoring": {
+        "flagged_date": "2026-12-23 13:50:54",
+        "notes": [],
+        "candidate": true
+      }
     }
   ],
   "observations": "- 19 third-party packages, 1 dataset and 6 models reviewed for Objective O1 (VLM fine-tuning and self-improvement). Artifacts added by email at the first-review stage are covered.\n- Third-Party Software section passes (score 9) after vLLM and Pillow were updated; the highest remaining check is 4 (High CVEs in Transformers 4.57.1 and FlashAttention 2.8.3).\n- vLLM: the requested 0.12.0 has 2 Critical CVEs (remote code execution through the multimodal endpoint, CVE-2026-22778; authentication bypass, CVE-2026-48746) and 12 High. Reviewed at 0.34.0 instead: no CVEs in vLLM; 1 Medium and 1 Low in setuptools in its 199-package tree. Scored 2. vLLM 0.34.0 requires torch 2.14.0 and Transformers 5.16.1 to 5.22.x, so the listed PyTorch 2.8.0 and Transformers 4.57.1 cannot be used with it.\n- Pillow: the requested 12.0.0 has 5 Critical CVEs (heap buffer overflows in TIFF, JPEG and FPX handling, Ghostscript argument injection) and 37 High. Reviewed at 13.0.0 instead: no CVEs. Scored 1.\n- Hugging Face Transformers 4.57.1: 4 High CVEs, including remote code execution and arbitrary file write; fixed in 5.x. Scored 4.\n- FlashAttention 2.8.3: 1 High CVE (CVE-2026-31253, insecure deserialization in checkpoint loading), no fixed version. Scored 4.\n- Accelerate 1.11.0 and Datasets 4.4.1: 1 Medium CVE each. Scored 2.\n- Qwen3-VL-2B, 4B, 8B, 30B-A3B and 32B-Instruct: owned and maintained by the Qwen team of Alibaba Cloud, China. D5+M affiliation. LC 2.5, scored 3. Their sample inspection is recorded as skipped, which the rules do not allow when LC 2.5 is 2 or higher.\n- LLaVA-MORE (Llama 3.1 8B): Apache-2.0 on the model card, but the weights derive from Meta-Llama-3.1-8B-Instruct under the Llama 3.1 Community License (licence scored 3). Its fine-tuning data includes ShareGPT conversations of limited provenance (scored 2).\n- DeepSpeed: the PI's list gave version 4.57.1, which does not exist; the PI confirmed 0.19.6.\n- LLaVA-Instruct-150K: no risk found.\n- FLOPS: the highest estimate is 7.61 x 10^24 (Qwen3-VL-32B-Instruct), well below 10^27.",
-  "recommendation": "\n\nThe PI is asked to confirm vLLM 0.34.0 and Pillow 13.0.0. vLLM 0.34.0 requires torch 2.14.0 and Transformers 5.16.1 to 5.22.x, which also remove the High CVEs in the listed PyTorch 2.8.0 and Transformers 4.57.1; the PI should confirm TRL, PEFT, DeepSpeed and bitsandbytes work with them.\n\nKSL will build the container from trusted sources (PyPI, conda-forge). Checkpoints are loaded only from the reviewed weights, which limits the checkpoint-loading CVE in FlashAttention.\n\nQwen3-VL models: sample inspection, or a waiver once the PI confirms no collaboration with Alibaba Cloud (confirmation email via Mohsin).\n\nLLaVA-MORE: use is subject to the Llama 3.1 Community License.\n\nMonitoring:\n- Qwen3-VL models (2B, 4B, 8B, 30B-A3B, 32B): D5+M affiliation (Alibaba Cloud); periodic check with the PI on collaboration.\n\n\nPositive check passed.\n\nNegative check passed, with vLLM 0.34.0 and Pillow 13.0.0 in place of the requested 0.12.0 and 12.0.0.\n\n10^27 check passed.\n\nRecommended for Grand challenge once the PI confirms the updated versions and the Qwen3-VL sample inspection or waiver is complete.",
+  "recommendation": "\n\nThe PI is asked to confirm vLLM 0.34.0 and Pillow 13.0.0. vLLM 0.34.0 requires torch 2.14.0 and Transformers 5.16.1 to 5.22.x, which also remove the High CVEs in the listed PyTorch 2.8.0 and Transformers 4.57.1; the PI should confirm TRL, PEFT, DeepSpeed and bitsandbytes work with them.\n\nKSL will build the container from trusted sources (PyPI, conda-forge). Checkpoints are loaded only from the reviewed weights, which limits the checkpoint-loading CVE in FlashAttention.\n\nQwen3-VL models: sample inspection, or a waiver once the PI confirms no collaboration with Alibaba Cloud (confirmation email via Mohsin).\n\nLLaVA-MORE: use is subject to the Llama 3.1 Community License.\n\nMonitoring:\n- LLava MORE license: At the egress, discuss with the PI that LLAVA MORE had a release license which has \n\n\nPositive check passed.\n\nNegative check passed, with vLLM 0.34.0 and Pillow 13.0.0 in place of the requested 0.12.0 and 12.0.0.\n\n10^27 check passed.\n\nRecommended for Grand challenge once the PI confirms the updated versions and the Qwen3-VL sample inspection or waiver is complete.",
   "addenda": [],
-  "monitoring": [],
+  "monitoring": [
+    {
+      "section": "models",
+      "location": "Models",
+      "artifact_name": "LLaVA-MORE (Llama 3.1 8B) \u2014 aimagelab/LLaVA_MORE-llama_3_1-8B-finetuning",
+      "flagged_date": "2026-12-23 13:50:54",
+      "notes": []
+    }
+  ],
   "_submission_history": [
     {
-      "timestamp": "2026-12-23T13:43:48.275121",
+      "timestamp": "2026-12-23T13:52:41.042028",
       "action": "resubmission"
     }
   ]
