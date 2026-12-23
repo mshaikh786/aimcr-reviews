@@ -217,8 +217,8 @@
       "is_proprietary": false
     }
   ],
-  "observations": "Software, datasets and models have been clearly defined.\n\n\n--- Addendum 2 added: 2026-11-19 (Third-Party Software) ---\nNew in-house dataset. Synthetically generated 3D images of subsurface, simulated magnetic inversion.\n\n--- Addendum 2 added: 2026-11-19 (Datasets & User Files) ---\n\n\n--- Addendum 5 added: 2026-12-23 (Datasets & User Files) ---\n",
-  "recommendation": "There is no risk artifact requested in this project. \n\nPositive check passed\n\nNegative check passed\n\n10^27 check passed\n\nRecommended to proceed with the grand challenge. \n\n--- Addendum 2 added: 2026-11-19 (Third-Party Software) ---\n\n\n\n\n--- Addendum 2 added: 2026-11-19 (Datasets & User Files) ---\nNo risk identified in the new addition. \n\n--- Addendum 5 added: 2026-12-23 (Datasets & User Files) ---\n",
+  "observations": "Software, datasets and models have been clearly defined.\n\n\n--- Addendum 2 added: 2026-11-19 (Third-Party Software) ---\nNew in-house dataset. Synthetically generated 3D images of subsurface, simulated magnetic inversion.\n\n--- Addendum 2 added: 2026-11-19 (Datasets & User Files) ---\n\n\n--- Addendum 5 added: 2026-12-23 (Datasets & User Files) ---\nRevision of in-house datasets requested.\n",
+  "recommendation": "There is no risk artifact requested in this project. \n\nPositive check passed\n\nNegative check passed\n\n10^27 check passed\n\nRecommended to proceed with the grand challenge. \n\n--- Addendum 2 added: 2026-11-19 (Third-Party Software) ---\n\n\n\n\n--- Addendum 2 added: 2026-11-19 (Datasets & User Files) ---\nNo risk identified in the new addition. \n\n--- Addendum 5 added: 2026-12-23 (Datasets & User Files) ---\nNo risk identified in the new addition. \n",
   "addenda": [
     {
       "date": "2026-11-03",
@@ -699,7 +699,7 @@
   "monitoring": [],
   "_submission_history": [
     {
-      "timestamp": "2026-12-23T23:14:31.475551",
+      "timestamp": "2026-12-23T23:16:28.622623",
       "action": "resubmission"
     }
   ]
