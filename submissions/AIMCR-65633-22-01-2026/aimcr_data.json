@@ -5,7 +5,7 @@
     "proposal_date": "2025-12-09",
     "reviewer_name": "Mohsin Ahmed Shaikh",
     "reviewer_id": "174988",
-    "aimcr_date": "2026-02-11",
+    "aimcr_date": "2026-12-20",
     "project_id": "65633"
   },
   "third_party_software": [
@@ -483,11 +483,15 @@
       "is_proprietary": false
     }
   ],
-  "observations": "Additional information by the PI has indicated three datasets and 3 models. All the datasets are comming from Allen Institute for Brain Science, USA.\n\nThe models are small and vision transformers. The number of tokens, though big, still hasn't enabled any of the requested models to accumulate anywhere near the 10^27 threshold. ",
-  "recommendation": "Positive checks passed.\nNegative checks passed. \n10^27 check passed.\n\nThe final recommendation is to proceed the grand challenge. ",
+  "observations": "Additional information by the PI has indicated three datasets and 3 models. All the datasets are comming from Allen Institute for Brain Science, USA.\n\nThe models are small and vision transformers. The number of tokens, though big, still hasn't enabled any of the requested models to accumulate anywhere near the 10^27 threshold. \n\n--- Addendum 5 added: 2026-12-20 (Datasets & User Files) ---\n\n\n--- Addendum 6 added: 2026-12-20 (Source Code) ---\n\n\n--- Addendum 7 added: 2026-12-20 (Third-Party Software) ---\n\n\n--- Addendum 8 added: 2026-12-20 (Models) ---\n",
+  "recommendation": "Positive checks passed.\nNegative checks passed. \n10^27 check passed.\n\nThe final recommendation is to proceed the grand challenge. \n\n--- Addendum 5 added: 2026-12-20 (Datasets & User Files) ---\n\n\n--- Addendum 6 added: 2026-12-20 (Source Code) ---\n\n\n--- Addendum 7 added: 2026-12-20 (Third-Party Software) ---\n\n\n--- Addendum 8 added: 2026-12-20 (Models) ---\n",
   "_submission_history": [
     {
       "timestamp": "2026-02-11T14:53:20.717619",
+      "action": "resubmission"
+    },
+    {
+      "timestamp": "2026-12-20T12:00:00.000000",
       "action": "resubmission"
     }
   ],
@@ -998,6 +1002,1699 @@
       ],
       "observations": "Change request ticket number: IMS0000245\n\n- 2 new datasets reviewed: Zhuang-ABCA-3 and Zhuang-ABCA-4, spatial gene expression (MERFISH) of two further adult mouse brains, 8 files (1.69 GiB). They are used only to evaluate the existing model on animals not seen in training.\n- Both come from the Allen Brain Cell Atlas, the same source as Zhuang-ABCA-1 and Zhuang-ABCA-2 in Addendum 1, and are public under CC BY 4.0. No D5+M affiliation. No prohibited-use indicators.\n- Section score unchanged at Medium, which comes from Stereo-seq GSE333479 in Addendum 1 and not from this addendum.\n- The staged files have the same sizes as the files published on the Allen Brain Cell Atlas.",
       "recommendation": "No risk identified in the review. Both datasets are public mouse brain data from the Allen Institute under CC BY 4.0, with no D5+M affiliation.\n\nPositive checks passed.\nNegative checks passed.\n10^27 FLOPS check passed.\n\nRecommended for data movement."
+    },
+    {
+      "date": "2026-12-20",
+      "category": "datasets_user_files",
+      "artifacts": [
+        {
+          "name": "Session IV registered geometry and multiscale interface (derived research metadata)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains registered within- and cross-section context interfaces from the team's atlas registration (NPZ and metadata; inside the 10.3 MB BrainSphere V3 core archive, not additional to the total). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the NeuroAI / BrainSphere project team, KAUST, based in Saudi Arabia. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 2,
+              "notes": "The dataset is an artifact of the paper: none; derived research metadata produced by the team. Primary owner: NeuroAI / BrainSphere project team (KAUST). Maintainer: the team. Source: internal archive payload/01_v3_release/BrainSphere_V3_Shaheen_consolidated_20261207_v2.tar.gz (SHA-256 609388363c9d0fab7ca500be356131cbce888f2ae98bf68ef31503ae7116df1b). Downloads last month: not applicable (internal)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: project-maintained derived material; the form states source-specific conditions are still to be verified. Permissions: internal research use; upstream terms of the source datasets apply. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "Historical BrainSphere benchmark results and derived fit-context records",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains completed numerical benchmark results, benchmark interfaces and 171 reusable fit-context coefficient records (inside the BrainSphere V3 core archive, not additional to the total). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the NeuroAI / BrainSphere project team, KAUST, based in Saudi Arabia. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 2,
+              "notes": "The dataset is an artifact of the paper: none; derived research outputs produced by the team. Primary owner: NeuroAI / BrainSphere project team (KAUST). Maintainer: the team. Source: internal archive payload/01_v3_release/BrainSphere_V3_Shaheen_consolidated_20261207_v2.tar.gz. Downloads last month: not applicable (internal)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: project-maintained derived outputs; the form states inherited source conditions are pending review. Permissions: internal research use; upstream terms of the source datasets apply. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "Allen MERFISH C57BL6J-638850 cell metadata and CCF coordinates (release 20241115 / 20231215)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains two CSV sidecars for the Allen whole mouse brain MERFISH dataset already reviewed in Addendum 1: cell metadata and CCF coordinates (1.0 GB); the raw H5AD is already on Shaheen III and is not transferred; evaluation cohort only. It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Allen Institute for Brain Science, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Yao Z et al., A high-resolution transcriptomic and spatial atlas of cell types in the whole mouse brain, Nature 2023. Primary owner: Allen Institute for Brain Science. Maintainer: Allen Brain Cell Atlas. Source: https://alleninstitute.github.io/abc_atlas_access/descriptions/MERFISH-C57BL6J-638850.html. Downloads last month: not reported (AWS open data)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: CC BY-NC 4.0. Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license."
+            }
+          ]
+        },
+        {
+          "name": "Slide-seqV2 GSE268519 (four sections)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains four published mouse Slide-seqV2 sections (cerebellum and hippocampus, RCTD R objects, 0.71 GB); measured counts and bead IDs are used, inferred RCTD outputs are not targets. It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Harvard T.H. Chan School of Public Health, Dana-Farber Cancer Institute and the Broad Institute, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Zou LS et al., Detection of allele-specific expression in spatial transcriptomics with spASE, Genome Biology 2024, doi 10.1186/s13059-024-03317-4. Primary owner: Harvard / Broad Institute (Irizarry and Chen labs). Maintainer: NCBI GEO. Source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE268519. Downloads last month: not reported (GEO)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: NCBI GEO public research release, no dataset-specific licence stated; submitter rights apply. Permissions: research use with citation. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "Stereo-seq GSE333479 / Zenodo 18463527: three chip-matched annotations and ssDNA images",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains six annotation and registered ssDNA image files (not H&E) for the three Stereo-seq brain sections reviewed in Addendum 1 (1.97 GB); the GEF count files are already on Shaheen III. It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 4,
+              "notes": "Primary owner is BGI Research based in Shenzhen, China (on the US Entity List since 6 March 2023, 88 FR 13675). Co-creators include Beijing Normal-Hong Kong Baptist University, Hong Kong Baptist University and Northeast Forestry University affiliated with China. D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "Sample inspection to be performed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Ren X et al., A unified spatial transcriptome profiling of ten mouse organs, Scientific Data 2026, doi 10.1038/s41597-026-07752-9. Primary owner: BGI Research. Maintainer: BGI Research (Zenodo) and NCBI GEO. Source: https://doi.org/10.5281/zenodo.18463527. Downloads last month: not reported (736 downloads in total on Zenodo)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-20 12:00:00",
+            "notes": [
+              {
+                "timestamp": "2026-12-20 12:00:00",
+                "text": "D5+M affiliation: BGI Research (China), on the US Entity List; PI confirmation of no collaboration and periodic check."
+              }
+            ]
+          }
+        },
+        {
+          "name": "Allen WMB-10Xv3 shared cell metadata (release 20241115)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains the full WMB-10Xv3 cell, assay and specimen crosswalk (one CSV, 1.0 GB), used to select the Isocortex-1 and OLF cells whose matrices are already on Shaheen III. It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Allen Institute for Brain Science, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Yao Z et al., A high-resolution transcriptomic and spatial atlas of cell types in the whole mouse brain, Nature 2023. Primary owner: Allen Institute for Brain Science. Maintainer: Allen Brain Cell Atlas. Source: https://alleninstitute.github.io/abc_atlas_access/descriptions/WMB-10Xv3.html. Downloads last month: not reported (AWS open data)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: CC BY-NC 4.0. Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license."
+            }
+          ]
+        },
+        {
+          "name": "Allen CCF 2020 atlas and parcellation (25 \u00b5m)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains the Allen Common Coordinate Framework 2020 reference volumes and parcellation hierarchy (15 files, 41 MB), used as the anatomy reference. It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Allen Institute for Brain Science, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Wang Q et al., The Allen Mouse Brain Common Coordinate Framework: A 3D Reference Atlas, Cell 2020, doi 10.1016/j.cell.2020.04.007. Primary owner: Allen Institute for Brain Science. Maintainer: Allen Brain Cell Atlas. Source: https://alleninstitute.github.io/abc_atlas_access/descriptions/Allen-CCF-2020.html. Downloads last month: not reported (AWS open data)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: Allen Institute Terms of Use (research or other non-commercial purposes). Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license."
+            }
+          ]
+        },
+        {
+          "name": "10x Visium mouse brain sagittal anterior (STDS0000018)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains one 10x Genomics Visium mouse brain section with its H&E image: 2,696 spots with matched RNA counts (2 files, 30 MB). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by 10x Genomics, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 3,
+              "notes": "The dataset is an artifact of the paper: none; 10x Genomics demonstration dataset (Space Ranger 1.0.0). Primary owner: 10x Genomics. Maintainer: 10x Genomics; the spatial archive was downloaded from the STOmicsDB mirror (ftp.cngb.org, China National GeneBank, operated by BGI Research, Shenzhen, China) and verified against the 10x publisher ETag. Source: https://www.10xgenomics.com/datasets/mouse-brain-serial-section-1-sagittal-anterior-1-standard-1-1-0. Downloads last month: not reported."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "BARseq2 (Mendeley jnx89bmv4s.2)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains the published BARseq2 RNA-only and projection-only comparison cohorts and source scripts from mouse M1 and A1 (2 zip files, 0.99 GB). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Cold Spring Harbor Laboratory, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Sun YC et al., Integrating barcoded neuroanatomy with spatial transcriptional profiling enables identification of gene correlates of projections, Nature Neuroscience 2021, doi 10.1038/s41593-021-00842-4. Primary owner: Cold Spring Harbor Laboratory (Zador lab). Maintainer: Mendeley Data. Source: https://doi.org/10.17632/jnx89bmv4s.2. Downloads last month: not reported."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "BARseq MOp (Mendeley tmxd37fnmg.1)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains one published BARseq experiment in mouse MOp: barcoded projections and processed in situ tables (0.60 GB). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Cold Spring Harbor Laboratory, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: not stated on the landing page; data by Chen X, Sun YC and Zador AM, released alongside the BICCN MOp studies (Nature 2021). Primary owner: Cold Spring Harbor Laboratory (Zador lab). Maintainer: Mendeley Data. Source: https://doi.org/10.17632/tmxd37fnmg.1. Downloads last month: not reported."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "MERGE-seq (figshare 21298842.v4, 21298896.v2, 21298899.v2; GEO GSE210172)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains mouse prefrontal cortex single-cell RNA data with retrograde projection barcodes and author-derived figure inputs (7 files, 0.88 GB). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is the CAS Center for Excellence in Brain Science and Intelligence Technology (Institute of Neuroscience) based in Shanghai, China. Co-creators include ShanghaiTech University, the University of the Chinese Academy of Sciences and Lingang Laboratory affiliated with China. D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "Sample inspection to be performed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Xu P et al., High-throughput mapping of single-neuron projection and molecular features by retrograde barcoded labeling, eLife 2024, doi 10.7554/eLife.85419. Primary owner: CAS Institute of Neuroscience (Chen Yuejun lab). Maintainer: figshare (Peibo Xu) and NCBI GEO. Source: https://doi.org/10.6084/m9.figshare.21298842.v4. Downloads last month: not reported (3 downloads in total on figshare)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-20 12:00:00",
+            "notes": [
+              {
+                "timestamp": "2026-12-20 12:00:00",
+                "text": "D5+M affiliation: CAS Institute of Neuroscience and ShanghaiTech University (China); PI confirmation of no collaboration and periodic check."
+              }
+            ]
+          }
+        },
+        {
+          "name": "MouseLight (Janelia, release 2022-02-28)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains processed whole-neuron arbor reconstructions (morphology and terminal projections, no RNA) from the MouseLight project (0.36 GB). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Janelia Research Campus (HHMI), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Winnubst J et al., Reconstruction of 1,000 Projection Neurons Reveals New Cell Types and Organization of Long-Range Connectivity in the Mouse Brain, Cell 2019, doi 10.1016/j.cell.2019.07.042. Primary owner: Janelia Research Campus (HHMI). Maintainer: MouseLight project. Source: https://www.janelia.org/project-team/mouselight/neuronbrowser/. Downloads last month: not reported."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: CC BY-NC 4.0. Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license."
+            }
+          ]
+        },
+        {
+          "name": "Patch-seq MOp recordings, DANDI 000008 (version 0.211014.0809)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 33 intracellular Patch-seq electrophysiology recordings (NWB) from selected mouse M1 animals (0.28 GB of the 11.9 GB dandiset). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Baylor College of Medicine (Tolias lab), with the University of T\u00fcbingen and the Allen Institute, based in the United States and Germany. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Scala F et al., Phenotypic variation of transcriptomic cell types in mouse motor cortex, Nature 2021, doi 10.1038/s41586-020-2907-3. Primary owner: Baylor College of Medicine. Maintainer: DANDI Archive. Source: https://dandiarchive.org/dandiset/000008/0.211014.0809. Downloads last month: not reported."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "Patch-seq VISp recordings, DANDI 000020 (version 0.210913.1639)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 24 Patch-seq electrophysiology recordings (NWB) from selected mouse VISp animals (0.58 GB of the 141.9 GB dandiset). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Allen Institute for Brain Science, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Gouwens NW, Sorensen SA et al., Integrated Morphoelectric and Transcriptomic Classification of Cortical GABAergic Cells, Cell 2020, doi 10.1016/j.cell.2020.09.057. Primary owner: Allen Institute for Brain Science. Maintainer: DANDI Archive. Source: https://dandiarchive.org/dandiset/000020/0.210913.1639. Downloads last month: not reported."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "Recent VISp Patch-seq recordings, DANDI 001455 (version 0.250625.2239)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 27 whole-neuron Patch-seq recordings (NWB) of excitatory projection neurons in mouse visual cortex (0.87 GB of the 52.2 GB dandiset). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Allen Institute for Brain Science, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: none listed; Allen Institute Patch-seq release 20250630_AIBS_Patchseq_Mouse. Primary owner: Allen Institute for Brain Science. Maintainer: DANDI Archive. Source: https://dandiarchive.org/dandiset/001455/0.250625.2239. Downloads last month: not reported."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "MOp Patch-seq RNA, GEO GSE163764",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains M1 Patch-seq exon and intron count tables (2 files, 29 MB) matching DANDI 000008. It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Karolinska Institutet (Sandberg lab), based in Sweden. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Scala F et al., Phenotypic variation of transcriptomic cell types in mouse motor cortex, Nature 2021, doi 10.1038/s41586-020-2907-3. Primary owner: Karolinska Institutet. Maintainer: NCBI GEO. Source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE163764. Downloads last month: not reported (GEO)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: NCBI GEO public research release, no dataset-specific licence stated; submitter rights apply. Permissions: research use with citation. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "VISp Patch-seq RNA and metadata, NeMO (release 20200611, count v2)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains the official processed VISp Patch-seq count matrix and specimen metadata published with DANDI 000020 (2 files, 0.45 GB). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Allen Institute for Brain Science, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Gouwens NW, Sorensen SA et al., Cell 2020, doi 10.1016/j.cell.2020.09.057. Primary owner: Allen Institute for Brain Science. Maintainer: NeMO Archive. Source: https://brain-map.org/our-research/cell-types-taxonomies/multimodal-characterization-of-individual-neurons/gouwens-sorensen-et-al-cell-2020---more-downloads. Downloads last month: not reported."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: Allen Institute Terms of Use (no dataset-level licence on the download page; research or other non-commercial purposes). Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license."
+            }
+          ]
+        },
+        {
+          "name": "Projection-TAG author protocol and provenance (Mendeley d4htjwvcmg.1)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains the authors' Master README for the Projection-TAG accession (1 text file, 15 KB); not a measured dataset. It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Washington University in St. Louis (Samineni lab), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Yang L et al., Projection-TAGs enable multiplex projection tracing and multi-modal profiling of projection neurons, Nature Communications 2025, doi 10.1038/s41467-025-60360-w. Primary owner: Washington University in St. Louis. Maintainer: Mendeley Data. Source: https://doi.org/10.17632/d4htjwvcmg.1. Downloads last month: not reported."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "Projection-TAG (GEO GSE277718; Mendeley d4htjwvcmg.3)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains the published mouse single-nucleus RNA count matrix and metadata for the Projection-TAG measurements (2 files, 0.53 GB). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Washington University in St. Louis (Samineni lab), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Yang L et al., Projection-TAGs enable multiplex projection tracing and multi-modal profiling of projection neurons, Nature Communications 2025, doi 10.1038/s41467-025-60360-w. Primary owner: Washington University in St. Louis. Maintainer: NCBI GEO and Mendeley Data. Source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE277718. Downloads last month: not reported (GEO)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "Whole-cortex projectome reconstructions (Zenodo 16909126, subset)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains a subset of 634 single-neuron reconstructions in 12 complete source groups (13 files, 0.59 GB) from a deposit of 18,621 CCF-registered cortical neurons. It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is the CAS Center for Excellence in Brain Science and Intelligence Technology (Institute of Neuroscience) based in Shanghai, China. Co-creators include Fudan University, Lingang Laboratory, Hainan University and the HUST-Suzhou Institute for Brainsmatics affiliated with China. D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "Sample inspection to be performed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Gao L et al., Integrative analysis of single-neuron projectomes links connectome, transcriptome, and function in the mouse cortex, Neuron 2026, doi 10.1016/j.neuron.2025.10.019. Primary owner: CAS Institute of Neuroscience (Yan Jun and Xu Chun labs). Maintainer: Zenodo (Gao Le et al.). Source: https://doi.org/10.5281/zenodo.16909126. Downloads last month: not reported (674 downloads in total on Zenodo)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-20 12:00:00",
+            "notes": [
+              {
+                "timestamp": "2026-12-20 12:00:00",
+                "text": "D5+M affiliation: CAS Institute of Neuroscience (China); PI confirmation of no collaboration and periodic check."
+              }
+            ]
+          }
+        },
+        {
+          "name": "IBL processed neural and behaviour sessions, DANDI 000409 (version 0.260309.1324)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 14 processed Neuropixels and behaviour sessions (NWB) from selected animals of the IBL Brain Wide Map (10.1 GB of the 49.7 TB dandiset). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the International Brain Laboratory (UCL, Champalimaud, Princeton, NYU and partner institutions), based in the United Kingdom, Portugal, the United States and Europe. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: International Brain Laboratory et al., A brain-wide map of neural activity during complex behaviour, Nature 2025, doi 10.1038/s41586-025-09235-0. Primary owner: International Brain Laboratory. Maintainer: DANDI Archive. Source: https://dandiarchive.org/dandiset/000409/0.260309.1324. Downloads last month: not reported."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "MICrONS layer 2/3 synapse and soma metadata (Zenodo 3710459, v185)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains version-matched synapse, segment and soma tables from the MICrONS mouse layer 2/3 electron-microscopy volume (3 CSV files, 0.39 GB). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Allen Institute for Brain Science, Princeton University and Baylor College of Medicine, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Dorkenwald S et al., Binary and analog variation of synapses between cortical pyramidal neurons, eLife 2022, doi 10.7554/eLife.76120. Primary owner: MICrONS consortium (Allen Institute, Princeton, Baylor). Maintainer: Zenodo. Source: https://doi.org/10.5281/zenodo.3710459. Downloads last month: not reported (15,895 downloads in total on Zenodo)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "Kim 2024 longitudinal imaging (Zenodo 10402559)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains one processed two-photon imaging session deposit (Suite2P/CellReg, 7 MAT files, 0.68 GB) of mouse JH160. It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Baylor College of Medicine (Li lab), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Kim JH, Daie K, Li N, A combinatorial neural code for long-term motor memory, Nature 2025, doi 10.1038/s41586-024-08193-3. Primary owner: Baylor College of Medicine. Maintainer: Zenodo (Jae-Hyun Kim). Source: https://doi.org/10.5281/zenodo.10402559. Downloads last month: not reported (674 downloads in total on Zenodo)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "Longitudinal learning / plasticity additional deposits (Zenodo 10402610 and 18168327)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains the second processed imaging and behaviour session of mouse JH160 and the CellReg cross-session registration files (12 MAT files, 0.75 GB). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Baylor College of Medicine (Li lab), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Kim JH, Daie K, Li N, A combinatorial neural code for long-term motor memory, Nature 2025, doi 10.1038/s41586-024-08193-3. Primary owner: Baylor College of Medicine. Maintainer: Zenodo (Jae-Hyun Kim). Source: https://doi.org/10.5281/zenodo.10402610. Downloads last month: not reported."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "STARmap PLUS mouse disease and control spatial data (Zenodo 7332091)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains STARmap PLUS spatial expression matrices, metadata and selected registered images from an Alzheimer's disease mouse model and controls (18 files, 1.48 GB). It is required for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as specified in the proposal's datasets section. Aligns with the approved research topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Broad Institute and MIT (Wang lab), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Zeng H et al., Integrative in situ mapping of single-cell transcriptional states and tissue histopathology in a mouse model of Alzheimer's disease, Nature Neuroscience 2023, doi 10.1038/s41593-022-01251-x. Primary owner: Broad Institute. Maintainer: Zenodo. Source: https://doi.org/10.5281/zenodo.7332091. Downloads last month: not reported (20,902 downloads in total on Zenodo)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0. Permissions: share and adapt with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        }
+      ],
+      "observations": "Change request ticket number: IMS0000291\n\n- 25 datasets reviewed for BrainSphere V3 (about 25.8 GB transferred in total with the code and models, from /ibex/user/khansa/BrainSphere/KSL_review/20261207_V3_V2_final/). Nine files already on Shaheen III (23.2 GB) are excluded from the transfer.\n- Stereo-seq GSE333479 (annotations and ssDNA images) is owned by BGI Research, Shenzhen, China, which is on the US Entity List (88 FR 13675, 6 March 2023). D5+M scored 4, raised from 3 in Addendum 1. LC 2.5.\n- MERGE-seq and the whole-cortex projectome subset are owned by the CAS Institute of Neuroscience, Shanghai, China, with ShanghaiTech, Fudan and other Chinese co-creators. Not on the US Entity List. D5+M scored 3. LC 2.5.\n- 10x Visium sagittal anterior is a 10x Genomics (US) dataset, but its spatial archive was downloaded from the STOmicsDB mirror of China National GeneBank, operated by BGI Research. The PI verified it against the 10x publisher ETag. Provenance scored 3.\n- Licences: Allen MERFISH sidecars, WMB-10Xv3 cell metadata and MouseLight are CC BY-NC 4.0; the Allen CCF 2020 and the NeMO Patch-seq files fall under the Allen Institute Terms of Use (non-commercial). Scored 3. Slide-seqV2 GSE268519 and GSE163764 are GEO releases with no dataset licence (scored 2). The two derived datasets inside the V3 core archive have source conditions still to verify (scored 2). The others are CC BY 4.0.\n- IBL Brain Wide Map: one co-author lists a dual affiliation with the University of Hong Kong; the owning consortium is not D5+M affiliated (scored 1).\n- Sample inspection to be performed for Stereo-seq GSE333479, MERGE-seq and the whole-cortex projectome subset.",
+      "recommendation": "Change request ticket number: IMS0000291\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nThe PI to confirm no collaboration with BGI Research and the CAS Institute of Neuroscience (email via Mohsin).\n\nSample inspection to be performed for Stereo-seq GSE333479, MERGE-seq and the whole-cortex projectome subset before movement.\n\n10x Visium: KSL to verify the spatial archive against the 10x Genomics original (checksum or re-download from cf.10xgenomics.com) rather than accepting the CNGB mirror copy.\n\nNon-commercial terms apply to the Allen MERFISH sidecars, WMB-10Xv3 metadata, Allen CCF 2020, NeMO Patch-seq and MouseLight; attribution applies to all CC BY datasets.\n\nMonitoring:\n- Stereo-seq GSE333479: D5+M affiliation (BGI Research, China; US Entity List); periodic check with the PI on collaboration.\n- MERGE-seq and whole-cortex projectome subset: D5+M affiliation (CAS Institute of Neuroscience, China); periodic check with the PI on collaboration.\n\nThe other 22 datasets are recommended for data movement; Stereo-seq, MERGE-seq and the projectome subset once the PI's confirmation and the sample inspections above are complete."
+    },
+    {
+      "date": "2026-12-20",
+      "category": "source_code",
+      "artifacts": [
+        {
+          "name": "BrainSphere V3 source, scientific controls and offline launchers (physical-20261207-v2)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "BrainSphere V3 source (de novo molecular and spatial backbone, two same-section rings, BF16 DDP training, benchmark adapters, checkpoint resume, telemetry and reverse packer; 10.3 MB archive) is used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291). Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: /ibex/user/khansa/BrainSphere/KSL_review/20261207_V3_V2_final/payload/01_v3_release/BrainSphere_V3_Shaheen_consolidated_20261207_v2.tar.gz (SHA-256 609388363c9d0fab7ca500be356131cbce888f2ae98bf68ef31503ae7116df1b). Contributors are from the NeuroAI / BrainSphere project team, KAUST (Saudi Arabia). No D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: project-internal, unpublished. Permissions: internal research use by the project team; upstream component terms preserved."
+            },
+            {
+              "name": "Dependencies / Bundled Components",
+              "score": 1,
+              "notes": "Dependencies reviewed. No prohibited packages or untrusted sources identified."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            }
+          ]
+        },
+        {
+          "name": "CellTransformer (github.com/abbasilab/celltransformer, commit 1aa101a9a674634ba8206070be787976bc5f4cc1)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "CellTransformer (transformer for spatial region discovery in mouse brain, retrained as a matched external competitor) is used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291). Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: https://github.com/abbasilab/celltransformer (21 stars, 62 commits, last commit 2026-11-10). Contributors are from the University of California, San Francisco (Abbasi-Asl lab) and the Allen Institute, United States. No D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: CC BY-NC-SA 4.0 (LICENSE file at the pinned commit; pyproject.toml and THIRD_PARTY_NOTICES.md declare MIT). Permissions: non-commercial use, adaptation with attribution, derivatives under the same licence."
+            },
+            {
+              "name": "Dependencies / Bundled Components",
+              "score": 3,
+              "notes": "src/celltransformer/train/main.py includes a Weights & Biases logger created without offline mode, and the README installs torch from download.pytorch.org and a second environment from the rapidsai and nvidia conda channels. Flagged for further review."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            }
+          ]
+        }
+      ],
+      "observations": "Change request ticket number: IMS0000291\n\n- BrainSphere V3 is the team's new code release (physical-20261207-v2, 10.3 MB archive), replacing the 20261115 releases of Addendum 2. It also carries the two derived datasets reviewed in this change request. No D5+M affiliation.\n- CellTransformer (UCSF, US): the LICENSE file at the pinned commit is CC BY-NC-SA 4.0, while pyproject.toml declares MIT (scored 3). Training creates a Weights & Biases logger without offline mode, and the README pulls torch from download.pytorch.org and RAPIDS from the rapidsai and nvidia conda channels (scored 3).\n- The HIPT and Nicheformer source code is reviewed with their models.",
+      "recommendation": "Change request ticket number: IMS0000291\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nCellTransformer: run with WANDB_MODE=offline or disabled; non-commercial and share-alike terms apply (CC BY-NC-SA 4.0 per the LICENSE file).\n\nRecommended for data movement."
+    },
+    {
+      "date": "2026-12-20",
+      "category": "third_party_software",
+      "artifacts": [
+        {
+          "name": "navis 1.12.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "navis 1.12.0 is a Python library for neuron morphology analysis (pinned offline comparison implementation). It is used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "navis 1.12.0 is developed and maintained by the navis-org project (lead maintainer Philipp Schlegel, University of Cambridge), based in the United Kingdom. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/navis-org/navis. Maintainer: navis-org. Last commit: 2026-12-10. Stars: 143. Forks: 38. Commits: 2,657. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: GPL-3.0 (copyleft). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no OSV advisories for navis 1.12.0; remote-service interfaces (neuPrint, MICrONS and others) run only when called."
+            }
+          ]
+        },
+        {
+          "name": "NCEM 0.1.5",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "NCEM 0.1.5 is a spatial node-centric expression modelling package (pinned offline comparison implementation). It is used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "NCEM 0.1.5 is developed and maintained by theislab (Helmholtz Munich and the Technical University of Munich), based in Germany. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/theislab/ncem. Maintainer: theislab. Last commit: 2023-06-27. Stars: 121. Forks: 13. Commits: 412. Activity health: Inactive."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no OSV advisories for ncem 0.1.5; old pins (scipy 1.9.1, TensorFlow 2.x) not covered by this scan."
+            }
+          ]
+        },
+        {
+          "name": "NicheCompass 0.3.3",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "NicheCompass 0.3.3 is a graph deep-learning package for spatial niche modelling (pinned offline comparison implementation). It is used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "NicheCompass 0.3.3 is developed and maintained by the Lotfollahi lab (Wellcome Sanger Institute) with Helmholtz Munich, based in the United Kingdom and Germany. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/Lotfollahi-lab/nichecompass. Maintainer: Lotfollahi-lab. Last commit: 2026-05-15. Stars: 136. Forks: 22. Commits: 960. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no OSV advisories for nichecompass 0.3.3; gene-program building fetches OmniPath, NicheNet (Zenodo) and Ensembl BioMart resources at runtime, which must be pre-staged offline."
+            }
+          ]
+        },
+        {
+          "name": "Novae 1.0.1",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "Novae 1.0.1 is a graph foundation model package for spatial transcriptomics, source only, pretrained weights excluded (pinned offline comparison implementation). It is used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Novae 1.0.1 is developed and maintained by PRISM / Gustave Roussy and Universit\u00e9 Paris-Saclay (Quentin Blampey), based in France. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/prism-oncology/novae. Maintainer: prism-oncology (formerly MICS-Lab). Last commit: 2026-11-06. Stars: 167. Forks: 15. Commits: 1,217. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no OSV advisories for novae 1.0.1; requires huggingface-hub>=0.32.0, which the requested huggingface_hub 0.30.2 does not satisfy; from_pretrained and load_dataset download from Hugging Face."
+            }
+          ]
+        },
+        {
+          "name": "BANKSY (pybanksy 1.3.5)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "BANKSY is a spatial clustering package for cell typing and domain segmentation (pinned offline comparison implementation). It is used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "BANKSY is developed and maintained by the Prabhakar lab, Genome Institute of Singapore (A*STAR), based in Singapore. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/prabhakarlab/Banksy_py. Maintainer: prabhakarlab. Last commit: 2026-07-04. Stars: 109. Forks: 22. Commits: 118. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: GPL-3.0 (copyleft). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no OSV advisories for pybanksy 1.3.5."
+            }
+          ]
+        },
+        {
+          "name": "SIMVI 0.1.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "SIMVI 0.1.2 is a spatial interaction modelling package based on variational inference (pinned offline comparison implementation). It is used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "SIMVI 0.1.2 is developed and maintained by Mingze Dong (Kluger lab, Yale University), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://pypi.org/project/simvi/ (the GitHub source github.com/MingzeDong/SIMVI listed in the package metadata returns 404). Maintainer: Mingze Dong. Last commit: not available. Stars: not available. Forks: not available. Commits: not available. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD-3-Clause (LICENSE file in the sdist). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no OSV advisories for simvi 0.1.2; pins scvi-tools<=0.16.2."
+            }
+          ]
+        },
+        {
+          "name": "Hugging Face Transformers 4.51.3 (with tokenizers 0.21.1, safetensors 0.5.3, huggingface_hub 0.30.2, regex 2024.11.6)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "Hugging Face Transformers 4.51.3 is a model and tokenizer library used as an optional comparator runtime dependency. It is used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Hugging Face Transformers 4.51.3 is developed and maintained by Hugging Face Inc., based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/huggingface/transformers. Maintainer: Hugging Face. Last commit: active (4.51.3 released 2025-04-14). Stars: over 140,000. Forks: over 28,000. Commits: over 20,000. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: 19 OSV advisories for transformers 4.51.3, 4 rated high (remote code execution and path traversal in model loading, generation and conversion code; fixes from 4.52.1 to 5.10.0, some without a fixed version); none for tokenizers, safetensors, huggingface_hub or regex."
+            }
+          ]
+        },
+        {
+          "name": "timm 1.0.15",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "timm 1.0.15 is a PyTorch image model library used as an optional comparator runtime dependency. It is used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "timm 1.0.15 is developed and maintained by Ross Wightman / Hugging Face, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/huggingface/pytorch-image-models. Maintainer: Hugging Face. Last commit: active (1.0.15 released 2025-02-23). Stars: over 30,000. Forks: over 4,000. Commits: over 3,000. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no OSV advisories for timm 1.0.15; pretrained weights are fetched from the Hugging Face Hub only if requested."
+            }
+          ]
+        },
+        {
+          "name": "PyNWB 3.0.0 (with hdmf 4.0.0, jsonschema 4.23.0, jsonschema-specifications 2025.4.1, referencing 0.36.2, rpds-py 0.24.0, ruamel.yaml 0.18.14, ruamel.yaml.clib 0.2.12)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "PyNWB 3.0.0 is a reader for Neurodata Without Borders files, used to load the DANDI recordings. It is used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "PyNWB 3.0.0 is developed and maintained by the NeurodataWithoutBorders project (Lawrence Berkeley National Laboratory), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/NeurodataWithoutBorders/pynwb. Maintainer: NeurodataWithoutBorders. Last commit: active (3.0.0 released 2025-02-26). Stars: about 200. Forks: about 85. Commits: over 4,000. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD-3-Clause (hdmf BSD-3-Clause; jsonschema, referencing, rpds-py and ruamel.yaml MIT). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no OSV advisories for any of the eight packages."
+            }
+          ]
+        },
+        {
+          "name": "nibabel 5.3.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "nibabel 5.3.2 is a reader for neuroimaging volumes (NIfTI), used to load the Allen CCF atlas. It is used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "nibabel 5.3.2 is developed and maintained by the nipy community (NiBabel developers), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/nipy/nibabel. Maintainer: nipy. Last commit: active (5.3.2 released 2024-10-23). Stars: about 700. Forks: about 260. Commits: over 7,000. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no OSV advisories for nibabel 5.3.2."
+            }
+          ]
+        },
+        {
+          "name": "rastermap 1.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "rastermap 1.0 is a neural activity sorting and visualisation package for the imaging datasets. It is used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291), as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "rastermap 1.0 is developed and maintained by MouseLand (Pachitariu and Stringer labs, HHMI Janelia), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/MouseLand/rastermap. Maintainer: MouseLand. Last commit: active (1.0 released 2024-10-18). Stars: about 200. Forks: about 40. Commits: about 300. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: GPL-3.0 (copyleft). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no OSV advisories for rastermap 1.0."
+            }
+          ]
+        }
+      ],
+      "observations": "Change request ticket number: IMS0000291\n\n- 54 software items requested. 27 are already covered by the bundled-dependency notes of Scanpy/Squidpy, MLflow and DeepSpeed in the original review (version differences only) and are carried forward: PyYAML, anndata, array-api-compat, attrs, certifi, charset-normalizer, filelock, fsspec, idna, joblib, llvmlite, natsort, networkx, numba, packaging, pandas, Pillow, python-dateutil, pytz, requests, scanpy, scikit-learn, six, threadpoolctl, tqdm, typing-extensions, tzdata and urllib3.\n- 6 comparison tools reviewed (navis, NCEM, NicheCompass, Novae, BANKSY, SIMVI) and 16 libraries reviewed in 5 entries (Transformers, timm, PyNWB, nibabel, rastermap). All from PyPI. No D5+M affiliation. The existing container 65633-Tegner-v1.sif is reused; no new image.\n- Transformers 4.51.3 has 19 OSV advisories, 4 rated high (code execution and path traversal in model loading paths). Scored 2.\n- Novae 1.0.1 requires huggingface-hub>=0.32.0, which the requested huggingface_hub 0.30.2 does not satisfy. Scored 2.\n- NicheCompass builds gene programs from OmniPath, NicheNet and Ensembl resources downloaded at runtime. Scored 2.\n- SIMVI's GitHub source repository returns 404; the package and its BSD-3 licence are on PyPI (scored 2). NCEM has had no commit since June 2023 (scored 2).\n- navis, BANKSY and rastermap are GPL-3.0.",
+      "recommendation": "Change request ticket number: IMS0000291\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nTransformers 4.51.3: load only the reviewed local weights, without trust_remote_code from the network; upgrading to a patched release is advised.\n\nNovae: the PI to confirm the version set, as huggingface_hub 0.30.2 does not meet Novae 1.0.1's requirement (>=0.32.0); pretrained Novae weights are not part of this request.\n\nNicheCompass: the gene-program resources (OmniPath, NicheNet, Ensembl) must be staged offline.\n\nSet HF_HUB_OFFLINE=1 and WANDB_MODE=offline on Shaheen III.\n\nRecommended for data movement."
+    },
+    {
+      "date": "2026-12-20",
+      "category": "models",
+      "artifacts": [
+        {
+          "name": "BrainSphere V3 (multiscale, with molecular-only comparator)",
+          "is_proprietary": false,
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "BrainSphere V3 is a de novo mouse-brain model: direct molecular encoder, two same-section sparse rings, optional regional component and count likelihood (9,552,302 parameters; molecular-only comparator 7,048,644) used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291). Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: /ibex/user/khansa/BrainSphere/KSL_review/20261207_V3_V2_final/payload/01_v3_release/BrainSphere_V3_Shaheen_consolidated_20261207_v2.tar.gz. Downloads last month: not applicable (internal). Owned by the NeuroAI / BrainSphere project team, KAUST, based in Saudi Arabia. No D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: project-internal, unpublished research model. Permissions: internal research use by the project team."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 1,
+              "notes": "Pre-trained on nothing (random initialisation); to be trained on the frozen Allen Zhuang-ABCA-1 cohort (436,296 cells, 1,122 measured genes). Estimated training tokens D \u2248 19,580,964,480 planned focal gene-position exposures across both arms, used as the D term in the 6\u00b7N\u00b7D FLOPS estimation."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "This model has not been fine-tuned on any downstream task, according to the model card."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs: F \u2248 6 \u00d7 9,552,302 \u00d7 19,580,964,480 = 1.1 \u00d7 10^18. Delivered FLOPs (GPU-hours \u00d7 peak TFLOPS \u00d7 MFU): not yet measured; native GH200 training has not started. 10\u00b2\u2077 FLOPS check: passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            }
+          ]
+        },
+        {
+          "name": "Nicheformer (theislab/Nicheformer, revision 0ba4ba162f9ad3d6c8b713761954c31be2fa69ed; source commit 485cadbc5caa15119adfd54228f8a8af835fcabc)",
+          "is_proprietary": false,
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "Nicheformer is a transformer foundation model for single-cell and spatial transcriptomics (48,955,252 parameters, 12 layers, 1,500-token context), used frozen as an RNA representation comparator used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291). Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: https://huggingface.co/theislab/Nicheformer. Downloads last month: 826. Owned by theislab (Helmholtz Munich and the Technical University of Munich), based in Germany. No D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT (Hugging Face model repository) and BSD-3-Clause (GitHub source). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 1,
+              "notes": "Pre-trained on SpatialCorpus-110M (about 57.06M dissociated and 53.8M spatial human and mouse cells from CELLxGENE Census, sfaira, GEO, HCA, MERFISH, CosMx, Xenium and in situ sequencing; Tejada-Lapuerta et al., Nature Methods 2025, doi 10.1038/s41592-025-02814-z). Estimated training tokens D \u2248 25 \u00d7 10^9 (published pretraining curve), used as the D term in the 6\u00b7N\u00b7D FLOPS estimation."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "This model has not been fine-tuned on any downstream task, according to the model card."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs: F \u2248 6 \u00d7 48,955,252 \u00d7 25 \u00d7 10^9 = 7.3 \u00d7 10^18. Delivered FLOPs (GPU-hours \u00d7 peak TFLOPS \u00d7 MFU): not applicable, frozen inference only. 10\u00b2\u2077 FLOPS check: passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            }
+          ]
+        },
+        {
+          "name": "HIPT ViT-256 and ViT-4K checkpoints (github.com/mahmoodlab/HIPT, commit 780fafaed2e5b112bc1ed6e78852af1fe6714342)",
+          "is_proprietary": false,
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "HIPT ViT-256 and ViT-4K checkpoints is a hierarchical vision transformer for histology (ViT-256: 21,665,664 and ViT-4K: 2,781,504 backbone parameters), used frozen to compare tissue representations on mouse H&E used for Objective \u2014 NeuroAI BrainSphere mouse-brain molecular, spatial and anatomical modelling (change request IMS0000291). Aligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: https://github.com/mahmoodlab/HIPT. Downloads last month: not applicable (GitHub; 623 stars). Owned by the Mahmood Lab (Harvard Medical School, Brigham and Women's Hospital), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "Custom license restricts use to non-commercial research only and prohibits using model outputs to train competing models."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 1,
+              "notes": "Pre-trained on 10,678 de-identified TCGA FFPE H&E whole-slide images across 33 cancer types (Chen RJ et al., Scaling Vision Transformers to Gigapixel Images via Hierarchical Self-Supervised Learning, CVPR 2022). Estimated training tokens D \u2248 1.024 \u00d7 10^9 DINO crop presentations for ViT-256, used as the D term in the 6\u00b7N\u00b7D FLOPS estimation."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "This model has not been fine-tuned on any downstream task, according to the model card."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs: F \u2248 6 \u00d7 24,447,168 \u00d7 1.024 \u00d7 10^9 = 1.5 \u00d7 10^17. Delivered FLOPs (GPU-hours \u00d7 peak TFLOPS \u00d7 MFU): not applicable, frozen inference only. 10\u00b2\u2077 FLOPS check: passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            }
+          ]
+        }
+      ],
+      "observations": "Change request ticket number: IMS0000291\n\n- BrainSphere V3 is the team's own model, trained from scratch (9,552,302 parameters; 6\u00b7N\u00b7D \u2248 1.1 \u00d7 10^18 FLOPs). It is added alongside BrainSphere-HR/FM (Addendum 3).\n- Nicheformer (Helmholtz Munich, Germany) and HIPT (Mahmood Lab, Harvard, US) are used frozen for comparison only. No D5+M affiliation.\n- HIPT is licensed Apache-2.0 with the Commons Clause, and its README limits use to non-commercial academic purposes (scored 3). It was pre-trained on de-identified public human TCGA slides.\n- Nicheformer's Hugging Face code needs trust_remote_code and downloads a reference file from the Hub at runtime; its training code logs to Weights & Biases.\n- UNI, UNI2-h and scGPT are already on Shaheen III and are reused.",
+      "recommendation": "Change request ticket number: IMS0000291\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nHIPT: non-commercial academic use only (Commons Clause).\n\nNicheformer: load from the transferred local files with HF_HUB_OFFLINE=1 and WANDB_MODE=offline.\n\nRecommended for data movement."
+    }
+  ],
+  "monitoring": [
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 5 \u2014 Datasets & User Files",
+      "artifact_name": "Stereo-seq GSE333479 / Zenodo 18463527: three chip-matched annotations and ssDNA images",
+      "flagged_date": "2026-12-20 12:00:00",
+      "notes": [
+        {
+          "timestamp": "2026-12-20 12:00:00",
+          "text": "D5+M affiliation: BGI Research (China), on the US Entity List; PI confirmation of no collaboration and periodic check."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 5 \u2014 Datasets & User Files",
+      "artifact_name": "MERGE-seq (figshare 21298842.v4, 21298896.v2, 21298899.v2; GEO GSE210172)",
+      "flagged_date": "2026-12-20 12:00:00",
+      "notes": [
+        {
+          "timestamp": "2026-12-20 12:00:00",
+          "text": "D5+M affiliation: CAS Institute of Neuroscience and ShanghaiTech University (China); PI confirmation of no collaboration and periodic check."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 5 \u2014 Datasets & User Files",
+      "artifact_name": "Whole-cortex projectome reconstructions (Zenodo 16909126, subset)",
+      "flagged_date": "2026-12-20 12:00:00",
+      "notes": [
+        {
+          "timestamp": "2026-12-20 12:00:00",
+          "text": "D5+M affiliation: CAS Institute of Neuroscience (China); PI confirmation of no collaboration and periodic check."
+        }
+      ]
     }
   ]
 }

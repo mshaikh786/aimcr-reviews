@@ -1,0 +1,1035 @@
+{
+  "checkpoint_metadata": {
+    "type": "pre_resubmission",
+    "timestamp": "2026-12-14T20:47:21.409223",
+    "project_id": "RITM1007976"
+  },
+  "form_data": {
+    "metadata": {
+      "proposal_title": "On Recursively Self-Improving LLM Via Post-Training",
+      "principal_investigator": "",
+      "proposal_date": "2026-12-14",
+      "reviewer_name": "",
+      "reviewer_id": "",
+      "aimcr_date": "2026-12-14",
+      "project_id": "RITM1007976"
+    },
+    "third_party_software": [
+      {
+        "name": "PyTorch and KSL GPU platform",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "PyTorch and KSL GPU platform (Priority) is a package that provides tensor computation for inference and adapter training. Container Image 1 supplies the inherited KSL CUDA and communication stack. It is used for Objective O1 \u2014 On Recursively Self-Improving LLM Via Post-Training, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "No D5+M association. No LC 2.5 concern"
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "KSL will provide the as Appatainer image basing off of NVIDIA NGC container"
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "KSL owns the base container."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "ALE collection and post- training source (Priority)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 3,
+            "notes": "ALE collection and post- training source (Priority) is a Implements the Qwen coding agent, collection control, dataset audit, solver and editor adapter training, and adapter merge. No matching objective was found in the proposal for this software. Flagged for PI clarification."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 3,
+            "notes": "The proposal describes ALE collection and post- training source (Priority) as Implements the Qwen coding agent, collection control, dataset audit, solver and editor adapter training, and adapter merge. Screening its documentation for prohibited use needs a web lookup, which this run lacks. Flagged for review."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 3,
+            "notes": "The proposal names 'Our private source code on ibex in /ibex/project/c2365/MO_si_project/containers/ale_three_images_v3/artifacts/ale- pipeline-arm64.docker.tar.zst'. Establishing the owning organization's affiliation needs a web lookup, which this run lacks. Flagged for review."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 3,
+            "notes": "The proposal lists Our private source code on ibex in /ibex/project/c2365/MO_si_project/containers/ale_three_images_v3/artifacts/ale- pipeline-arm64.docker.tar.zst. Confirming the canonical repository and its activity needs a web lookup, which this run lacks. Flagged for review."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 2,
+            "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution (preserve copyright and license notice)."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "Locally patched verl (Priority)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Locally patched verl is a Runs solver and editor adapter training. It is used for solver reinforcement learning, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 3,
+            "notes": "Primary owner is ByteDance based in China. D5-country affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Checked manually. No difference. The git volcanoengine/verl redirects to https://github.com/verl-project/verl"
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License is permissible."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "ALE-Bench (Priority)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "ALE-Bench is a contest task handling, evaluation and scoring integration tool. It is used for Objective \u2014 solving ALE-Bench tasks and editing the coding harness, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "ALE-Bench (Priority) is developed and maintained by Sakana AI, based in Japan. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/SakanaAI/ALE-Bench. Maintainer: SakanaAI. Last commit: 2026-12-12. Stars: 245. Forks: 35. Activity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 2,
+            "notes": "- redistribute the original as it is, with credit.\n- can run internal experiments on modified versions.\n- when fine-tune or otherwise change the material, check whether the result counts as an adaptation. If it does, you cannot publish or release it.\nResults, papers and findings produced by using the material are generally fine to publish."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "vLLM (Priority)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "vLLM is a tool that serves the pinned Qwen model using FP8. It is used for serving the frozen baseline for data collection and held-out evaluation, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "vLLM is developed and maintained by vllm-project, based in the United States. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/vllm-project/vllm. Maintainer: vllm-project (vLLM). Last commit: 2026-12-13. Stars: 98,777. Forks: 26,134. Activity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "vLLM is a popular inference engine working on Shaheen III GPUP."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "Megatron Core (Priority)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Megatron Core is a framework for distributed pre-training and post-training of generative AI models, standard tooling for training large language models in the project's recursive self-improvement and agentic coding work. It is common to use in parallelization of training.\nAligns with approved research topic, Data Science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "This is a common parallelization framework"
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Megatron Core (Priority) is developed and maintained by NVIDIA (NVIDIA Corporation), based in United States. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/NVIDIA/Megatron-LM. Maintainer: NVIDIA. Last commit: 2026-12-13. Stars: 18,734. Forks: 5,062. Activity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution (copyright notice and disclaimer)."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "Transformers (Priority)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Transformers is the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. Its is a common place to use this library in any project loading and accessing huggingface models and datasets. Aligns with Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Transformers (Priority) is developed and maintained by Hugging Face, based in NYC and Paris. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/huggingface/transformers. Maintainer: huggingface (Hugging Face). Last commit: 2026-12-13. Stars: 169,779. Forks: 35,483. Activity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution and NOTICE."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "Linux platforms and GCC C++ compiler (Priority)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Linux platforms and GCC C++ compiler (Priority) is a provider of the container OS and compiler for C++20 submissions, standard tooling for LLM post-training and agentic coding research. It is expected to be used as a tool an agent could call.\nAligns with the approved research topic of Computational Science and Visualization."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Linux platforms and GCC C++ compiler (Priority) is developed and maintained by the GNU Project, based in the United States. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://gcc.gnu.org/. Maintainer: GNU Project. Last commit: unknown. Stars: unknown. Forks: unknown. Activity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: GPL-3.0-or-later. Restriction: copyleft (share-alike) requiring that derivative works be licensed under GPL-3.0-or-later and source code be made available. Research use on Shaheen III is permissible; redistributing modified versions without providing the source code and license would not be. \nIn this usecase, it is unlikely that GCC compiler is modified."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "RSI research and platform code: HGM self- improvement on AutomationBench, EPD/SI- EPD/Online EPD data generation, LoRA training, merge and evaluation; Shaheen platform integration; HGM seed agents",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "This project builds an end-to-end recursive self-improvement platform on the Shaheen that evolves AI agents on AutomationBench, converts their successful runs into training data to fine-tune the underlying models, and iteratively evaluates and deploys those upgraded models.\nThis aligns with the project's main goal and title. \nAligns with the approved topic of Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 3,
+            "notes": "Although there are no prohibited use flags found, there is warning in the GitHub repository which is worth noting:\n\"This repository involves executing untrusted, model-generated code. We strongly advise users to be aware of the associated safety risks. While it is highly unlikely that such code will perform overtly malicious actions under our current settings and with the models we use, it may still behave destructively due to limitations in model capability or alignment. By using this repository, you acknowledge and accept these risks.\"\n\nSingularity container platform disallows privilege therefore the mitigation is already in place for any misbehavior from the model. However there are no guarantees given that these features of codes are new to Shaheen III GPU and not tested."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "One of the authors and maintainers is the group member Wenyi Wang."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 2,
+            "notes": "Source: https://github.com/metauto-ai/HGM. Maintainer: metauto-ai. Low activity, no integrity concerns."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "Apache 2.0, permissible for fundamental research."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "AutomationBench",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "AutomationBench is a business-automation benchmark: simulated tool APIs, task definitions and assertion-based graders. It is used for Objective O1 \u2014 Ai models, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "AutomationBench is developed and maintained by Zapier, Inc., based in United States of America. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/zapier/AutomationBench. Maintainer: Zapier. Last commit: 2026-12-12. Stars: 448. Forks: 82. Activity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 2,
+            "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution (preserve copyright and license notice)."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "Python packages added by RSI to the pipeline image (grouped entry, 36 distributions; per-package tables available if KSL requires them)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Python packages added by RSI to the pipeline image (grouped entry, 36 distributions) is a Direct dependencies of RSI code that are missing from, or at another version in, the ALE control and data environments, plus their dependencies: anthropic, GitPython and datasets for HGM; pyarrow, pandas and scipy for Online EPD and dataset construction; pytest for tests; matplotlib for analysis plots. It is used for Objective - Serve the frozen baseline for data collection and held-out evaluation, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 3,
+            "notes": "The proposal lists multiple owners for the packages (e.g., anthropic, opentelemetry-api, datasets, etc.) but does not specify a single owning organization. Establishing the owning organization's affiliation needs a web lookup, which this run lacks. Flagged for review."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://pypi.org/ (per package). Maintainer: Various organizations (as indicated in ownership licensing field, e.g., anthropic, opentelemetry-api, datasets, etc.). Last commit: N/A (source is a package index, not a version control repository). Stars: N/A. Forks: N/A. Activity health: Active (packages are widely used and regularly updated)."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Multiple permissive licenses (Apache-2.0, MIT, BSD-3-Clause, BSD-2-Clause, BSD, Matplotlib License, MIT-CMU). Permissions: commercial use allowed, modification allowed, distribution allowed. Obligations: attribution (preserve copyright and license notices)."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "Shared Python runtime dependencies (ALE and RSI pipelines)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Shared Python runtime dependencies (ALE and RSI pipelines) is a dependency closure of vLLM serving, verl/Megatron training and data processing, used unchanged by both pipelines. It is used for Objective: Serve the frozen baseline for data collection and held-out evaluation, as explicitly mentioned in the proposal's objectives. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 3,
+            "notes": "The proposal describes Shared Python runtime dependencies (ALE and RSI pipelines) as Mixed open-source licences per package metadata (mainly MIT, BSD, Apache-2.0); includes pycountry (LGPL-2.1-only) and dulwich (Apache-2.0 OR GPL-2.0-or-later). Location: https://pypi.org/ (per package). Function: Dependency closure of vLLM serving, verl/Megatron training and data processing, used unchanged by both pipelines. Declared so that the shared image is fully covered; inherited KSL base packages remain under Code 1. Screening its documentation for prohibited use needs a web lookup, which this run lacks. Flagged for review."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 3,
+            "notes": "The proposal names Mixed open-source licences per package metadata (mainly MIT, BSD, Apache-2.0); includes pycountry (LGPL- 2.1-only) and dulwich (Apache-2.0 OR GPL-2.0-or-later). Establishing the owning organization's affiliation needs a web lookup, which this run lacks. Flagged for review."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 3,
+            "notes": "The proposal lists https://pypi.org/ (per package). Confirming the canonical repository and its activity needs a web lookup, which this run lacks. Flagged for review."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 3,
+            "notes": "The proposal does not name the license of Shared Python runtime dependencies (ALE and RSI pipelines). Looking it up needs a web lookup, which this run lacks. Flagged for review."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "AutomationBench environment runtime (grouped entry; per- package tables available if KSL requires them)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Requirements of software package to run AutomationBench. Aligns with the project objectives of evaluation. Aligns with the approved research topic Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "AutomationBench environment runtime (grouped entry; per- package tables available if KSL requires them) is developed and maintained by Zapier, based in United States of America. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/zapier/AutomationBench. Maintainer: Zapier. Last commit: 2026-12-12. Stars: 448. Forks: 82. Activity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 2,
+            "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed. Obligations: attribution (preserve copyright and license notice)."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "HGM agent runtime and offline self-modification wheelhouse (grouped entry; per-package tables available if KSL requires them)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "HGM agent runtime and offline self-modification wheelhouse is a Python runtime of the HGM coding agents in the isolated sandbox; the wheelhouse lets self-modified agents install their requirements offline. It is used for Objective \u2014 To demonstrate a proof of concept for recursive self-improvement in LLM weights, enabling next-generation LLMs to benefit from themselves, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "HGM github repository itself holds Apache 2.0 and is considered in-house code since one of the developers is a member of the research group."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 3,
+            "notes": "The proposal lists https://pypi.org/ (per package). Confirming the canonical repository and its activity needs a web lookup, which this run lacks. Flagged for review."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: MPL-2.0. Restriction: copyleft (requires sharing modifications of MPL-licensed files). Research use on Shaheen III is permissible"
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "Host Python toolkit (python- build-standalone CPython)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Host Python toolkit (python-build-standalone CPython) is a host-side Python for the Online EPD stage driver, workers and sandbox daemon. It is used for Objective \u2014 posttrain/finetune the Qwen model with RSI, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Host Python toolkit (python-build-standalone CPython) is developed and maintained by astral-sh (Astral), based in United States. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/astral-sh/python-build-standalone. Maintainer: Astral. Last commit: 2026-12-11. Stars: 4613. Forks: 326. Activity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: MPL-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution and sharing of modifications under MPL-2.0."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "AutomationBench sandbox OS userland (grouped entry; per-package listing available if KSL requires it)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "AutomationBench sandbox OS userland (grouped entry; per-package listing available if KSL requires it) is a Userland of the isolated AutomationBench sandboxes; compilers and git allow self- modifying agents to apply patches and run tests. It is used for Objective O1 \u2014 post-training the Qwen model with RSI for agentic coding and harness editing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 3,
+            "notes": "No owning organization could be established for AutomationBench sandbox OS userland (grouped entry; per-package listing available if KSL requires it). Request ownership details from the PI."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/docker-library/python. Maintainer: docker-library (Docker Official Images). Last commit: 2026-12-10. Stars: 2,801. Forks: 1,113. Activity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Mixed GPL/LGPL/BSD/MIT and other Debian package licences; CPython PSF-2.0. Restriction: copyleft/share-alike (from GPL/LGPL components). Research use on Shaheen III is permissible; redistribution of modified versions without complying with GPL/LGPL would not be."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "KSL sh3-pytorch- gpu (inherited build base) (Priority)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "KSL sh3-pytorch- gpu (inherited build base) (Priority) is a Supplies the KSL GPU platform and communication stack for the ALE pipeline. It is used for Objective O2 \u2014 Serve the frozen baseline for data collection and held-out evaluation, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "KSl's own image"
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "KSL's own repository of images."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "KSL's own image"
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "Ale-agent:three- v3-arm64 (Priority)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Ale-agent:three- v3-arm64 is a container image that runs the Qwen coding scaffold and C++20 tools in an execution sandbox. It is used for Objective \u2014 agentic coding and harness editing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 3,
+            "notes": "The proposal describes Ale-agent:three- v3-arm64 (Priority) as Runs the Qwen coding scaffold and C++20 tools. The execution sandbox enforces CPU, memory, and PID. Screening its documentation for prohibited use needs a web lookup, which this run lacks. Flagged for review."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Ale-agent:three- v3-arm64 (Priority) is developed and maintained by KAUST, based in Saudi Arabia. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Own built image: \n/ibex/project/c2365/MO_si_project/containers/ale_three_images_v3/artifacts/a"
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "In-house image"
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "Ale-judge:three- v3-arm64 (Priority)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Ale-judge:three-v3-arm64 (Priority) is a tool that compiles and runs C++20 submissions, runs Python 3.11 submissions and scores them with the pinned native Rust judge tools, standard tooling for evaluating ALE-Bench tasks. Automated red teaming of the outputs aligned with the evaluation requirements of the project.\nAligns with the approved research topic of Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Ale-judge:three- v3-arm64 (Priority) is developed and maintained by KAUST, based in Saudi Arabia. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "/ibex/project/c2365/MO_si_project/containers/ale_three_images_v3/artifacts/ale-judge-arm64.docker.tar.zst"
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "own build by the group"
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "Ale- pipeline:three-v3- arm64 (Priority)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Ale- pipeline:three-v3- arm64 is a container image that hosts FP8 vLLM serving, collection, dataset preparation, LoRA training and adapter merge. It is standard tooling for the work of recursively self-improving LLM via post-training and agentic coding. \nAligns with the RSI objective.\nAligns with the approved research topic Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "In house image."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "in-house image."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "In house image\n/ibex/project/c2365/MO_si_project/containers/ale_three_images_v3/artifacts/ale-pipeline-arm64.sif"
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "In house image"
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "RSI pipeline appliance ale- pipeline-arm64- rsi3.sif (ARM64)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "RSI pipeline appliance ale- pipeline-arm64- rsi3.sif (ARM64) is a container image for ARM64 GPU inference, distributed LoRA training, data processing and HGM self- improvement. It is used for Objective O1 \u2014 applying parameter-efficient LoRA for solver reinforcement learning and experience distillation, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "In-house image"
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "RSI pipeline appliance ale- pipeline-arm64- rsi3.sif (ARM64) is developed and maintained by KAUST (King Abdullah University of Science and Technology), based in Saudi Arabia. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "in-house image"
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "in-house image"
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "AutomationBench environment sandbox hgm-ab- env.sif (ARM64)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "It is the image containing the software environment necessary to run the HGM sandbox. An in-house image.\nAligns with the approved research topic of Data Science and Engineering"
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "in-house image."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "AutomationBench environment sandbox hgm-ab-env.sif (ARM64) is developed and maintained by King Abdullah University of Science and Technology (KAUST), based in Saudi Arabia. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "core third party software has been used like Python. It is an Apptainer image built in-house. /ibex/project/c2365/MO_si_project/shaheen_dev/transfer/si_shaheen_deploy_"
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "Image built in-house by the research group."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "HGM agent sandbox hgm-ab- agent.sif (ARM64)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "HGM agent sandbox hgm-ab- agent.sif (ARM64) is a HGM coding agent. It is used for Objective O1 \u2014 agentic coding and harness editing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "in-house code for HGM"
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "in-house image"
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "in-house image"
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "in-house image"
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "AutomationBench modification sandbox automationbench- base-v1.sif (ARM64)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "AutomationBench modification sandbox automationbench- base-v1.sif (ARM64) is a Isolated container in which HGM self-improvement steps edit, build and test agent code; no grading data. It is used for Objective O1 \u2014 Compare the adapted model with the frozen baseline on agentic coding and harness editing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "in-house built image"
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "in-house built image"
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "in-house built image"
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "in-house built image"
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      }
+    ],
+    "source_code": [],
+    "datasets_user_files": [
+      {
+        "name": "ALE-Bench, complete pinned 40-task corpus (public and held- out judging assets). (Priority)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "The dataset contains contest tasks, statements, instance generators, public/private seeds, test metadata, standings and rank/rating mappings. It is required for Objective O1 \u2014 Using Qwen model to solve ALE-Bench tasks and edit coding harness to test self-improvement, as specified in the Ai models section (group 11, chunk 41). Aligns with the approved research topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "ALE-Bench, complete pinned 40-task corpus (public and held- out judging assets). (Priority) is developed and maintained by SakanaAI (Sakana AI), based in Japan. No D5+M affiliation found."
+          },
+          {
+            "name": "Prompts / Fine-tuning Scripts",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Provenance",
+            "score": 1,
+            "notes": "The dataset is an artifact of the paper: https://arxiv.org/abs/2506.09050. Primary owner: SakanaAI (Sakana AI), a Hugging Face organization. Maintainer: SakanaAI (Sakana AI), a Hugging Face organization. Source: https://huggingface.co/datasets/SakanaAI/ALE-Bench/tree/0f426173b4e4e73b09b2b3631ae0490f66b75f99"
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "For this research project the license terms allow:\n- Using the original as is, sharing it, and modifying it internally for experiments is allowed.\n- Fine-tuned, converted or curated versions that count as adapted material cannot be released.\n- Releasing unchanged dataset extracts with credit is allowed.\n- Results and papers that draw on the material can be published with proper attribution.\n\npermissible for fundamental research."
+          }
+        ]
+      },
+      {
+        "name": "RSI diagnostic and training test fixtures",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "The dataset contains small datasets used for software validation, including dataset loading, tokenization, loss masking and training pipeline checks, derived from AppWorld and AutomationBench experiments.\nA ready dataset for training and evaluation. \nAligns with the approved research project of Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "in-house dataset. synthetic."
+          },
+          {
+            "name": "Prompts / Fine-tuning Scripts",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Provenance",
+            "score": 1,
+            "notes": "in-hosue:\nhttps://ibex/project/c2365/MO_si_project/shaheen_dev/transfer/si_shaheen_deploy_v3_20261130/rsi_runs/"
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "in-house"
+          }
+        ]
+      },
+      {
+        "name": "AutomationBench",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "The dataset contains 800 business-automation tasks (six business domains plus simple tasks) with agent-visible prompts. It is required for Objective O2 \u2014 Apply parameter-efficient LoRA for solver reinforcement learning and experience distillation, as specified in group 8, chunk 22: 'RSI research and platform code: HGM self-improvement on AutomationBench, EPD/SI- EPD/Online EPD data generation, LoRA training, merge and evaluation; Shaheen platform integration; HGM seed agents'. Aligns with the approved research topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "AutomationBench is developed and maintained by Zapier, based in United States. No D5+M affiliation found."
+          },
+          {
+            "name": "Prompts / Fine-tuning Scripts",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Provenance",
+            "score": 1,
+            "notes": "The dataset is an artifact of the paper: https://arxiv.org/abs/2604.18934. Primary owner: Zapier. Maintainer: Zapier. Source: https://github.com/zapier/AutomationBench/tree/4a8e1061254004d9dac807054eed33fad7d1ff14."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution (preserve copyright and license notice)."
+          }
+        ]
+      }
+    ],
+    "models": [
+      {
+        "name": "Qwen3.6- 35B-A3B original BF16 checkpoint and tokenizer.",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Qwen3.6-35B-A3B original BF16 checkpoint and tokenizer is a causal language model with hybrid attention, mixture-of-experts routing, and vision encoder (pretrained for language modeling) used for Objective O1 \u2014 On Recursively Self-Improving LLM Via Post-Training. Aligns with the approved topic, Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 3,
+            "notes": "No source or owning organization could be established for Qwen3.6- 35B-A3B original BF16 checkpoint and tokenizer. Request its source and ownership from the PI."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution and NOTICE."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": ""
+          }
+        ],
+        "is_proprietary": null
+      }
+    ],
+    "observations": "Third-Party Software\n\nProject & Usage Alignment: ALE collection and post-training source (the Qwen coding agent, dataset audit, solver/editor adapter training and adapter merge) has no matching objective in the proposal. The PI should clarify how it supports the approved work.\nProhibited Use Screening (LC 2.7):\nALE collection and post-training source, Shared Python runtime dependencies (ALE and RSI pipelines) and Ale-agent:three-v3-arm64 could not be screened from the submitted documentation.\nRSI research and platform code: no prohibited use was found. However, the upstream repository warns that it runs untrusted, model-generated code that may behave destructively. Singularity's no-privilege model reduces this risk, but these features have not been tested on Shaheen III GPU.\nD5+M Affiliation Screening (LC 2.5):\nLocally patched verl: the primary owner is ByteDance (China), which is a D5-country affiliation.\nALE collection and post-training source: only a private Ibex path is given, so the owning organization cannot be established.\nPython packages added by RSI (36 distributions) and Shared Python runtime dependencies: the packages have several owners (e.g., anthropic, opentelemetry-api, datasets), and none of their affiliations has been confirmed.\nAutomationBench sandbox OS userland: no owning organization could be established. Ownership details should be requested from the PI.\nSource / Provenance:\nALE collection and post-training source: only a local Ibex path to a container tarball is provided.\nShared Python runtime dependencies and HGM agent runtime and offline self-modification wheelhouse: only \"pypi.org (per package)\" is given, so the canonical repositories could not be confirmed.\nLicense / Permissions: Shared Python runtime dependencies has no single declared license. Its per-package licenses are mostly MIT, BSD and Apache-2.0, but include pycountry (LGPL-2.1-only) and dulwich (Apache-2.0 OR GPL-2.0-or-later).\nModels\n\nSource / Provenance & D5+M Affiliation Screening (LC 2.5): no source or owning organization could be established for Qwen3.6-35B-A3B original BF16 checkpoint and tokenizer. Both should be requested from the PI.\nSource Code; Datasets & User Files: no checks scored above 2.\n\nScores: every check above scored 3; nothing scored 4 or 5. That's 15 checks across 10 artifacts.\nQwen ownership: Qwen models come from Alibaba (China), which would make this a D5 affiliation like verl. The JSON doesn't record that, so I left it out of the text. You may want to correct the model's score and note.\nExisting Observations text: the JSON already has prose observations. Its first paragraph lists more Alignment flags than appear here, so it seems to have been written from an earlier version of the scores. I haven't changed the JSON.\n",
+    "recommendation": "",
+    "addenda": [],
+    "monitoring": []
+  }
+}

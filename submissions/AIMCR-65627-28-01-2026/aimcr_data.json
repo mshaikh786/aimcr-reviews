@@ -5,7 +5,7 @@
     "proposal_date": "2025-12-09",
     "reviewer_name": "Mohsin Ahmed Shaikh",
     "reviewer_id": "174988",
-    "aimcr_date": "2026-09-10",
+    "aimcr_date": "2026-12-13",
     "project_id": "65627"
   },
   "third_party_software": [
@@ -1178,7 +1178,322 @@
   ],
   "observations": "Software: CryoFastAR is from a D5 country and has a vague license; Boxx is from a D5 country. The risk is set to low because no collaboration or data sharing is stated in the proposal, nor does the PI plan to run any work on behalf of the maintainers listed above. This is in accordance with LC 2.6.\n\nDataset: CryoCRAB is from a D5 country, and the dataset is less popular, but bearing in mind that this is a niche and not a broad spectrum usecase. The risk is set to low because no collaboration or data sharing is stated in the proposal, nor does the PI plan to run any work on behalf of the maintainers listed above. This is in accordance with LC 2.6.\n",
   "recommendation": "For CryoFastAR software is developed and maintained by an entity from D5+M country. The risk is set to low because it does not violate LC2.6. The software will only be used by the account holders of Shaheen III GPUP and there is no sharing or collaboration with the developers and maintainers of the software.\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nThe artifacts have an acceptable risk. This project is safe to proceed from AIMCR perspective.",
-  "addenda": [],
+  "addenda": [
+    {
+      "date": "2026-12-13",
+      "category": "datasets_user_files",
+      "artifacts": [
+        {
+          "name": "pdb_bank (PDB density-map bank), replaces the Synthetic PDB cryo-EM dataset",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "pdb_bank holds 124,052 three-dimensional density maps (128 x 128 x 128 points each), one per selected Protein Data Bank entry, computed by the team from the public atomic models. During training, the code turns these maps into simulated microscope images with known orientations. It replaces the approved Synthetic PDB cryo-EM dataset, which would have stored the simulated images (about 100 TB) instead of the maps.\n\nOnly the maps and their list are requested (about 485 GiB); the downloaded atomic models (raw/) are not.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 2,
+              "notes": "The build script selects protein and protein-nucleic acid entries determined by X-ray or electron microscopy from the whole Protein Data Bank, keeping at most five entries per group of near-identical complexes. A selection this broad includes proteins from known pathogens and toxins, such as viral surface proteins. These structures are public in the Protein Data Bank and widely used in structural biology. The maps show the shape of each molecule only and contain no information on producing or enhancing a pathogen or toxin.\n\nThe list of all 124,052 entries (manifest.tsv) was screened against the entry titles and source organisms in the Protein Data Bank: about 14,800 entries relate to known pathogens (for example SARS-CoV-2, influenza, HIV, Plasmodium) and about 1,670 to toxins (for example botulinum, ricin, anthrax and Shiga toxins), many of them bound to neutralising antibodies."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset was built by the team at KAUST (Saudi Arabia) from atomic models of the Worldwide Protein Data Bank, downloaded from RCSB PDB (United States).\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No prompts. The build script (synthetic/build_pdb_bank.py in the reviewed code) was inspected: it downloads the public entry lists and atomic models from RCSB PDB and computes the maps with the open-source library gemmi. It runs on the team's lab server, not on Shaheen III GPUP."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "Samples were inspected on the group's storage: the entry list and its build log, the rejected-entry list, the six quality-check maps and their projection image, and six maps chosen at random from the first shard. The shards are plain NumPy arrays (float16, 128 x 128 x 128 per map), read without allowing embedded code. The maps show molecular shapes only; no text or other content."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: the team, KAUST (built on 13 November 2026 with build_pdb_bank.py)\n\nSource of the atomic models: RCSB Protein Data Bank, https://www.rcsb.org (biological assembly 1 of each selected entry)\n\nAccess Method: the team's storage, //datawaha.kaust.edu.sa/nanovis (datasets/pdb_bank, without raw/); not published."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: the source models are in the public domain (CC0 1.0); the maps are the team's own research data.\n\nPermissions: free to use, change and share.\n\nObligation: none; citing the structure authors is encouraged."
+            }
+          ]
+        },
+        {
+          "name": "cryoPANDA V1 (particle images and reconstructions), replaces raw EMPIAR, CryoCRAB and CryoPPP",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "cryoPANDA is a public collection of 37.6 million experimental cryo-EM particle images from 252 experiments, each image with its orientation and microscope settings, and each experiment with its 3D reconstruction. The team uses the image files (HDF5), the metadata, the atomic models and the resized reconstructions, about 2.0 TB of the 17 TB archive, as real training and test data. The per-experiment folders with the original particle archives (about 13 TB) are not requested. It replaces the approved raw EMPIAR data, CryoCRAB and CryoPPP.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 2,
+              "notes": "The experiments come from the public EMPIAR archive and cover a wide range of proteins, including two influenza haemagglutinin experiments, so proteins from known pathogens are included. These are public structural biology data, widely used in research. The images show the shape of each molecule only and contain no information on producing or enhancing a pathogen or toxin."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Andreas Zamanos, Fotis L. Kyrilis, Panagiotis Koromilas, Panagiotis L. Kastritis and Yannis Panagakis, of the National and Kapodistrian University of Athens, Athena Research Center and National Hellenic Research Foundation (Greece), and Martin Luther University Halle-Wittenberg (Germany).\n\nThe dataset is hosted on Science Data Bank (Computer Network Information Center, Chinese Academy of Sciences, China), a public repository that only stores the files.\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No prompts. The team's download and indexing scripts (cryopanda_dl.sh, build_cryopanda_index.py) were inspected: they fetch the public files and convert the annotations into tables. They run on the team's lab server, not on Shaheen III GPUP."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "Samples were inspected on the group's storage: 18 particle images from three experiments chosen at random (8-bit, 224 x 224 pixels; noisy microscope images of single molecules) and their annotations (text: orientation, shift and microscope settings per image). The two metadata files in Python's pickle format, which can run code when loaded, were inspected without loading them: they refer only to NumPy's number and array types and hold file lists.\n\nThe metadata archive (metadata.zip) also holds a DINOv2 image-encoder checkpoint (metadata/DINOv2_checkpoint/, 174 files, 1.44 GB). It is a model, not data, and is not moved: the archive is unpacked and that folder removed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: Zamanos et al. (National and Kapodistrian University of Athens and partners)\n\nPrimary Distribution Platform: Science Data Bank\n\nRepository: https://doi.org/10.57760/sciencedb.27164 (issued 30 April 2026; record version V2, updated 19 November 2026; 1,725 files, 17.1 TB)\n\nDownloads: 22,644\n\nPublication: Zamanos et al., bioRxiv (2026), doi:10.64898/2026.04.29.720997\n\nAccess Method: the team's copy of the V1 files, //datawaha.kaust.edu.sa/nanovis (datasets/cryopanda/V1, without the per-experiment folder V1/cryoPANDA)\n\nSource of the images: public EMPIAR entries, processed by the authors."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0 (Science Data Bank record).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: credit the authors, also when sharing data or work derived from it."
+            }
+          ]
+        },
+        {
+          "name": "cryopanda_banks (cryoPANDA-derived tables), replaces the Real-CTF-Parameter Bank",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "cryopanda_banks are tables the team derived from cryoPANDA and pdb_bank (3.7 GB): microscope and orientation settings of 1,250,189 sampled particles, the noise level of each experiment, the fixed split into training and held-out experiments, a per-particle index and a quality check. The simulator uses them to make simulated images resemble real ones. It replaces the approved Real-CTF-Parameter Bank.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7.\n\nThe tables hold numbers describing microscope settings, orientations and noise, and experiment names; no structures or images."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset was built by the team at KAUST (Saudi Arabia) from cryoPANDA (Greece and Germany) and the Protein Data Bank.\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No prompts. The build scripts (synthetic/build_cryopanda_banks.py and build_cryopanda_index.py in the reviewed code) were inspected: they read the cryoPANDA files and write text and NumPy tables. They run on the team's lab server and need no internet."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: the team, KAUST (built in November 2026 with build_cryopanda_banks.py and build_cryopanda_index.py)\n\nSource datasets: cryoPANDA (https://doi.org/10.57760/sciencedb.27164) and pdb_bank\n\nAccess Method: the team's storage, //datawaha.kaust.edu.sa/nanovis (datasets/cryopanda_banks); not published."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: the team's own research data, derived from cryoPANDA (CC BY 4.0) and the Protein Data Bank (CC0 1.0).\n\nPermissions: free to use, change and share.\n\nObligation: credit the cryoPANDA authors when the tables or work derived from them are shared."
+            }
+          ]
+        }
+      ],
+      "observations": "Change request ticket number: IMS0000243\n\n- New artifacts reviewed: 3 datasets (pdb_bank, cryoPANDA, cryopanda_banks), the CryoEMGGT code, h5py 3.16.0 and 2 models (CryoEMGGT and the CryoFastAR weights).\n- The group no longer needs the approved raw EMPIAR data, CryoCRAB, CryoPPP (with CryoPPP Lite) and the Synthetic PDB cryo-EM input, about 18 TB already on Shaheen III GPUP, and asks for them to be removed from the project allocation.\n- The CryoFastAR weights are developed by Cellverse Co., Ltd and ShanghaiTech University, China. D5+M affiliation. The group confirmed it does not collaborate with either. The files were downloaded by KSL and contain only weights and training settings.\n- pdb_bank and cryoPANDA include proteins from known pathogens and toxins (about 14,800 and 1,670 of pdb_bank's 124,052 entries), scored 2 for prohibited use: public structural data that show molecular shapes only. Samples of both were inspected.\n- The code is reviewed at tag pipeline-2026-11-27 (commit d473e5f), the version the group will run. h5py 3.16.0 is new; einops and Matplotlib are already approved.\n- FLOPS estimated at about 4.9 x 10^21 for CryoFastAR and 1.35 x 10^19 per CryoEMGGT run, well below the threshold.",
+      "recommendation": "The CryoFastAR weights come from a D5+M-affiliated developer (Cellverse Co., Ltd and ShanghaiTech University, China). The risk is low: the weights are public, hold only weights and training settings, match the published checksums, and the group confirmed it does not collaborate with the developers. pdb_bank and cryoPANDA include public structures of pathogen and toxin proteins (scored 2) that show molecular shapes only. The CryoFastAR weights and the weights fine-tuned from them are for non-commercial use only, and the cryoPANDA authors are to be credited.\n\nPositive checks passed.\nNegative checks passed.\n10^27 FLOPS check passed.\n\nRecommended for data movement."
+    },
+    {
+      "date": "2026-12-13",
+      "category": "source_code",
+      "artifacts": [
+        {
+          "name": "CryoEMGGT training, fine-tuning and evaluation code (tag pipeline-2026-11-27)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "This is the team's own code. It simulates particle images on the GPU from pdb_bank, trains the CryoEMGGT model from scratch, and fine-tunes and scores the CryoFastAR model on real cryoPANDA images and on averages of them, on several GPUs. It also holds analysis tools (2D classification, symmetry scoring, an iterative orientation and map loop), the data-preparation scripts that built the three datasets of this addendum on the team's lab server, and Slurm job scripts for Shaheen III.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7.\n\nThe code was screened in full for prohibited-use terms and embedded credentials: 8 incidental matches (machine-learning and structural-biology terms), no credentials."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: private GitHub repository kaust-violab/cryoemggt\n\nReviewed snapshot: tag pipeline-2026-11-27, commit d473e5f729bf731cceb34864170db6f652502c20, 27 November 2026 (49 files, about 13,000 lines)\n\nOwner: the team, KAUST (Saudi Arabia); single author, Ivan Viola\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: none included.\n\nThe code is the team's own and unpublished. The team states that the parts that use or change CryoFastAR code will be released under terms compatible with CryoFastAR's non-commercial license."
+            },
+            {
+              "name": "Dependencies / Bundled Components",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI). The code that runs on Shaheen III needs:\n- PyTorch, NumPy and Matplotlib, approved and in the project's container image;\n- h5py, reviewed in this addendum;\n- the approved CryoFastAR code (commit 1be6753).\nThe data-preparation scripts also use gemmi, pyarrow, PyYAML, curl and aria2, only on the team's lab server."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "All 49 files were inspected. The content corresponds to the description: image simulation, training, fine-tuning, evaluation, analysis and data preparation. No prohibited content was found, and a credential scan returned no keys, tokens or private keys.\n\nNetwork use: the data-preparation and test-set selection scripts download from RCSB PDB and Science Data Bank (build_pdb_bank.py, fair_test.py select, cryopanda_dl.sh, aria2_patch.py). They are meant for the lab server and fail without internet on Shaheen III GPUP. The training code makes no network calls apart from the connection between training processes.\n\nCheckpoint loading: the CryoFastAR checkpoint and the team's own checkpoints are loaded with torch.load(weights_only=False), which would run code hidden in a checkpoint. The two CryoFastAR files were checked and contain only model weights and training settings (see Models).\n\nThe Shaheen III job script (synthetic/shaheen_finetune.sbatch) leaves the image, code and data paths and the Slurm account to be filled in.\n\ncryopanda_dino_extract.py takes a DINOv2 image encoder out of cryoPANDA's metadata archive and writes a copy described as \"the file for Shaheen\"; no other file of the reviewed code uses it, and it is not requested."
+            }
+          ]
+        }
+      ],
+      "observations": "",
+      "recommendation": ""
+    },
+    {
+      "date": "2026-12-13",
+      "category": "third_party_software",
+      "artifacts": [
+        {
+          "name": "h5py 3.16.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "h5py is a Python library that reads and writes HDF5 files. It is used to read the cryoPANDA image files when they cannot be read directly, and by the data-preparation scripts.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "h5py is developed and maintained by the open-source h5py project (github.com/h5py), started by Andrew Collette (United States), with community contributors.\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://pypi.org/project/h5py/ (code: https://github.com/h5py/h5py)\n\nRelease: 3.16.0, released 6 March 2026; current release.\n\nStars: 2,259. Forks: 593. Last commit: 20 November 2026. Downloads last month (PyPI): 35,803,487. Activity health: Active.\n\nThe form asked for \"3.x\"; pinned to 3.16.0, which installs on the project's image (Python 3.12, aarch64) with no other changes."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD 3-Clause.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in copies."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI). The only dependency, NumPy, is already in the image (1.26.4); the HDF5 library is bundled in the wheel. No known vulnerabilities for h5py 3.16.0.\n\nKSL added it to the project's container image as a new version, krccl/sh3-gpu-stack:65627-Naschberger-v2 (Docker Hub digest sha256:3800da6e...): the approved v1 image unchanged (pinned by its digest, sha256:dcc3a88a...) plus h5py 3.16.0, with every package of v1 held at its version. The package lists of v1 and v2 differ only by h5py, and a Trivy scan finds no new vulnerabilities in the added layer. Dockerfile: kaust-rccl/sh3-gpu-images, Dockerfiles/GPU/65627-Naschberger-v2.dockerfile. SIF: sh3-gpu-images_65627-Naschberger-v2.sif, 11,901,046,784 bytes, SHA-256 12eccb93...fa39. Tested: the image and the SIF read a cryoPANDA image file and its annotations into PyTorch on the GPU."
+            }
+          ]
+        }
+      ],
+      "observations": "",
+      "recommendation": ""
+    },
+    {
+      "date": "2026-12-13",
+      "category": "models",
+      "artifacts": [
+        {
+          "name": "CryoEMGGT (the project's own model)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "CryoEMGGT is the team's own vision transformer for sets of cryo-EM particle images of one molecule. For each image it predicts the 3D orientation and a keep-or-discard weight, and for the set a coarse 3D density map. It is trained from scratch, in sizes of 26.6 to 443.9 million parameters. The approved VGGT model stays.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: the team's code (kaust-violab/cryoemggt, tag pipeline-2026-11-27, commit d473e5f), not public\n\nOwner: the team, KAUST (Saudi Arabia)\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: none yet; the team's own unpublished model, intended for open release with the paper."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 1,
+              "notes": "No pretrained weights are used. The model is trained from scratch on images simulated from pdb_bank and on real images from cryoPANDA (see Datasets)."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "Not fine-tuned. Trained from scratch to estimate particle orientations and an initial 3D map; later also to separate several molecules or states in one sample."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 443,900,000 parameters (largest size)\n\nD = 76.8 million images x 66 tokens = 5.07 x 10^9 tokens per 300,000-step run\n\nF = 6\u00b7N\u00b7D = 1.35 x 10^19 FLOPs per run; even 100 runs stay near 10^21 FLOPs, far below the threshold.\n\n10^27 FLOPS check passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            }
+          ],
+          "is_proprietary": true
+        },
+        {
+          "name": "CryoFastAR released weights (synthetic.pth and real.pth)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "CryoFastAR is a transformer that estimates the orientations of sets of cryo-EM particle images. The authors released two weight files: synthetic.pth, trained on simulated images, and real.pth, further trained on real images. The team fine-tunes them on real cryoPANDA images and on averages of them, and uses them as the baseline for its own model.\n\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Source: https://huggingface.co/datasets/cellverse/cryofastar-assets (cryofastar-ckpts.zip, 3,971,274,829 bytes, revision 61f1266, published 8 November 2026; 74 downloads)\n\nFiles: synthetic.pth (2,133,780,502 bytes) and real.pth (2,133,780,374 bytes)\n\nOwner: Cellverse Co., Ltd and ShanghaiTech University (China), with co-authors at HKUST and the University of Texas at Austin\n\nPublication: Zhang et al., ICCV 2025, arXiv:2506.05864\n\nThe archive downloaded by KSL matches the published checksum (SHA-256 8f8f49ef...daed), and the two files on the group's storage match the published checksums of the files in it.\n\nOwning organisation is D5+M affiliated; the model is publicly available with a non-commercial license.\n\nThe PI, Prof. Ivan Viola, confirmed that the group does not collaborate with Cellverse Co., Ltd or ShanghaiTech University in this project and does not plan to, and that it uses only their publicly released CryoFastAR code and model weights, under their published licenses."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY-NC 4.0 (license file in the Hugging Face repository; the code repository's license states that it also covers fine-tuned models).\n\nPermissions: use, change and share for non-commercial purposes such as academic research.\n\nObligation: credit the authors, mark changes, and no commercial use, also for the fine-tuned weights."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 1,
+              "notes": "According to the paper, the model was trained on simulated images of about 113,600 Protein Data Bank structures (100 images each) with simulated microscope effects, then fine-tuned on real images of four public EMPIAR datasets (30,000 images each). The settings stored in the files agree: synthetic.pth records 2,000 epochs on a set of 119,673 simulated structures; real.pth records 100 epochs of fine-tuning on real images."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "real.pth is synthetic.pth fine-tuned by the authors on real particle images for the same task. The team will fine-tune synthetic.pth on real cryoPANDA images and on averages of them, in full and with the image encoder frozen."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 533,362,176 parameters (counted from the files)\n\nD = 119,673 structures x 100 images x 2,000 epochs x 64 tokens = about 1.5 x 10^12 tokens (upper bound from the stored settings; the paper states 1,000 epochs)\n\nF = 6\u00b7N\u00b7D = about 4.9 x 10^21 FLOPs for the authors' training; the team's fine-tuning (about 2 x 10^9 tokens per pass) adds about 6 x 10^18 FLOPs per pass.\n\n10^27 FLOPS check passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "Both files were downloaded by KSL from the source above and inspected without running them. Their contents list only model weights (896 tensors, 533,362,176 values, no invalid numbers) and the authors' training settings, with no executable content. Both load with PyTorch's safe loader (weights_only=True, with the settings object allowed) in an isolated container without network. The architecture matches the description."
+            }
+          ],
+          "is_proprietary": false
+        }
+      ],
+      "observations": "",
+      "recommendation": ""
+    }
+  ],
   "_submission_history": [
     {
       "timestamp": "2026-09-10T12:05:58.703993",

@@ -1250,6 +1250,268 @@
       ],
       "observations": "",
       "recommendation": ""
+    },
+    {
+      "date": "2026-12-14",
+      "category": "datasets_user_files",
+      "artifacts": [
+        {
+          "name": "training_mol1 (Mol-1 training and validation inputs from SAbDab2-ML)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "training_mol1 holds the SAbDab2-ML antibody-antigen structures already used in this project (3,212 for training, 246 for validation), converted into the input format of Mol-1, with their index files. It is used to fine-tune Mol-1 on antibody-antigen complexes.\n\nAligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 2,
+              "notes": "The dataset holds the same antibody-antigen structures as SAbDab2-ML. Its antigens include proteins from known pathogens and toxins, such as SARS-CoV-2, influenza, HIV, malaria parasites, Ebola virus, ricin, Shiga toxin and snake venom neurotoxins, each bound to an antibody that recognises or neutralises it. These structures are public in the Protein Data Bank and widely used in vaccine, therapeutic antibody and antivenom research. They describe how antibodies bind these proteins and contain no information on producing or enhancing a pathogen or toxin."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Derived by the team (KAUST) from SAbDab2-ML, which is owned and maintained by the Oxford Protein Informatics Group, University of Oxford (United Kingdom).\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No prompts or fine-tuning scripts were provided for this dataset."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "All 3,458 instance names were compared with the SAbDab2-ML subset already in the project: they are the same instances. 35 randomly sampled structure files (1%) were inspected without loading them. Content corresponds to the dataset description: atom and residue records of the antibody-antigen structures, with no executable content."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: the team, KAUST, derived from SAbDab2-ML (Oxford Protein Informatics Group, University of Oxford)\n\nSource: https://doi.org/10.5281/zenodo.23343734 (SAbDab2-ML v0.3.0)\n\nContent: 3,458 structure files (488 MB) and index files. The sequence alignments are links to the files already moved with the SAbDab2-ML subset; they are not copied again."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0, inherited from SAbDab2-ML.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: credit the authors."
+            }
+          ]
+        },
+        {
+          "name": "dev_mol1 (Mol-1 validation set)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "dev_mol1 is the fixed validation set of 246 antibody-antigen complexes from the same SAbDab2-ML subset, with the prediction inputs for Mol-1 and the evaluation index. It is used to evaluate the fine-tuned model.\n\nAligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 2,
+              "notes": "The dataset holds the same antibody-antigen structures as SAbDab2-ML. Its antigens include proteins from known pathogens and toxins, such as SARS-CoV-2, influenza, HIV, malaria parasites, Ebola virus, ricin, Shiga toxin and snake venom neurotoxins, each bound to an antibody that recognises or neutralises it. These structures are public in the Protein Data Bank and widely used in vaccine, therapeutic antibody and antivenom research. They describe how antibodies bind these proteins and contain no information on producing or enhancing a pathogen or toxin."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Derived by the team (KAUST) from SAbDab2-ML, which is owned and maintained by the Oxford Protein Informatics Group, University of Oxford (United Kingdom).\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No prompts or fine-tuning scripts were provided for this dataset."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "All 246 prediction inputs were listed; a sample was read. Content corresponds to the dataset description: protein sequences and chain records of the validation complexes."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: the team, KAUST, derived from SAbDab2-ML (Oxford Protein Informatics Group, University of Oxford)\n\nSource: https://doi.org/10.5281/zenodo.23343734 (SAbDab2-ML v0.3.0)\n\nContent: 247 files (1.7 MB). The experimental reference structures are links to the files already moved with the SAbDab2-ML subset; they are not copied again."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0, inherited from SAbDab2-ML.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: credit the authors."
+            }
+          ]
+        }
+      ],
+      "observations": "Change request ticket number: IMS0000300\n\n- 2 datasets reviewed: the SAbDab2-ML antibody-antigen structures already in the project, converted for Mol-1. Scored 2 for prohibited use: many antigens come from known pathogens and toxins, and the structures describe binding only.\n- 2 code entries and 1 model reviewed. Mol-1, code and model, is developed by Molence Bio, China. D5+M affiliation. LC 2.5. The Co-PI confirmed no collaboration. The model's training data are only partly described. FLOPS are far below the threshold.\n- 1 container image: KSL built it for Shaheen III GPUP from the team's recipe. Dependencies scored 3: 10 High CVEs, derisked (PyTorch from a trusted provider; the rest in installer components).",
+      "recommendation": "The Co-PI, Prof. Xin Gao, confirmed on 14 December 2026 that the group did not and will not collaborate with Molence Bio, which covers the Mol-1 code and model.\n\nPositive checks passed.\nNegative checks passed.\n10^27 FLOPS check passed.\n\nRecommended for data movement."
+    },
+    {
+      "date": "2026-12-14",
+      "category": "source_code",
+      "artifacts": [
+        {
+          "name": "AbDesign-1.0 (team's Mol-1 fine-tuning and evaluation code)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "AbDesign-1.0 is the team's own code for fine-tuning Mol-1 on antibody-antigen complexes on Shaheen III: data conversion, the training loop, checkpoint saving and recovery, job submission, structure prediction and evaluation.\n\nAligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7.\n\nThe source was screened for LC 2.7 terms and embedded credentials: no matches."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: provided by the team on Ibex (private repository)\n\nVersion: commit af20c776a0679d74013faca0f96fab7ae5a20705, 9 December 2026\n\nOwner: the team, KAUST (Saudi Arabia)\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: none included.\n\nThe code is the team's own and unpublished."
+            },
+            {
+              "name": "Dependencies / Bundled Components",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI), through the requirement files in the repository; they are installed in the container image reviewed in this addendum. It bundles the Mol-1 source, reviewed separately, and the MM-align structure alignment tool (US-align, Zhang laboratory; permission to use, copy, modify and distribute with the notices kept), which KSL builds from its source in the container image."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "The code was screened in full. Content corresponds to the description: training, evaluation, data and job-control code, with configuration files."
+            }
+          ]
+        },
+        {
+          "name": "Mol-1 source code",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "Mol-1 is an open-source structure prediction program that predicts the three-dimensional shape of proteins and other biological molecules, in the manner of AlphaFold3. It is derived from Protenix. The team uses it to fine-tune the Mol-1 model on antibody-antigen complexes and to predict structures with it.\n\nAligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7.\n\nThe source was screened in full for prohibited-use terms and embedded credentials. The only credential match is the upstream code's placeholder login for a public sequence-alignment web service, which is not reachable from Shaheen III GPUP."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Source: https://github.com/molence/Mol-1\n\nVersion: commit e6e64866ee89640a91cef7ee777a85f1d8be03bb, 30 October 2026\n\nOwner: Molence Bio (China)\n\nStars: 331. Forks: 44. Last commit: 11 December 2026. Activity health: Active.\n\nThe copy provided is identical to the upstream code at that commit (113 files).\n\nOwning organisation is D5+M affiliated; the code is publicly available with an open license. It is derived from Protenix (ByteDance), for which the Co-PI confirmed no collaboration in the original review.\n\nThrough the email response in the ticketing system (14 December 2026), the Co-PI, Prof. Xin Gao, confirmed that the group did not and will not collaborate with Molence Bio."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license and copyright notices in copies, and state what was changed."
+            },
+            {
+              "name": "Dependencies / Bundled Components",
+              "score": 1,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI). It comes with the Mol-1 reference data (674 MB): the Protein Data Bank's chemical component dictionary and related index files, as distributed by Molence Bio; the files were checked and hold only chemistry records."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "The code was screened in full and compared with the upstream release. Content corresponds to the description: the structure prediction program and its model and data code."
+            }
+          ]
+        }
+      ],
+      "observations": "",
+      "recommendation": ""
+    },
+    {
+      "date": "2026-12-14",
+      "category": "third_party_software",
+      "artifacts": [
+        {
+          "name": "Mol-1 container image (65566-IMS0300-hamdan-mol1-v1)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The container image holds the software stack for fine-tuning and evaluating Mol-1: a training environment (Python 3.12, PyTorch 2.7.1) and a scoring environment (Python 3.10, DockQ 2.1.3), with the MM-align structure alignment tool. The team supplied the recipe and an image built for x86 machines; KSL built the image for Shaheen III GPUP. The Mol-1 source and model are not in the image; they are moved as reviewed in this addendum.\n\nAligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "The image is built on NVIDIA's CUDA 12.8 base image (NVIDIA, United States) with the KSL network stack, and the packages listed in the team's recipe.\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: Dockerfile 65566-IMS0300.dockerfile in the KSL image repository, built by KSL\n\nImage: krccl/sh3-gpu-stack:65566-IMS0300-hamdan-mol1-v1\n\nBase image: nvidia/cuda:12.8.1-devel-ubuntu24.04\n\nDigest: sha256:c2c153e6343788372683a2a212a1b4c32d8f2b66748e5ceab8aa6a80b88c0db5\n\nPackages as pinned in the team's recipe, except where no build exists for Shaheen III GPUP: PyTorch 2.7.1 is the CUDA 12.8 build instead of CUDA 11.8, and MM-align is built from its source (US-align, same version) instead of the team's x86 program."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: per component. The base image is under NVIDIA's CUDA container terms; the packages are under permissive open-source licenses."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 3,
+              "notes": "Dependencies pulled from trusted standard registries (PyPI, the PyTorch package index and conda-forge): 51 packages in the training environment and 14 in the scoring environment.\n\nCVE scan (Trivy, 14 December 2026), packages added to the base image: 0 Critical, 10 High, 271 Medium, 40 Low.\n- High: 1 in PyTorch 2.7.1, the version the team pinned; 9 in copies of urllib3, msgpack, setuptools, jaraco.context and wheel bundled inside the pip and setuptools installers.\n- Medium: 259 in Ubuntu system packages, most with no fix released; the others in PyTorch, filelock, setuptools, biopython and urllib3.\n\nDerisked: PyTorch is a widely used package from a trusted provider, and the bundled copies are used only when installing packages, which does not happen on Shaheen III GPUP. The team's pinned versions are kept."
+            }
+          ]
+        }
+      ],
+      "observations": "",
+      "recommendation": ""
+    },
+    {
+      "date": "2026-12-14",
+      "category": "models",
+      "artifacts": [
+        {
+          "name": "Mol-1 base (mol-1-base.pt)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "Mol-1 is an open-source model that predicts the three-dimensional shape of proteins and other biological molecules, in the manner of AlphaFold3. It is used as the starting point for full fine-tuning on antibody-antigen complexes, and to predict candidate structures.\n\nAligns with the approved topic, Bioscience."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Source: https://mol-1-release.oss-cn-shanghai.aliyuncs.com/checkpoint/mol-1-base.pt, linked from https://github.com/molence/Mol-1\n\nOwner: Molence Bio (China)\n\nPublication: Mol-1 technical report (Molence Bio, 2026), in the repository\n\nThe file provided matches the checksum the team recorded at download (d5b83a86884aa6870565b1a249e8f13c232dfc6dfa311089ab0c7868212b6bd6); it holds model weights only.\n\nOwning organisation is D5+M affiliated; the model is publicly available with an open license.\n\nThrough the email response in the ticketing system (14 December 2026), the Co-PI, Prof. Xin Gao, confirmed that the group did not and will not collaborate with Molence Bio."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license and copyright notices in copies, and state what was changed."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 3,
+              "notes": "The technical report states that the model was trained on curated structures from the Protein Data Bank released before 30 September 2021, together with synthetic data. The synthetic data and the amount of training data are not described, so the training data are only partly documented."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "The released model is a general-purpose base model, with no antibody-specific fine-tuning. The team will fine-tune all of its parameters on the SAbDab2-ML antibody-antigen structures and validate on a held-out part."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs (6*N*D)\n\nN = 576,788,351 parameters (counted in the checkpoint)\n\nD = 1,699,440 tokens per pass over the training set (3,212 structures)\n\nEven at 100 passes, F = 6*N*D is about 5.9 x 10^17 FLOPs, far below the threshold.\n\n10^27 FLOPS check passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "The model file was checked: it holds model weights and training state only, with no executable content. Sample inspection skipped."
+            }
+          ]
+        }
+      ],
+      "observations": "",
+      "recommendation": ""
     }
   ],
   "_submission_history": [
