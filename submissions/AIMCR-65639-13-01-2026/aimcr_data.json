@@ -217,8 +217,8 @@
       "is_proprietary": false
     }
   ],
-  "observations": "Software, datasets and models have been clearly defined.\n\n\n--- Addendum 2 added: 2026-11-19 (Third-Party Software) ---\nNew in-house dataset. Synthetically generated 3D images of subsurface, simulated magnetic inversion.\n\n--- Addendum 2 added: 2026-11-19 (Datasets & User Files) ---\n",
-  "recommendation": "There is no risk artifact requested in this project. \n\nPositive check passed\n\nNegative check passed\n\n10^27 check passed\n\nRecommended to proceed with the grand challenge. \n\n--- Addendum 2 added: 2026-11-19 (Third-Party Software) ---\n\n\n\n\n--- Addendum 2 added: 2026-11-19 (Datasets & User Files) ---\nNo risk identified in the new addition. ",
+  "observations": "Software, datasets and models have been clearly defined.\n\n\n--- Addendum 2 added: 2026-11-19 (Third-Party Software) ---\nNew in-house dataset. Synthetically generated 3D images of subsurface, simulated magnetic inversion.\n\n--- Addendum 2 added: 2026-11-19 (Datasets & User Files) ---\n\n\n--- Addendum 5 added: 2026-12-23 (Datasets & User Files) ---\n",
+  "recommendation": "There is no risk artifact requested in this project. \n\nPositive check passed\n\nNegative check passed\n\n10^27 check passed\n\nRecommended to proceed with the grand challenge. \n\n--- Addendum 2 added: 2026-11-19 (Third-Party Software) ---\n\n\n\n\n--- Addendum 2 added: 2026-11-19 (Datasets & User Files) ---\nNo risk identified in the new addition. \n\n--- Addendum 5 added: 2026-12-23 (Datasets & User Files) ---\n",
   "addenda": [
     {
       "date": "2026-11-03",
@@ -646,12 +646,60 @@
       ],
       "observations": "Change request ticket number: IMS0000278\n\n- 1 new software artifact reviewed, as listed on the change request form: pyvista[jupyter] 0.49.3, for interactive 3D views of the generated samples in Jupyter notebooks over VDI ssh.\n- The form also lists the image 65639-Turkiyyah-v1, which already holds pyvista 0.49.0 and trame 4.0.0; it was fixed by a setting in the notebook (PYVISTA_TRAME_SERVER_PROXY_PREFIX) and was not rebuilt.",
       "recommendation": "pyvista[jupyter] 0.49.3 and its dependencies are non-D5+M, under permissive licenses, and carry no prohibited-use indicators. No new vulnerabilities in the added Python packages.\n\nPositive checks passed.\nNegative checks passed.\n10^27 FLOPS check passed.\n\nRecommended for approval."
+    },
+    {
+      "date": "2026-12-23",
+      "category": "datasets_user_files",
+      "artifacts": [
+        {
+          "name": "susceptibility_ar_dataset_1&2-Dec23-2026-revision",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The susceptibility dataset is a new set of synthetic 3D subsurface models generated in-house by the group with StructuralGeo. Each file holds one 96\u00d796\u00d796 volume of magnetic susceptibility values, with the rock types used to build it and its generation settings. It adds training samples for the project's magnetic inversion model.\nParts:\n/scratch/okhmakv/susceptibility_ar_dataset_1: 330GB\n/scratch/okhmakv/susceptibility_ar_dataset_2: 330GB\nAligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Generated in-house by the research group on Shaheen III CPU. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No prompts or fine-tuning scripts apply to this dataset."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped.\n"
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: the research group (PI George Turkiyyah)\nGenerated with: StructuralGeo\n(https://github.com/eldadHaber/StructuralGeo, MIT), approved software in this review. \nLocation: Shaheen III CPU, /scratch/okhmakv/susceptibility_ar_dataset_1 and /scratch/okhmakv/susceptibility_ar_dataset_2.\nFormat: PyTorch tensor files (.pt), about 3.4 MB each. "
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "In-house dataset by the research group themselves.\n"
+            }
+          ]
+        }
+      ],
+      "observations": "",
+      "recommendation": ""
     }
   ],
   "monitoring": [],
   "_submission_history": [
     {
-      "timestamp": "2026-11-19T11:49:23.428771",
+      "timestamp": "2026-12-23T23:14:26.521740",
       "action": "resubmission"
     }
   ]
