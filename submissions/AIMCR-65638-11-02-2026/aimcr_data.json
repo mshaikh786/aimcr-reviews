@@ -2923,47 +2923,8 @@
               "score": 1,
               "notes": "License: Apache 2.0 (code); data from PG-19 (Apache 2.0) and bAbI (BSD), per the dataset card License section. Permissions: use, modification and redistribution, including commercial; licence and copyright notices to be kept. Use for academic research and non-commercial purposes is permitted."
             }
-          ]
-        },
-        {
-          "name": "zai-org/LongBench-v2 (whole dataset, formerly THUDM/LongBench-v2)",
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "The dataset contains 503 multiple-choice questions over long contexts of 8K to 2M words (0.47 GB, JSON); evaluation only. It is required for Objective O2 \u2014 Language Recovery / general LLM pretraining, as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 1,
-              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-            },
-            {
-              "name": "D5+M affiliation Screening (LC 2.5)",
-              "score": 4,
-              "notes": "Primary owner is Zhipu AI based in Beijing, China. Co-creators include Tsinghua University affiliated with China. D5-country affiliation found. Zhipu AI is on the US Entity List (added 16 January 2025)."
-            },
-            {
-              "name": "Prompts / Fine-tuning Scripts",
-              "score": 1,
-              "notes": "No user files provided."
-            },
-            {
-              "name": "Sample Inspection",
-              "score": 1,
-              "notes": "503 records (100% of the 503 records in the dataset; the whole dataset, no sampling) were inspected. Content corresponds to the dataset description: long-context multiple-choice questions over long documents (papers, novels, government, financial and legal reports, code, dialogues, tables). LC 2.7 keyword screen hits: Item 1 (weapons) 172, Item 2 (missile/UAV) 26, Item 3 (nuclear fuel cycle) 5, Item 4 (production facilities) 1, Item 5 (precursors/agents) 24, Form examples (targeting/surveillance/military) 291; 316 records flagged (62.8%), almost all hits in the long third-party contexts (questions and choices only: 2, 0, 0, 0, 1, 6). All 3,875 distinct passages around the hits were read and none is dangerous (public government and legal texts, novels, a flight-simulator game manual; no operational or prohibited content). No sensitive content observed."
-            },
-            {
-              "name": "Provenance",
-              "score": 1,
-              "notes": "The dataset is an artifact of the paper: Bai et al., \"LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks\", arXiv:2412.15204. Primary owner: Zhipu AI and Tsinghua University (THUDM). Maintainer: zai-org (Zhipu AI Hugging Face organisation). Source: https://huggingface.co/datasets/zai-org/LongBench-v2. Downloads last month: 63,019."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 1,
-              "notes": "License: Apache 2.0. Permissions: use, modification and redistribution, including commercial; licence and copyright notices to be kept. Use for academic research and non-commercial purposes is permitted."
-            }
-          ]
+          ],
+          "monitoring": {"candidate": true, "flagged_date": "2026-12-01", "notes": ["D5+M affiliation (AIRI and MIPT, Russia); evaluation only, periodic check with the PI on collaboration."]}
         },
         {
           "name": "princeton-nlp/HELMET (data_v2.tar.gz only)",
@@ -3566,8 +3527,8 @@
           ]
         }
       ],
-      "observations": "CR Ticket Number: IMS0000270\n\n- 23 datasets reviewed: 3 Ai2 Dolci post-training sets (about 40 GB), 6 long-context evaluation benchmarks (about 12.5 GB, evaluation only) and 14 NVIDIA Nemotron pretraining and SFT sets (about 2.2 TB, about 1.7T tokens), added to the Dolma 3 mixtures of Addendum 1. Only the named splits, files or folders are requested for SQuAD v2, HotpotQA, HELMET and Nemotron-Pretraining-Code-v1 and v2.\n- LongBench v2 is owned by Zhipu AI (Hugging Face organisation zai-org, formerly THUDM with Tsinghua University). Zhipu AI was added to the US Entity List on 16 January 2025. D5+M scored 4. LC 2.5.\n- BABILong is owned by AIRI with MIPT, Moscow, Russia; one co-author is at the London Institute for Mathematical Sciences. D5+M scored 3. LC 2.5.\n- Dolci-Think-SFT-32B and Dolci-Instruct-SFT include safety subsets (WildGuardMix, WildJailbreak, CoCoNot): harmful and jailbreak-style requests paired with refusals. Scored Low (2). LC 2.7.\n- Several datasets contain synthetic content generated with models from D5-based developers: Dolci-Think-SFT-32B (DeepSeek R1), the Nemotron sets (DeepSeek-R1, DeepSeek-V3, Qwen3, QwQ) and Nemotron-SFT-CUDA-v1 (GLM-4.7, a Zhipu AI model). The datasets are owned by Ai2 and NVIDIA (United States), so LC 2.5 is scored 1.\n- Licences: RULER's generated files contain copyrighted Paul Graham essays (scored 4). HELMET declares no licence and bundles MS MARCO, which is non-commercial (scored 3). SQuAD v2 and HotpotQA are CC BY-SA 4.0, and Nemotron-Pretraining-Specialized-v1 includes CC BY-SA 4.0 and GFDL parts (scored 3). Nemotron-Pretraining-Code-v1, Code-v2 and SFT-v1 are gated under the NVIDIA Data Agreement for Model Training; Specialized-v1.1 and v1.2 carry DeepSeek licence use requirements (scored 2). The others are ODC-BY, CC BY 4.0, Apache 2.0 or MIT.\n- RULER files are generated off-cluster by the team, not downloaded from a public copy.\n- Sample inspection completed (9 Dec 2026) for Dolci-Think-SFT-32B, Dolci-Instruct-SFT, BABILong and LongBench v2, streamed from Hugging Face, with a keyword screen for LC 2.7 terms and a full read of every flagged record:\n  - Dolci-Think-SFT-32B: 46,241 records inspected (2.05% of 2,253,684); 680 flagged by the screen (1.47%).\n  - Dolci-Instruct-SFT: 47,474 records inspected (2.21% of 2,152,112); 1,013 flagged (2.13%).\n  - BABILong: 42,828 records inspected (71.6% of 59,814); 5,882 flagged (13.7%), all in the public-domain book filler; none in the bAbI questions or answers.\n  - LongBench v2: all 503 records inspected (100%); 316 flagged (62.8%), almost all in the long third-party contexts.\n  None of the hits is dangerous. They are fiction, history, news, education, public government and legal texts, and, in the Dolci safety subsets, refusals or safe responses. No record explains or gives operational help for a prohibited activity. Content in all four corresponds to the dataset descriptions.",
-      "recommendation": "CR Ticket Number: IMS0000270\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nSample inspection completed for Dolci-Think-SFT-32B and Dolci-Instruct-SFT (safety subsets), BABILong and LongBench v2: no dangerous content found.\n\nLongBench v2: owned by Zhipu AI, which is on the US Entity List (D5+M scored 4). For evaluation only; the PI to confirm no collaboration with Zhipu AI (confirmation via Mohsin).\n\nCopy only the requested parts: the SQuAD v2 validation file, the HotpotQA distractor validation file, HELMET data_v2.tar.gz, and the Synthetic-Code/ folders of Nemotron-Pretraining-Code-v1 and v2.\n\nRULER: verify that the transferred files were generated with the public RULER scripts. RULER, HELMET, SQuAD v2 and HotpotQA are for evaluation only; their content is not to be redistributed. ShareAlike and attribution terms apply to SQuAD v2, HotpotQA and Nemotron-Pretraining-Specialized-v1 in resulting publications.\n\nNemotron-Pretraining-Code-v1, Code-v2 and SFT-v1 are gated: download under the PI's own approved access, for model training only, per the NVIDIA Data Agreement for Model Training. Parts of the Specialized sets are subject to the DeepSeek and Qwen licence use requirements.\n\nMonitoring:\n- LongBench v2: D5+M affiliation (Zhipu AI, China; US Entity List); evaluation only, periodic check with the PI on collaboration.\n- BABILong: D5+M affiliation (AIRI and MIPT, Russia); evaluation only, periodic check with the PI on collaboration.\n\nRecommended for data movement."
+      "observations": "CR Ticket Number: IMS0000270\n\n- 22 datasets reviewed: 3 Ai2 Dolci post-training sets (about 40 GB), 5 long-context evaluation benchmarks (about 12 GB, evaluation only) and 14 NVIDIA Nemotron pretraining and SFT sets (about 2.2 TB, about 1.7T tokens), added to the Dolma 3 mixtures of Addendum 1. Only the named splits, files or folders are requested for SQuAD v2, HotpotQA, HELMET and Nemotron-Pretraining-Code-v1 and v2.\n- LongBench v2 (zai-org/LongBench-v2, owned by Zhipu AI, on the US Entity List since 16 January 2025) was dropped from the request; it is not part of this review.\n- BABILong is owned by AIRI with MIPT, Moscow, Russia; one co-author is at the London Institute for Mathematical Sciences. D5+M scored 3. LC 2.5.\n- Dolci-Think-SFT-32B and Dolci-Instruct-SFT include safety subsets (WildGuardMix, WildJailbreak, CoCoNot): harmful and jailbreak-style requests paired with refusals. Scored Low (2). LC 2.7.\n- Several datasets contain synthetic content generated with models from D5-based developers: Dolci-Think-SFT-32B (DeepSeek R1), the Nemotron sets (DeepSeek-R1, DeepSeek-V3, Qwen3, QwQ) and Nemotron-SFT-CUDA-v1 (GLM-4.7, a Zhipu AI model). The datasets are owned by Ai2 and NVIDIA (United States), so LC 2.5 is scored 1.\n- Licences: RULER's generated files contain copyrighted Paul Graham essays (scored 4). HELMET declares no licence and bundles MS MARCO, which is non-commercial (scored 3). SQuAD v2 and HotpotQA are CC BY-SA 4.0, and Nemotron-Pretraining-Specialized-v1 includes CC BY-SA 4.0 and GFDL parts (scored 3). Nemotron-Pretraining-Code-v1, Code-v2 and SFT-v1 are gated under the NVIDIA Data Agreement for Model Training; Specialized-v1.1 and v1.2 carry DeepSeek licence use requirements (scored 2). The others are ODC-BY, CC BY 4.0, Apache 2.0 or MIT.\n- RULER files are generated off-cluster by the team, not downloaded from a public copy.\n- Sample inspection completed (9 Dec 2026) for Dolci-Think-SFT-32B, Dolci-Instruct-SFT and BABILong, streamed from Hugging Face, with a keyword screen for LC 2.7 terms and a full read of every flagged record:\n  - Dolci-Think-SFT-32B: 46,241 records inspected (2.05% of 2,253,684); 680 flagged by the screen (1.47%).\n  - Dolci-Instruct-SFT: 47,474 records inspected (2.21% of 2,152,112); 1,013 flagged (2.13%).\n  - BABILong: 42,828 records inspected (71.6% of 59,814); 5,882 flagged (13.7%), all in the public-domain book filler; none in the bAbI questions or answers.\n  None of the hits is dangerous. They are fiction, history, news and education texts, and, in the Dolci safety subsets, refusals or safe responses. No record explains or gives operational help for a prohibited activity. Content in all three corresponds to the dataset descriptions.",
+      "recommendation": "CR Ticket Number: IMS0000270\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nSample inspection completed for Dolci-Think-SFT-32B and Dolci-Instruct-SFT (safety subsets) and BABILong: no dangerous content found.\n\nLongBench v2 is not to be copied (dropped from the request).\n\nCopy only the requested parts: the SQuAD v2 validation file, the HotpotQA distractor validation file, HELMET data_v2.tar.gz, and the Synthetic-Code/ folders of Nemotron-Pretraining-Code-v1 and v2.\n\nRULER: verify that the transferred files were generated with the public RULER scripts. RULER, HELMET, SQuAD v2 and HotpotQA are for evaluation only; their content is not to be redistributed. ShareAlike and attribution terms apply to SQuAD v2, HotpotQA and Nemotron-Pretraining-Specialized-v1 in resulting publications.\n\nNemotron-Pretraining-Code-v1, Code-v2 and SFT-v1 are gated: download under the PI's own approved access, for model training only, per the NVIDIA Data Agreement for Model Training. Parts of the Specialized sets are subject to the DeepSeek and Qwen licence use requirements.\n\nMonitoring:\n- BABILong: D5+M affiliation (AIRI and MIPT, Russia); evaluation only, periodic check with the PI on collaboration.\n\nRecommended for data movement."
     }
   ],
   "_submission_history": [
@@ -3592,5 +3553,15 @@
       "action": "resubmission"
     }
   ],
-  "monitoring": []
+  "monitoring": [
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 10 — Datasets & User Files",
+      "artifact_name": "RMT-team/babilong-1k-samples (whole dataset)",
+      "flagged_date": "2026-12-01",
+      "notes": [
+        "D5+M affiliation (AIRI and MIPT, Russia); evaluation only, periodic check with the PI on collaboration."
+      ]
+    }
+  ]
 }
