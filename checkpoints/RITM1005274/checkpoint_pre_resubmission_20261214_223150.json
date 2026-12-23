@@ -1,0 +1,183 @@
+{
+  "checkpoint_metadata": {
+    "type": "pre_resubmission",
+    "timestamp": "2026-12-14T22:31:50.711106",
+    "project_id": "RITM1005274"
+  },
+  "form_data": {
+    "metadata": {
+      "proposal_title": "Generative AI for Cardiac Digital Twins and Cardiovascular Risk Prediction",
+      "principal_investigator": "Yanda Meng",
+      "proposal_date": "2026-10-30",
+      "reviewer_name": "Mohsin Ahmed Shaikh",
+      "reviewer_id": "174988",
+      "aimcr_date": "2026-12-14",
+      "project_id": "RITM1005274"
+    },
+    "third_party_software": [
+      {
+        "name": "pytorch",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Pytorch is a Deep learning framework for training and evaluating. The objective is to build an AI model, hence the choice aligns.\nAligns with the approved research topic Data Science and Engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Originally developed by Meta and now governed by Linux Foundation."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/pytorch/pytorch. Maintainer: PyTorch Foundation. Last commit: 2026-12-14. Stars: 105,987. Forks: 30,663. Activity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "KSL will provide NGC container for the requested version of PyTorch. \nnvcr.io/nvidia/pytorch:25.12-py3\n\nNVIDIA Deep Learning Container License\nPermissions:\n- Install and Use\n- Deploy as a Service\n- Create Derived Containers\n- Open Source Development\nRestrictions:\n- No Reverse Engineering\n- No Standalone Distribution: may not distribute or sublicense the CONTAINER as a stand-alone product\n- No Circumventing Security"
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": ""
+          }
+        ]
+      }
+    ],
+    "source_code": [],
+    "datasets_user_files": [
+      {
+        "name": "PTB-XL: A Large Publicly Available Electrocardiography Dataset",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "The dataset contains 12-lead ECG recordings with diagnostic annotations, patient demographics, and cardiovascular disease labels. It is required for Objective 1 \u2014 develop deep generative models to reconstruct four-dimensional (4D) cardiac anatomy and motion from electrocardiograms (ECGs), using cardiac magnetic resonance imaging (CMR) as anatomical and functional supervision, as specified in the dataset's brief description and the project objectives. Aligns with the approved research topic, Health and Wellness."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 2,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7.\nThe dataset is pseudonymized, with dates shifted and ages handled per HIPAA, and its publication as anonymous data was approved by an ethics committee. The documentation does not claim full HIPAA de-identification.\n\nThe source is https://physionet.org/content/ptb-xl/1.0.3/, in the \"Data Preprocessing\" and \"Ethics\" sections. The original paper (Wagner et al., 2020, Scientific Data, DOI 10.1038/s41597-020-0495-6) has the same description."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "PTB-XL: A Large Publicly Available Electrocardiography Dataset is developed and maintained by Physikalisch-Technische Bundesanstalt (PTB), based in Germany. No D5+M affiliation found."
+          },
+          {
+            "name": "Prompts / Fine-tuning Scripts",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Provenance",
+            "score": 2,
+            "notes": "The proposal gives Physikalisch- Technische Bundesanstalt (PTB), Germany; hosted on PhysioNet."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: CC BY 4.0. Permissions: commercial use allowed, modification allowed, distribution allowed. Obligations: attribution"
+          }
+        ]
+      },
+      {
+        "name": "ACDC: Automated Cardiac Diagnosis Challenge",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "The dataset contains Public cardiac cine MRI dataset containing 150 patient examinations across five diagnostic groups: healthy controls, myocardial infarction, dilated cardiomyopathy, hypertrophic cardiomyopathy, and abnormal right ventricle. It is required for Objective O1 \u2014 develop deep generative models to reconstruct four-dimensional (4D) cardiac anatomy and motion from electrocardiograms (ECGs), using cardiac magnetic resonance imaging (CMR) as anatomical and functional supervision, as specified in The dataset will support cardiac segmentation, anatomical representation learning, and dynamic cardiac reconstruction benchmarking. Aligns with the approved research topic, Health and Wellness."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "ACDC: Automated Cardiac Diagnosis Challenge is developed and maintained by University Hospital of Dijon, based in France. No D5+M affiliation found."
+          },
+          {
+            "name": "Prompts / Fine-tuning Scripts",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Provenance",
+            "score": 1,
+            "notes": "The dataset is an artifact of the paper from MICCAI 2017. Primary owner: University Hospital of Dijon. Maintainer: ACDC dataset creators / University Hospital of Dijon. Source: https://www.creatis.insa- lyon.fr/Challenge/acdc/databases.html."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "The data comes from real clinical exams at the University Hospital of Dijon, fully anonymized under the rules of the hospital's local ethics committee. They were acquired over six years on two Siemens scanners (1.5 T and 3.0 T). CREATIS released the data for the MICCAI 2017 ACDC challenge and still distributes it through its humanheart-project platform."
+          }
+        ]
+      },
+      {
+        "name": "CODE-15%: A Large- Scale Annotated Dataset of 12-Lead ECGs",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "The dataset contains raw ECG signals, demographic information, selected ECG diagnostic annotations, and mortality-related information from 345,779 12-lead ECG recordings. It is required for Objective O1 \u2014 develop deep generative models to reconstruct four-dimensional (4D) cardiac anatomy and motion from electrocardiograms (ECGs), using cardiac magnetic resonance imaging (CMR) as anatomical and functional supervision, as specified in the dataset's brief description which states it will support large-scale ECG representation learning and cardiovascular disease classification. Aligns with the approved research topic, Health and Wellness."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "CODE-15%: A Large- Scale Annotated Dataset of 12-Lead ECGs is developed and maintained by Universidade Federal de Minas Gerais, based in Brazil. No D5+M affiliation found."
+          },
+          {
+            "name": "Prompts / Fine-tuning Scripts",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": ""
+          },
+          {
+            "name": "Provenance",
+            "score": 1,
+            "notes": "The Telehealth Network of Minas Gerais (TNMG), a public telehealth system in Brazil, collected the ECGs between 2010 and 2016. The UFMG and Uppsala team built CODE-15% by sampling 15% of patients from the full CODE dataset, and published it on Zenodo on June 9, 2021 (version 1.0.0)."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Creative Commons Attribution 4.0 International (CC BY 4.0). Permissions: commercial use allowed, modification allowed, distribution allowed. Obligations: attribution."
+          }
+        ]
+      }
+    ],
+    "models": [],
+    "observations": "PTB-XL dataset has been categorized as Human data in the proposal. DOI 10.1038/s41597-020-0495-6 paper which publishes this data publicly shows that it has been pseudonymized, with dates shifted and ages handled per HIPAA,\u00a0pseudonymized, with dates shifted and ages handled per HIPAA.\n",
+    "recommendation": "",
+    "addenda": [],
+    "monitoring": []
+  }
+}

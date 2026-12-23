@@ -1,0 +1,1169 @@
+{
+  "checkpoint_metadata": {
+    "type": "pre_resubmission",
+    "timestamp": "2026-12-16T09:57:19.389774",
+    "project_id": "RITM1004686"
+  },
+  "form_data": {
+    "metadata": {
+      "proposal_title": "Adaptive LLM inference on Grace Hopper: generation-aware serving and memory-tier-aware KV-cache management",
+      "principal_investigator": "Marco Canini",
+      "proposal_date": "2026-10-28",
+      "reviewer_name": "Adil Salhi",
+      "reviewer_id": "132961",
+      "aimcr_date": "2026-12-14",
+      "project_id": "RITM1004686"
+    },
+    "third_party_software": [
+      {
+        "name": "vLLM 0.33.0 (commit 4ba787ec)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "vLLM is an open-source engine for serving large language models. It is the baseline engine and the host for the team's KV-cache transfer code (Objectives 1, 2 and 4), built from source on GH200 in the vLLM research environment. vLLM's own FlashAttention build (vllm-flash-attn, commit b273a026) is compiled with it and is covered by this entry.\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "vLLM is developed and maintained by the vLLM project (originated at UC Berkeley's Sky Computing Lab), based in the United States. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/vllm-project/vllm, release v0.33.0 (released 2026-11-01); the commit given, 4ba787ec, is the commit of that release tag.\n\nMaintainer: vLLM project.\n\nStars: 98,288.\n\nForks: 25,781.\n\nActivity health: Active.\n\nNote: the PI asked for upstream vLLM v0.33.0 to be built unmodified; the team develops its own changes in its project space."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (read in the repository's LICENSE file at v0.33.0).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 2,
+            "notes": "Dependencies pulled from PyPI and PyTorch's own package index (CUDA 13.0, aarch64). A dry run of the vLLM research environment as listed (vLLM 0.33.0, LMCache 244ec216, FlashInfer 0.7.2.post1, PyTorch 2.14.0, Transformers 5.20.2, huggingface_hub 2.4.0; Python 3.12) resolves to 225 packages (6 Dec 2026).\n\nCVE scan (Trivy, 6 Dec 2026), vLLM and its dependencies:\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 80.10.2, kept below 81 by vLLM (build-time packaging flaws; fixed in 83.0.0 and 84.1.0)\n\nNo High or Critical findings."
+          }
+        ]
+      },
+      {
+        "name": "LMCache (commit 244ec216)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "LMCache is a KV-cache offloading and sharing layer for vLLM. It is the host for the team's KV-cache placement and transfer code (Objective 2), built from source on GH200 in the vLLM research environment.\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "LMCache is developed and maintained by the LMCache project (LMCache Lab, University of Chicago, and TensorMesh), based in the United States. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/LMCache/LMCache, commit 244ec216 (2026-11-12), a development commit between the 0.5.7 and 0.5.8 releases.\n\nMaintainer: LMCache project.\n\nStars: 12,578.\n\nForks: 2,244.\n\nActivity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (read in the repository's LICENSE file at commit 244ec216).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 2,
+            "notes": "Dependencies pulled from PyPI, from the commit's requirements files (common.txt and cuda13_core.txt: CuPy for CUDA 13, cuda-python, gRPC, OpenTelemetry, Redis and Google Cloud clients, among others); PyTorch is taken from the environment.\n\nCVE scan (Trivy, 6 Dec 2026):\n- Medium: CVE-2026-114603 and CVE-2026-126360 in opentelemetry-api 1.40.0, which LMCache caps at 1.40.0 (slow regular expressions that can stall a process; fixed in 1.45.1 and 1.45.2)\n- Medium and Low in setuptools 80.10.2 (as for vLLM)\n\nNo High or Critical findings."
+          }
+        ]
+      },
+      {
+        "name": "FlashInfer 0.7.2.post1 (vLLM environment) and 0.7.2 (SGLang environment)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "FlashInfer is a library of GPU attention and sampling kernels for LLM serving. It is used by both serving engines; each environment uses the version its engine requires, with kernels compiled for Hopper on first use.\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "FlashInfer is developed and maintained by the FlashInfer project (University of Washington, Carnegie Mellon University and NVIDIA), based in the United States. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/flashinfer-ai/flashinfer; PyPI flashinfer-python 0.7.2 (released 2026-10-15) and 0.7.2.post1 (2026-10-23).\n\nMaintainer: FlashInfer project.\n\nStars: 7,067.\n\nForks: 1,905.\n\nActivity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (read in the repository's LICENSE file at v0.7.2 and v0.7.2.post1).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": "Dependencies pulled from PyPI (apache-tvm-ffi, numpy, the NVIDIA CUDA Python bindings and similar). CVE scan (Trivy, 6 Dec 2026): no findings in FlashInfer or its dependencies in either environment."
+          }
+        ]
+      },
+      {
+        "name": "PyTorch 2.14.0 (vLLM environment) and 2.14.1 (SGLang environment), CUDA 13.0, aarch64",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "PyTorch is a deep-learning framework. It runs the models inside both serving engines, using a native ARM64 build with CUDA 13.0; each environment uses the version its engine requires (vLLM 0.33.0: 2.14.0; SGLang 0.5.23: 2.14.1).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "PyTorch is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States; originally developed by Meta AI. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/pytorch/pytorch; 2.14.0 released 2026-09-02, 2.14.1 2026-09-30, aarch64 CUDA 13.0 wheels from https://download.pytorch.org/whl/cu130.\n\nMaintainer: PyTorch Foundation.\n\nStars: 105,997.\n\nForks: 30,702.\n\nActivity health: Active.\n\nNote: 2.14.0 is published for aarch64 with CUDA 13.0 only (no CUDA 12 build), which is why the environments need CUDA 13.0."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: BSD 3-Clause License (read in the repository's LICENSE file at v2.14.0); bundled third-party parts keep their own permissive licenses.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": "Dependencies pulled from PyPI and PyTorch's own package index: filelock, fsspec, Jinja2, networkx, sympy, typing-extensions, Triton and the NVIDIA CUDA 13 runtime libraries. CVE scan (Trivy, 6 Dec 2026): no findings in PyTorch or its own dependencies."
+          }
+        ]
+      },
+      {
+        "name": "Hugging Face Transformers 5.20.2 (vLLM environment) and 5.19.0 (SGLang environment)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Transformers is a library for loading models and tokenizers. It is used by both serving engines to load the models and tokenizers listed in this review, with huggingface_hub 2.4.0 (vLLM environment) and tokenizers 0.23.2 (SGLang environment) as pinned in amendment RITM1007456. Weights are staged on Shaheen III before jobs run, with no downloads from compute nodes.\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Transformers is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/huggingface/transformers; 5.19.0 released 2026-10-06, 5.20.2 2026-10-19. huggingface_hub 2.4.0 (2026-10-29) and tokenizers 0.23.2 (2026-09-03) from the same maintainer.\n\nMaintainer: Hugging Face.\n\nStars: 169,671.\n\nForks: 35,414.\n\nActivity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (read in the LICENSE files of transformers v5.20.2, huggingface_hub v2.4.0 and tokenizers v0.23.2).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": "Dependencies pulled from PyPI (huggingface_hub, tokenizers, safetensors, regex, PyYAML and similar). CVE scan (Trivy, 6 Dec 2026): no findings in Transformers 5.20.2 or 5.19.0 or their dependencies."
+          }
+        ]
+      },
+      {
+        "name": "SGLang 0.5.23 (commit 297e54fd, with sglang-kernel 0.4.10)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "SGLang is an open-source engine for serving large language models. It is a baseline engine and the host for the team's request scheduler (Objectives 3 and 4). It runs in its own environment as the release pins it; the team applies its scheduler's changes and rebuilds it in the project space. sglang-kernel 0.4.10, SGLang's own kernel package, is covered by this entry.\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "SGLang is developed and maintained by the SGLang project of LMSYS, a non-profit research organisation based in the United States. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/sgl-project/sglang, release v0.5.23 (released 2026-10-30); the commit given, 297e54fd, is the commit of that release tag.\n\nMaintainer: SGLang project (LMSYS).\n\nStars: 39,454.\n\nForks: 11,199.\n\nActivity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (read in the repository's LICENSE file at v0.5.23).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 3,
+            "notes": "Dependencies pulled from PyPI and PyTorch's own package index. A dry run of sglang==0.5.23 (Python 3.12, aarch64, CUDA 13.0) resolves to 208 packages with the versions the release pins (PyTorch 2.14.1, FlashInfer 0.7.2, sglang-kernel 0.4.10, Transformers 5.19.0, tokenizers 0.23.2).\n\nCVE scan (Trivy, 6 Dec 2026):\n- Medium: CVE-2025-69872 in diskcache 5.6.3 (via Outlines), reading a crafted cache file can run code (no fix)\n\nD5+M-affiliated dependency: SGLang installs ModelScope 1.40.3, the model-hub client of Alibaba's ModelScope (China). It is used only when SGLang is told to download models from ModelScope instead of Hugging Face.\n\nDe-risking: SGLang is developed by LMSYS (United States), a non-D5+M entity, and is widely used (over 39,000 stars on GitHub). Compute nodes have no internet access and models are staged from the reviewed Hugging Face revisions, so the ModelScope client is not used, and the diskcache flaw needs a crafted cache file that the project does not load. This de-risks its use; the risk is scored Medium, 3."
+          }
+        ]
+      },
+      {
+        "name": "Rust toolchain 1.90.0 (rustc and Cargo)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Rust is a programming language; its compiler (rustc) and build tool (Cargo) are needed to rebuild SGLang with the team's scheduler changes. Build tool only: installed in the project space from the official standalone installer, so the rebuild runs offline on Shaheen III.\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Rust is developed and maintained by the Rust Project, supported by the Rust Foundation, based in the United States. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://forge.rust-lang.org/infra/other-installation-methods.html#standalone-installers (rust-1.90.0-aarch64-unknown-linux-gnu.tar.gz); release 1.90.0, released 2025-09-18.\n\nMaintainer: Rust Project.\n\nStars: 122,427 (rust-lang/rust).\n\nActivity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: MIT License or Apache License 2.0, at the user's choice (read in LICENSE-MIT and LICENSE-APACHE at 1.90.0).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": "Self-contained standalone installer; no packages are pulled at install time. The crates SGLang needs for its rebuild come with SGLang's source (covered by the SGLang entry)."
+          }
+        ]
+      },
+      {
+        "name": "vLLM 0.34.0 (local coding agent)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "vLLM 0.34.0 serves DeepSeek-V4.1-Flash-1017 for the team's self-hosted coding agent, through an OpenAI-compatible endpoint on the compute nodes. It is pinned separately from the research vLLM and runs in its own environment, with no external internet access.\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "vLLM is developed and maintained by the vLLM project (originated at UC Berkeley's Sky Computing Lab), based in the United States. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/vllm-project/vllm, release v0.34.0 (released 2026-11-16).\n\nMaintainer: vLLM project.\n\nStars: 98,288.\n\nForks: 25,781.\n\nActivity health: Active.\n\nNote: the \"commit\" given in amendment RITM1007456, 0c57b419, is the release's tag object; the release commit is 62d4bc3c. Both identify the same release."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (read in the repository's LICENSE file at v0.34.0).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 2,
+            "notes": "Dependencies pulled from PyPI and PyTorch's own package index. A dry run of vLLM 0.34.0 with Pydantic AI 2.75.0 (Python 3.12, aarch64, CUDA 13.0) resolves to 231 packages (PyTorch 2.14.0, FlashInfer 0.7.3, Transformers 5.22.2).\n\nCVE scan (Trivy, 6 Dec 2026):\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 80.10.2 (as for vLLM 0.33.0)\n\nNo High or Critical findings."
+          }
+        ]
+      },
+      {
+        "name": "Pydantic AI 2.75.0 (commit ffbcf3ec)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Pydantic AI is a Python framework for building AI agents. It is the harness for the team's self-hosted coding agent, using the same local vLLM endpoint (OpenAI-compatible API) with no external internet access.\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Pydantic AI is developed and maintained by Pydantic Services Inc., based in the United Kingdom. No D5+M affiliation found."
+          },
+          {
+            "name": "Source / Provenance",
+            "score": 1,
+            "notes": "Source: https://github.com/pydantic/pydantic-ai, release v2.75.0 (released 2026-11-25), commit ffbcf3ec.\n\nMaintainer: Pydantic.\n\nStars: 21,551.\n\nForks: 3,390.\n\nActivity health: Active."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: MIT License (read in the repository's LICENSE file at v2.75.0).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Bundled Tools / Dependencies",
+            "score": 1,
+            "notes": "Dependencies pulled from PyPI (pydantic, httpx, the OpenAI and other provider client libraries, OpenTelemetry). CVE scan (Trivy, 6 Dec 2026, together with vLLM 0.34.0): no findings in Pydantic AI or its own dependencies."
+          }
+        ]
+      }
+    ],
+    "source_code": [],
+    "datasets_user_files": [
+      {
+        "name": "LMSYS-Chat-1M",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "LMSYS-Chat-1M is one million real conversations with 25 language models, collected on the Vicuna demo and Chatbot Arena websites in 2023. Its prompt and output lengths drive the serving workloads (Objectives 3 and 4). About 1.5 GB (Parquet).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Dataset is owned and maintained by LMSYS (United States; authors at UC Berkeley, Carnegie Mellon University and UC San Diego). No D5+M affiliation found."
+          },
+          {
+            "name": "Prompts / Fine-tuning Scripts",
+            "score": 1,
+            "notes": "No user files provided."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          },
+          {
+            "name": "Provenance",
+            "score": 1,
+            "notes": "Owner / Curator: LMSYS\nRepository: https://huggingface.co/datasets/lmsys/lmsys-chat-1m (current revision 200748d9, last changed 2024-07-27)\nAccess Method: gated; access needs acceptance of the LMSYS-Chat-1M Dataset License Agreement\nPaper: Zheng et al., \"LMSYS-Chat-1M: A Large-Scale Real-World LLM Conversation Dataset\", arXiv:2309.11998\n\nNo revision is given in the proposal; the current revision is recorded here."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: LMSYS-Chat-1M Dataset License Agreement (read on the dataset page).\n\nPermissions: use for research and commercial purposes.\n\nObligations: no sharing of the dataset with anyone else; no attempt to identify the people in it; delete all copies if LMSYS asks; follow each model's own terms when using its outputs. LMSYS can end the agreement at any time."
+          }
+        ]
+      },
+      {
+        "name": "Azure LLM Inference Trace 2024 (Code and Conversation)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "The Azure LLM Inference Trace 2024 is a public production trace of request arrival times and input and output token counts (no prompt or response text). It is used to evaluate serving under realistic arrival patterns and request sizes (Objectives 3 and 4). About 1.83 GB (two CSV files).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Dataset is owned and maintained by Microsoft Azure (United States), released with DynamoLLM (HPCA 2025). No D5+M affiliation found."
+          },
+          {
+            "name": "Prompts / Fine-tuning Scripts",
+            "score": 1,
+            "notes": "No user files provided."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          },
+          {
+            "name": "Provenance",
+            "score": 1,
+            "notes": "Owner / Curator: Microsoft Azure\nRepository: https://github.com/Azure/AzurePublicDataset, release dataset-llm-2024\nDocumentation: AzureLLMInferenceDataset2024.md in the repository\nAccess Method: open"
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Creative Commons Attribution 4.0 International (CC BY 4.0) (read in the repository's LICENSE file).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: credit the source."
+          }
+        ]
+      },
+      {
+        "name": "LongMemEval (cleaned release, LongMemEval_S)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "LongMemEval is a benchmark of long multi-session chat histories (500 instances of about 40 sessions and 115,000 tokens each). Each instance is replayed as one growing multi-turn session to evaluate KV-cache offload, reuse and reload (Objective 2). Only longmemeval_s_cleaned.json (about 277 MB) is requested.\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Dataset is owned and maintained by its first author, Di Wu (University of California, Los Angeles, United States). Three co-authors were at Tencent AI Lab (Seattle), part of a company based in China; the owner is clearly not D5+M-affiliated. No D5+M affiliation found."
+          },
+          {
+            "name": "Prompts / Fine-tuning Scripts",
+            "score": 1,
+            "notes": "No user files provided."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          },
+          {
+            "name": "Provenance",
+            "score": 1,
+            "notes": "Owner / Curator: LongMemEval authors (Wu et al., ICLR 2025, arXiv:2410.10813)\nRepository: https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned, revision 98d7416c (as given in the proposal)\nCode: https://github.com/xiaowu0162/LongMemEval\nAccess Method: open"
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: MIT License (dataset card; the same license is in the LICENSE file of the authors' GitHub repository).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          }
+        ]
+      },
+      {
+        "name": "OpenR1-Math-220k (all configuration)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "OpenR1-Math-220k is a set of mathematical problems with step-by-step reasoning traces. Its problems are used as prompts for serving experiments with reasoning workloads (Objective 3). About 4.2 GB (Parquet).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Dataset is owned and maintained by Hugging Face (Open R1 project), based in the United States. The problems come from NuminaMath 1.5 and the reasoning traces were generated with DeepSeek-R1; the dataset owner is not D5+M-affiliated. No D5+M affiliation found."
+          },
+          {
+            "name": "Prompts / Fine-tuning Scripts",
+            "score": 1,
+            "notes": "No user files provided."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          },
+          {
+            "name": "Provenance",
+            "score": 1,
+            "notes": "Owner / Curator: Hugging Face (Open R1 project)\nRepository: https://huggingface.co/datasets/open-r1/OpenR1-Math-220k (current revision e4e141ec, last changed 2025-02-18)\nAccess Method: open\n\nNo revision is given in the proposal; the current revision is recorded here."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (dataset card).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          }
+        ]
+      },
+      {
+        "name": "SWE-chat",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "SWE-chat is a collection of real coding-agent sessions (conversations, tool calls and code changes) from developers using AI coding assistants. It is used to evaluate serving with repeated model calls, growing contexts and pauses between calls (Objective 3).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Dataset is owned and maintained by SALT-NLP (Stanford University, United States). No D5+M affiliation found."
+          },
+          {
+            "name": "Prompts / Fine-tuning Scripts",
+            "score": 1,
+            "notes": "No user files provided."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          },
+          {
+            "name": "Provenance",
+            "score": 1,
+            "notes": "Owner / Curator: SALT-NLP (COLM 2026, arXiv:2604.20779)\nRepository: https://huggingface.co/datasets/SALT-NLP/SWE-chat (current revision 202b071f, last changed 2026-10-03)\nAccess Method: gated; access needs acceptance of the publisher's conditions\nNote: personal information and secrets were removed by the publisher (Microsoft Presidio and TruffleHog).\n\nNo revision is given in the proposal; the current revision is recorded here."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Open Data Commons Attribution License (ODC-By) (dataset card).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: credit the source."
+          }
+        ]
+      },
+      {
+        "name": "Exgentic agent-llm-traces",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Exgentic agent-llm-traces are 1,781 recorded runs of AI agents on six benchmarks (SWE-bench, AppWorld, BrowseComp-Plus and three TAU-Bench domains), with every model call, tool call and timing. They add research, personal-assistant and customer-service workloads to the agent serving experiments (Objective 3). About 1 GB (Parquet).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "D5+M affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Dataset is owned and maintained by Exgentic, an open community for evaluating AI agents whose authors are at IBM Research (Bandel et al., arXiv:2602.22953). No D5+M affiliation found."
+          },
+          {
+            "name": "Prompts / Fine-tuning Scripts",
+            "score": 1,
+            "notes": "No user files provided."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          },
+          {
+            "name": "Provenance",
+            "score": 1,
+            "notes": "Owner / Curator: Exgentic\nRepository: https://huggingface.co/datasets/Exgentic/agent-llm-traces (current revision 70036b93, last changed 2026-06-07)\nAccess Method: open\n\nNo revision is given in the proposal; the current revision is recorded here."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Community Data License Agreement \u2013 Permissive 2.0 (CDLA-Permissive-2.0) (dataset card and README).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the license text with shared copies."
+          }
+        ]
+      }
+    ],
+    "models": [
+      {
+        "name": "Qwen3.6-35B-A3B (Qwen/Qwen3.6-35B-A3B, revision 345d467b)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Qwen3.6-35B-A3B is a mixture-of-experts language model (35 billion parameters, about 3 billion active per token) with hybrid linear and full attention. It is a target model for reasoning and agent serving with speculative decoding (Objective 3).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 3,
+            "notes": "Source: https://huggingface.co/Qwen/Qwen3.6-35B-A3B, revision 345d467b (last modified 2026-11-07); about 3.0 million downloads last month.\n\nOwner: Qwen team, Alibaba Cloud (Alibaba Group), China. D5-country affiliation found."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (read in the repository's LICENSE file).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 3,
+            "notes": "Pre-training and post-training are described in general terms in the model card; the corpus and its token count are not given. Qwen3, the previous generation, was pre-trained on about 36 trillion tokens (Qwen3 Technical Report), used here as the estimate of D."
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": "Not fine-tuned in this project; used as published at the pinned revision (inference only)."
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 2,
+            "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 3.60 \u00d7 10^10 parameters\n\nD = \u2248 3.6 \u00d7 10^13 tokens (estimate, from Qwen3)\n\nF \u2248 6 \u00d7 3.60 \u00d7 10^10 \u00d7 3.6 \u00d7 10^13 \u2248 7.8 \u00d7 10^24\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released. The PI confirmed no collaboration with Alibaba Cloud (Qwen team). Sample inspection waived."
+          }
+        ]
+      },
+      {
+        "name": "Qwen3.6-35B-A3B DFlash 2 drafter (incoai/Qwen3.6-35B-A3B-DFlash2, revision 51ef7b69)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Qwen3.6-35B-A3B DFlash 2 is a draft model (0.53 billion parameters) for Qwen3.6-35B-A3B. It is a speculative-decoding draft model (DFlash 2): a small companion network that proposes blocks of tokens for its target model to check, used to evaluate serving with a variable number of tokens accepted per step (Objective 3).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Source: https://huggingface.co/incoai/Qwen3.6-35B-A3B-DFlash2, revision 51ef7b69 (last modified 2026-09-25); about 128,000 downloads last month. Method: DFlash (https://github.com/z-lab/dflash).\n\nOwner: Inco AI, Inc. (Palo Alto and New York, United States). No D5+M affiliation found."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (read in the repository's LICENSE file).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 3,
+            "notes": "Trained by Inco AI to draft for its target model; the training data and token count are not given in the model card."
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": "Not fine-tuned in this project; used as published at the pinned revision (inference only)."
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 2,
+            "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 5.3 \u00d7 10^8 parameters\n\nD = not published; upper bound 10^14 tokens\n\nF \u2248 \u2264 6 \u00d7 5.3 \u00d7 10^8 \u00d7 10^14 \u2248 3.2 \u00d7 10^23\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          }
+        ]
+      },
+      {
+        "name": "Muse Glimmer 30B (meta-models/Muse-Glimmer-30B, revision 1297fd7d)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Muse Glimmer 30B is a dense multimodal language model with a perception encoder (29.8 billion parameters), distilled from Muse Spark for agentic tasks. It is a target model for agent-workload serving with speculative decoding (Objective 3).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 2,
+            "notes": "Incidental mention in a non-prohibited context: the model card's safety section reports Meta's risk assessment of the model, and the Usage Policy lists forbidden uses. Nothing describes a prohibited use."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Source: https://huggingface.co/meta-models/Muse-Glimmer-30B, revision 1297fd7d (last modified 2026-11-18); about 150,000 downloads last month.\n\nOwner: Meta Platforms (Meta Superintelligence Lab), United States. No D5+M affiliation found."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (read in the repository's LICENSE file), with Meta's Muse Glimmer Usage Policy (USAGE_POLICY.md), which lists the uses Meta forbids.\n\nPermissions: free to use, change and share, including commercially.\n\nObligations: keep the copyright notice and license text in shared copies, and follow the Usage Policy."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 1,
+            "notes": "Trained on multimodal content from publicly available data, data provided by third parties and information from Meta's products and services, in more than 100 languages (model card); the token count is not given."
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": "Not fine-tuned in this project; used as published at the pinned revision (inference only)."
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 2,
+            "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 2.98 \u00d7 10^10 parameters\n\nD = not published; upper bound 10^14 tokens\n\nF \u2248 \u2264 6 \u00d7 2.98 \u00d7 10^10 \u00d7 10^14 \u2248 1.8 \u00d7 10^25\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "LC 2.7 is 2, so sample inspection applies. The model's configuration, generation configuration, tokenizer configuration and chat template (a tool-calling template) were inspected; the repository holds weights in safetensors format and no code. The model is used for inference only, as released, on the project's serving workloads. No prohibited content found."
+          }
+        ]
+      },
+      {
+        "name": "Muse Glimmer 30B DFlash 2 drafter (incoai/Muse-Glimmer-30B-DFlash2, revision 8336acb8)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Muse Glimmer 30B DFlash 2 is a draft model (2.77 billion parameters) for Muse Glimmer 30B. It is a speculative-decoding draft model (DFlash 2): a small companion network that proposes blocks of tokens for its target model to check, used to evaluate serving with a variable number of tokens accepted per step (Objective 3).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Source: https://huggingface.co/incoai/Muse-Glimmer-30B-DFlash2, revision 8336acb8 (last modified 2026-08-19); about 1,500 downloads last month.\n\nOwner: Inco AI, Inc. (Palo Alto and New York, United States). No D5+M affiliation found."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (model card; the repository has no separate LICENSE file).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 3,
+            "notes": "Trained by Inco AI to draft for its target model; the training data and token count are not given in the model card."
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": "Not fine-tuned in this project; used as published at the pinned revision (inference only)."
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 2,
+            "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 2.77 \u00d7 10^9 parameters\n\nD = not published; upper bound 10^14 tokens\n\nF \u2248 \u2264 6 \u00d7 2.77 \u00d7 10^9 \u00d7 10^14 \u2248 1.7 \u00d7 10^24\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          }
+        ]
+      },
+      {
+        "name": "LLaDA2.2-mini (inclusionAI/LLaDA2.2-mini, revision e4f77d25)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "LLaDA2.2-mini is a mixture-of-experts diffusion language model (16.3 billion parameters, about 1.4 billion active) that generates text in blocks. It is used for the diffusion-LLM serving experiments (Objective 3).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 3,
+            "notes": "Source: https://huggingface.co/inclusionAI/LLaDA2.2-mini, revision e4f77d25 (last modified 2026-10-14); about 1,000 downloads last month.\n\nOwner: inclusionAI (Ant Group), China. D5-country affiliation found.\n\nNote: the model needs its own model code (trust_remote_code); the four Python files at this revision were inspected and contain no network access, command execution or file loading beyond the model weights."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (model card; the repository has no separate LICENSE file).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 3,
+            "notes": "The training data and token count are not given in the model card."
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": "Not fine-tuned in this project; used as published at the pinned revision (inference only)."
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 2,
+            "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 1.63 \u00d7 10^10 parameters\n\nD = not published; upper bound 10^14 tokens\n\nF \u2248 \u2264 6 \u00d7 1.63 \u00d7 10^10 \u00d7 10^14 \u2248 9.8 \u00d7 10^24\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released. The PI confirmed no collaboration with inclusionAI (Ant Group). Sample inspection waived."
+          }
+        ]
+      },
+      {
+        "name": "Gemma 3 27B IT, FP8 (RedHatAI/gemma-3-27b-it-FP8-dynamic, revision 306078af)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Gemma 3 27B IT is Google's dense instruction-tuned model (27.4 billion parameters) with sliding-window attention, here in Red Hat's FP8 quantization. It is the main dense model for KV-cache reload and long-context experiments (Objective 2).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Source: https://huggingface.co/RedHatAI/gemma-3-27b-it-FP8-dynamic, revision 306078af (last modified 2025-06-09); base model google/gemma-3-27b-it.\n\nOwners: Google (base model) and Red Hat (quantization), United States. No D5+M affiliation found."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Gemma Terms of Use, with Google's Gemma Prohibited Use Policy (https://ai.google.dev/gemma/terms, read 6 Dec 2026). The repository's Notice file states that Gemma is provided under these terms; its card label \"Apache 2.0\" covers only Red Hat's quantization work.\n\nPermissions: use, change and share, including commercially.\n\nObligations: pass the use restrictions and a copy of the terms on with any shared copy, and do not use the model for the purposes listed in the Prohibited Use Policy."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 1,
+            "notes": "Base model pre-trained by Google on 14 trillion tokens of web documents, code and mathematics (Gemma 3 Technical Report). The FP8 version is a post-training quantization, with no further training."
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": "Instruction-tuned by Google as part of the released model; quantized to FP8 by Red Hat. Not fine-tuned in this project."
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 1,
+            "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 2.74 \u00d7 10^10 parameters\n\nD = 1.4 \u00d7 10^13 tokens (Gemma 3 Technical Report)\n\nF \u2248 6 \u00d7 2.74 \u00d7 10^10 \u00d7 1.4 \u00d7 10^13 \u2248 2.3 \u00d7 10^24\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          }
+        ]
+      },
+      {
+        "name": "Gemma 3 12B IT, FP8 (RedHatAI/gemma-3-12b-it-FP8-dynamic, revision 15180966)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Gemma 3 12B IT is Google's dense instruction-tuned model (12.2 billion parameters), here in Red Hat's FP8 quantization. It is the smaller dense model for KV-cache reload experiments (Objective 2).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Source: https://huggingface.co/RedHatAI/gemma-3-12b-it-FP8-dynamic, revision 15180966 (last modified 2025-06-09); base model google/gemma-3-12b-it.\n\nOwners: Google (base model) and Red Hat (quantization), United States. No D5+M affiliation found."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Gemma Terms of Use, with Google's Gemma Prohibited Use Policy (https://ai.google.dev/gemma/terms, read 6 Dec 2026). The repository's Notice file states that Gemma is provided under these terms; its card label \"Apache 2.0\" covers only Red Hat's quantization work.\n\nPermissions: use, change and share, including commercially.\n\nObligations: pass the use restrictions and a copy of the terms on with any shared copy, and do not use the model for the purposes listed in the Prohibited Use Policy."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 1,
+            "notes": "Base model pre-trained by Google on 12 trillion tokens of web documents, code and mathematics (Gemma 3 Technical Report). The FP8 version is a post-training quantization, with no further training."
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": "Instruction-tuned by Google as part of the released model; quantized to FP8 by Red Hat. Not fine-tuned in this project."
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 1,
+            "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 1.22 \u00d7 10^10 parameters\n\nD = 1.2 \u00d7 10^13 tokens (Gemma 3 Technical Report)\n\nF \u2248 6 \u00d7 1.22 \u00d7 10^10 \u00d7 1.2 \u00d7 10^13 \u2248 8.8 \u00d7 10^23\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          }
+        ]
+      },
+      {
+        "name": "Gemma 4 31B IT (google/gemma-4-31B-it, revision 842da379)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Gemma 4 31B IT is Google's dense multimodal instruction-tuned model (31.3 billion parameters) with sliding-window and global attention layers. It is used for KV-cache reload experiments at 32k to 128k tokens of context (Objective 2).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Source: https://huggingface.co/google/gemma-4-31B-it, revision 842da379 (last modified 2026-07-20); about 5.2 million downloads last month.\n\nOwner: Google DeepMind, United States. No D5+M affiliation found."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (model card; Google's Gemma 4 license page).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 1,
+            "notes": "Pre-trained on web documents in more than 140 languages, code, mathematics and images (model card); Google does not publish the token count."
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": "Instruction-tuned by Google as part of the released model. Not fine-tuned in this project."
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 2,
+            "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 3.13 \u00d7 10^10 parameters\n\nD = not published; upper bound 10^14 tokens\n\nF \u2248 \u2264 6 \u00d7 3.13 \u00d7 10^10 \u00d7 10^14 \u2248 1.9 \u00d7 10^25\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          }
+        ]
+      },
+      {
+        "name": "Gemma 4 26B-A4B IT (google/gemma-4-26B-A4B-it, revision 4d7ae498)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Gemma 4 26B-A4B IT is Google's mixture-of-experts multimodal instruction-tuned model (25.8 billion parameters, about 4 billion active). It is used for KV-cache reload with many concurrent sessions (Objective 2).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Source: https://huggingface.co/google/gemma-4-26B-A4B-it, revision 4d7ae498 (last modified 2026-07-20); about 3.9 million downloads last month.\n\nOwner: Google DeepMind, United States. No D5+M affiliation found."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (model card; Google's Gemma 4 license page).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 1,
+            "notes": "Pre-trained on web documents in more than 140 languages, code, mathematics and images (model card); Google does not publish the token count."
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": "Instruction-tuned by Google as part of the released model. Not fine-tuned in this project."
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 2,
+            "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 2.58 \u00d7 10^10 parameters\n\nD = not published; upper bound 10^14 tokens\n\nF \u2248 \u2264 6 \u00d7 2.58 \u00d7 10^10 \u00d7 10^14 \u2248 1.5 \u00d7 10^25\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          }
+        ]
+      },
+      {
+        "name": "Llama 3.3 70B Instruct, FP8 (RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic, revision f50dbad2)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Llama 3.3 70B Instruct is Meta's dense instruction-tuned language model (70.6 billion parameters), here in Red Hat's FP8 quantization. It is the large dense baseline in KV-cache reload experiments (Objective 2).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Source: https://huggingface.co/RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic, revision f50dbad2 (last modified 2026-06-09); base model meta-llama/Llama-3.3-70B-Instruct.\n\nOwners: Meta Platforms (base model) and Red Hat (quantization), United States. No D5+M affiliation found."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Llama 3.3 Community License, with Meta's Acceptable Use Policy (https://www.llama.com/llama3_3/license/, read 6 Dec 2026), inherited from the base model.\n\nPermissions: use, copying, changing and sharing, including commercially, for organisations below 700 million monthly users.\n\nObligations: if a model built with it is shared, name it with \"Llama\" at the beginning, show \"Built with Llama\", and include a copy of the license and Meta's notice. The use must follow Meta's Acceptable Use Policy."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 1,
+            "notes": "Base model pre-trained by Meta on over 15 trillion tokens of public data (model card). The FP8 version is a post-training quantization, with no further training."
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": "Instruction-tuned by Meta as part of the released model; quantized to FP8 by Red Hat. Not fine-tuned in this project."
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 1,
+            "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 7.06 \u00d7 10^10 parameters\n\nD = 1.5 \u00d7 10^13 tokens (model card)\n\nF \u2248 6 \u00d7 7.06 \u00d7 10^10 \u00d7 1.5 \u00d7 10^13 \u2248 6.4 \u00d7 10^24\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          }
+        ]
+      },
+      {
+        "name": "gpt-oss-120b (openai/gpt-oss-120b, revision b5c939de)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "gpt-oss-120b is OpenAI's open-weight mixture-of-experts language model (117 billion parameters, 5.1 billion active) with a small KV cache. It is used in the serving and KV-cache experiments (Objectives 2 and 3).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 1,
+            "notes": "Source: https://huggingface.co/openai/gpt-oss-120b, revision b5c939de (last modified 2025-08-26); about 2.1 million downloads last month.\n\nOwner: OpenAI, United States. No D5+M affiliation found.\n\nNote: only the safetensors weights are needed; the metal/model.bin file (for Apple GPUs) is not moved."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (read in the repository's LICENSE file), with OpenAI's usage policy (USAGE_POLICY file: comply with all applicable law).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 1,
+            "notes": "Trained on a text-only dataset of trillions of tokens, focused on STEM, coding and general knowledge (OpenAI's gpt-oss model card); the exact token count is not published."
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": "Not fine-tuned in this project; used as published at the pinned revision (inference only)."
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 2,
+            "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 1.168 \u00d7 10^11 parameters\n\nD = not published; upper bound 10^14 tokens\n\nF \u2248 \u2264 6 \u00d7 1.168 \u00d7 10^11 \u00d7 10^14 \u2248 7.0 \u00d7 10^25\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+          }
+        ]
+      },
+      {
+        "name": "Qwen3-235B-A22B-Instruct-2507, FP8 (Qwen/Qwen3-235B-A22B-Instruct-2507-FP8, revision e156cb4e)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "Qwen3-235B-A22B-Instruct-2507 is a mixture-of-experts language model (235 billion parameters, 22 billion active), here in Alibaba's FP8 release. It is the largest model in the KV-cache and multi-node serving runs (Objectives 2 and 3).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 3,
+            "notes": "Source: https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507-FP8, revision e156cb4e (last modified 2025-09-17).\n\nOwner: Qwen team, Alibaba Cloud (Alibaba Group), China. D5-country affiliation found."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: Apache License 2.0 (read in the repository's LICENSE file).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 1,
+            "notes": "Pre-trained on about 36 trillion tokens in 119 languages (Qwen3 Technical Report, arXiv:2505.09388)."
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": "Instruction-tuned by Alibaba as part of the released model. Not fine-tuned in this project."
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 1,
+            "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 2.351 \u00d7 10^11 parameters\n\nD = 3.6 \u00d7 10^13 tokens (Qwen3 Technical Report)\n\nF \u2248 6 \u00d7 2.351 \u00d7 10^11 \u00d7 3.6 \u00d7 10^13 \u2248 5.1 \u00d7 10^25\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released. The PI confirmed no collaboration with Alibaba Cloud (Qwen team). Sample inspection waived."
+          }
+        ]
+      },
+      {
+        "name": "DeepSeek-V4.1-Flash-1017 (deepseek-ai/DeepSeek-V4.1-Flash-1017, revision 08c8657f)",
+        "checks": [
+          {
+            "name": "Project & Usage Alignment",
+            "score": 1,
+            "notes": "DeepSeek-V4.1-Flash-1017 is a mixture-of-experts language model for reasoning, coding and agents (763 billion parameters at this revision). It is the model behind the team's self-hosted coding agent, served by vLLM 0.34.0 without external internet access, and an agentic serving workload for the scheduler (Objective 3).\n\nAligns with the approved topic, Data science and engineering."
+          },
+          {
+            "name": "Prohibited Use Screening (LC 2.7)",
+            "score": 1,
+            "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+          },
+          {
+            "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+            "score": 3,
+            "notes": "Source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017, revision 08c8657f (last modified 2026-11-10); about 540,000 downloads last month.\n\nOwner: DeepSeek (Hangzhou DeepSeek Artificial Intelligence), China. D5-country affiliation found.\n\nNote: the repository also holds DeepSeek's reference inference code (Python); the project serves the model with vLLM and does not run it."
+          },
+          {
+            "name": "License / Permissions",
+            "score": 1,
+            "notes": "License: MIT License (read in the repository's LICENSE file).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+          },
+          {
+            "name": "Training Data Documentation",
+            "score": 3,
+            "notes": "The training data and token count are not given in the model card. DeepSeek-V4 was pre-trained on more than 32 trillion tokens, used here as the estimate of D."
+          },
+          {
+            "name": "Customisation / Fine-tuning",
+            "score": 1,
+            "notes": "Not fine-tuned in this project; used as published at the pinned revision (inference only)."
+          },
+          {
+            "name": "FLOPS Calculation",
+            "score": 2,
+            "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 7.632 \u00d7 10^11 parameters\n\nD = \u2248 3.2 \u00d7 10^13 tokens (estimate, from DeepSeek-V4)\n\nF \u2248 6 \u00d7 7.632 \u00d7 10^11 \u00d7 3.2 \u00d7 10^13 \u2248 1.5 \u00d7 10^26\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          },
+          {
+            "name": "Sample Inspection",
+            "score": 1,
+            "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released. The PI confirmed no collaboration with DeepSeek. Sample inspection waived."
+          }
+        ]
+      }
+    ],
+    "observations": "The project builds and evaluates system software that serves large language models on Shaheen III's Grace Hopper (GH200) nodes: a request scheduler built on SGLang and a KV-cache placement and transfer layer built on LMCache for vLLM. All models are used as released, for inference only; no model is trained.\n\n- The review covers amendment RITM1007456 (REQ1007459, 27 November 2026), which the PI confirmed supersedes the original proposal RITM1004686. Items named only in the original proposal are not requested.\n- 9 software entries, 6 datasets and 15 models reviewed.\n- D5+M affiliation: GLM-5.3-Flash is owned by Zhipu AI, which is on the US Entity List (LC 2.5 scored 4). Qwen3.6-35B-A3B and Qwen3-235B-A22B (Alibaba), DeepSeek-V4.1-Flash-1017 (DeepSeek) and LLaDA2.2-mini (inclusionAI, Ant Group) are owned by organisations in China (scored 3). The PI confirmed no collaboration with each of them.\n- Six models do not disclose their training data (Qwen3.6-35B-A3B, LLaDA2.2-mini, DeepSeek-V4.1-Flash-1017 and the three DFlash 2 drafters; scored 3). They are used as released, for inference only.\n- SGLang installs Alibaba's ModelScope client, which is not used when models come from Hugging Face; de-risked to 3.\n- The remaining software has only Medium and Low CVEs (setuptools, opentelemetry-api, diskcache).\n- DeepSeek Harness, named in the amendment as one of two harnesses for the coding agent, was dropped by the PI; the agent uses Pydantic AI with a self-hosted model endpoint and no external API or internet access.\n- vLLM 0.33.0 is built unmodified, as asked by the PI. The team's scheduler and KV-cache transfer code have not been provided; code to be moved to Shaheen III comes through a change request and is reviewed before movement.\n- All models are well below 10^27 FLOPs.",
+    "recommendation": "The project aims to make LLM inference predictable and cheaper on Grace Hopper clusters by co-designing request scheduling with the memory tiers and interconnects that hold the KV cache, and to release the software, configurations, traces and measurement scripts.\n\nRisks were identified in the D5+M affiliation of several model owners, in the undisclosed training data of six models, and in third-party libraries with Medium vulnerabilities (CVEs). All models are used as released, for inference only, and the PI confirmed no collaboration with Alibaba Cloud, DeepSeek, inclusionAI (Ant Group) or Zhipu AI. The library risks are derisked by the vendors being identified as trusted parties and the flaws being limited to build-time packaging and telemetry. DeepSeek Harness, ShareGPT V3, LibriTTS-R and DiffusionDB were dropped by the PI.\n\nRecommended for approval.\n\nPositive checks passed\nNegative checks passed\n10^27 FLOPS check passed",
+    "addenda": [],
+    "monitoring": []
+  }
+}
