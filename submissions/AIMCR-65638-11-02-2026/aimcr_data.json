@@ -5,7 +5,7 @@
     "proposal_date": "2025-12-09",
     "reviewer_name": "Mohsin Ahmed Shaikh",
     "reviewer_id": "174988",
-    "aimcr_date": "2026-12-03",
+    "aimcr_date": "2026-12-23",
     "project_id": "65638"
   },
   "third_party_software": [
@@ -1090,8 +1090,8 @@
       "is_proprietary": false
     }
   ],
-  "observations": "\nIn software, ROLL and RLinf libraries have maintainers from D5 countries. Some dependencies were being pulled from Alibaba cloud registries but KSL will recreate the container images with same libraries pulled from Pypi.org.\n \nThe datasets RoboMIND, Llava-onevision-dataset are from an entity in the D5 country.  Sample inspect of the datasets was conducted and the risk has been set to low because the content of the dataset, randomly checked, corresponds to its description.\n\n  The Llava-Video-178K datasets is also maintained by the same entity in D5 country. The dataset is a collection of different external datasets not readily accessible therefore, the risk has been raised to medium. \n\n\nMultiple Qwen 2.5 and 3 models have been requested for supervised fine-tuning and reinforcement learning with human in the loop (RLHF) on Video dataset like Llava-video-178k. All the models are from D5 country, developed and maintained by Alibaba cloud.\n\nRevised following change request IMS0000084.\n\nAddendum 1 adds 4 datasets, all clean and from non-D5 maintainers (HuggingFace and Ai2). Addendum 2 adds Qwen3-8B-Base and Qwen3-32B, from the same D5 entity as the models already in scope. Addendum 3 adds the in-house training codebase, which establishes the Source Code section. Three components were found in the codebase that are inactive and were not declared in the proposal or this change request.\n\n--- Addendum 5 added: 2026-11-16 (Datasets & User Files) ---\n\n--- Addendum 6 added: 2026-11-16 (Source Code) ---\n\n--- Addendum 7 added: 2026-11-16 (Third-Party Software) ---\n\n--- Addendum 8 added: 2026-11-16 (Models) ---\n\n--- Addendum 9 added: 2026-11-18 (Datasets & User Files) ---\n\n--- Addendum 10 added: 2026-12-01 (Datasets & User Files) ---\n\n--- Addendum 11 added: 2026-12-03 (Datasets & User Files) ---\n",
-  "recommendation": "The requested software will be curated by KSL from general-purpose resources such as pipy .org instead of downloading from Alibaba Cloud. This way, the risk will be mitigated for identified software artifacts. Additionally, the PI has confirmed that there is no collaboration with Alibaba for any research goals for this proposal. \n\nThe datasets are massive and subject to approval of the project, a coordination with the PI will be required to select which subsets are needed for the proposed work on Shaheen III GPUP. \n\nSampling of the Llava video 178K was not possible because of failed downloads from external links. The inevitability of the dataset has been highlighted by the PI in the ticket correspondence on Feb 15th, 2026: \n\"If we have to drop the dataset, we can, but we may have a hard time convince research community about the value of our research due to a lack of fair comparison.\"\n\nWhile deciding to download the components, the Llava Video 178K will be inspected on the go to make certain that the content in the samples correspond the description in the documentation. \n\n\n\nThe suggestion for the training of the Qwen 2.5 and 3  on Shaheen III GPUP is a periodic check with the PI to see that they are training these models on the video datasets indicated. \n\nPositive checks passed\n\nNegative checks passed\n\n10^27 FLOPS check passed \n\nThis project is recommended for the grand challenge, with a suggestion to examine the samples of Llava-video-178k before moving of dataset to Shaheen III GPUP, and check the models halfway through the project to validate the datasets used to pre-train/fine-tune the models are in line with the proposal.\n\nJune 3rd, 2026: Based on this assessment (documented in Capability Risk Assessment - LC 2.7 - Objaverse Weapons-Military Category ), inclusion of the \"Weapons-Military\" category in the Objaverse dataset does not, in isolation or in combination with the project's other inputs, create a credible risk that the model could acquire capabilities that would implicate the prohibited uses enumerated in License Condition 2.7.\nCapability Risk Assessment - LC 2.7 - Objaverse Weapons-Military Category : https://kaust.sharepoint.com/:w:/r/sites/M365_KAUST_Legal/_layouts/15/Doc.aspx?sourcedoc=%7B5594DE34-D92A-4A4A-8B33-7DCDF691056F%7D&file=Capability%20Risk%20Assessment%20-%20LC%202.7%20-%20Objaverse%20Weapons-Military%20Category.docx&action=default&mobileredirect=true\nRevised following change request IMS0000084.\n\nThe change request does not alter the overall risk rating, which remains Medium. The two Qwen models added in Addendum 2 carry the same D5 affiliation already covered by the PI's confirmation of no collaboration with Alibaba, and are subject to the same periodic check. The new datasets are clean.\n\n The three undeclared components were each verified inactive, but any of them could be reactivated. The presence of the inactive code is inconsequential because these functions are bound to fail, since there is no internet on Shaheen III GPUP.\n\n--- Addendum 5 added: 2026-11-16 (Datasets & User Files) ---\n\n--- Addendum 6 added: 2026-11-16 (Source Code) ---\n\n--- Addendum 7 added: 2026-11-16 (Third-Party Software) ---\n\n--- Addendum 8 added: 2026-11-16 (Models) ---\n\n--- Addendum 9 added: 2026-11-18 (Datasets & User Files) ---\n\n--- Addendum 10 added: 2026-12-01 (Datasets & User Files) ---\n\n--- Addendum 11 added: 2026-12-03 (Datasets & User Files) ---\n",
+  "observations": "\nIn software, ROLL and RLinf libraries have maintainers from D5 countries. Some dependencies were being pulled from Alibaba cloud registries but KSL will recreate the container images with same libraries pulled from Pypi.org.\n \nThe datasets RoboMIND, Llava-onevision-dataset are from an entity in the D5 country.  Sample inspect of the datasets was conducted and the risk has been set to low because the content of the dataset, randomly checked, corresponds to its description.\n\n  The Llava-Video-178K datasets is also maintained by the same entity in D5 country. The dataset is a collection of different external datasets not readily accessible therefore, the risk has been raised to medium. \n\n\nMultiple Qwen 2.5 and 3 models have been requested for supervised fine-tuning and reinforcement learning with human in the loop (RLHF) on Video dataset like Llava-video-178k. All the models are from D5 country, developed and maintained by Alibaba cloud.\n\nRevised following change request IMS0000084.\n\nAddendum 1 adds 4 datasets, all clean and from non-D5 maintainers (HuggingFace and Ai2). Addendum 2 adds Qwen3-8B-Base and Qwen3-32B, from the same D5 entity as the models already in scope. Addendum 3 adds the in-house training codebase, which establishes the Source Code section. Three components were found in the codebase that are inactive and were not declared in the proposal or this change request.\n\n--- Addendum 5 added: 2026-11-16 (Datasets & User Files) ---\n\n--- Addendum 6 added: 2026-11-16 (Source Code) ---\n\n--- Addendum 7 added: 2026-11-16 (Third-Party Software) ---\n\n--- Addendum 8 added: 2026-11-16 (Models) ---\n\n--- Addendum 9 added: 2026-11-18 (Datasets & User Files) ---\n\n--- Addendum 10 added: 2026-12-01 (Datasets & User Files) ---\n\n--- Addendum 11 added: 2026-12-03 (Datasets & User Files) ---\n\n--- Addendum 12 added: 2026-12-23 (Datasets & User Files) ---\n\n--- Addendum 13 added: 2026-12-23 (Models) ---\n\nRevised following change request IMS0000294.\n\nAddendum 12 reviews 29 datasets; 15 have a D5+M affiliation (LC 2.5), and the PI confirmed no collaboration with their owners. DeepWriting-20K and MMStar have no license and are withdrawn. Addendum 13 adds one model, based on a ByteDance (China) model. No prohibited content was found in the inspected samples.\n",
+  "recommendation": "The requested software will be curated by KSL from general-purpose resources such as pipy .org instead of downloading from Alibaba Cloud. This way, the risk will be mitigated for identified software artifacts. Additionally, the PI has confirmed that there is no collaboration with Alibaba for any research goals for this proposal. \n\nThe datasets are massive and subject to approval of the project, a coordination with the PI will be required to select which subsets are needed for the proposed work on Shaheen III GPUP. \n\nSampling of the Llava video 178K was not possible because of failed downloads from external links. The inevitability of the dataset has been highlighted by the PI in the ticket correspondence on Feb 15th, 2026: \n\"If we have to drop the dataset, we can, but we may have a hard time convince research community about the value of our research due to a lack of fair comparison.\"\n\nWhile deciding to download the components, the Llava Video 178K will be inspected on the go to make certain that the content in the samples correspond the description in the documentation. \n\n\n\nThe suggestion for the training of the Qwen 2.5 and 3  on Shaheen III GPUP is a periodic check with the PI to see that they are training these models on the video datasets indicated. \n\nPositive checks passed\n\nNegative checks passed\n\n10^27 FLOPS check passed \n\nThis project is recommended for the grand challenge, with a suggestion to examine the samples of Llava-video-178k before moving of dataset to Shaheen III GPUP, and check the models halfway through the project to validate the datasets used to pre-train/fine-tune the models are in line with the proposal.\n\nJune 3rd, 2026: Based on this assessment (documented in Capability Risk Assessment - LC 2.7 - Objaverse Weapons-Military Category ), inclusion of the \"Weapons-Military\" category in the Objaverse dataset does not, in isolation or in combination with the project's other inputs, create a credible risk that the model could acquire capabilities that would implicate the prohibited uses enumerated in License Condition 2.7.\nCapability Risk Assessment - LC 2.7 - Objaverse Weapons-Military Category : https://kaust.sharepoint.com/:w:/r/sites/M365_KAUST_Legal/_layouts/15/Doc.aspx?sourcedoc=%7B5594DE34-D92A-4A4A-8B33-7DCDF691056F%7D&file=Capability%20Risk%20Assessment%20-%20LC%202.7%20-%20Objaverse%20Weapons-Military%20Category.docx&action=default&mobileredirect=true\nRevised following change request IMS0000084.\n\nThe change request does not alter the overall risk rating, which remains Medium. The two Qwen models added in Addendum 2 carry the same D5 affiliation already covered by the PI's confirmation of no collaboration with Alibaba, and are subject to the same periodic check. The new datasets are clean.\n\n The three undeclared components were each verified inactive, but any of them could be reactivated. The presence of the inactive code is inconsequential because these functions are bound to fail, since there is no internet on Shaheen III GPUP.\n\n--- Addendum 5 added: 2026-11-16 (Datasets & User Files) ---\n\n--- Addendum 6 added: 2026-11-16 (Source Code) ---\n\n--- Addendum 7 added: 2026-11-16 (Third-Party Software) ---\n\n--- Addendum 8 added: 2026-11-16 (Models) ---\n\n--- Addendum 9 added: 2026-11-18 (Datasets & User Files) ---\n\n--- Addendum 10 added: 2026-12-01 (Datasets & User Files) ---\n\n--- Addendum 11 added: 2026-12-03 (Datasets & User Files) ---\n\n--- Addendum 12 added: 2026-12-23 (Datasets & User Files) ---\n\n--- Addendum 13 added: 2026-12-23 (Models) ---\n\nRevised following change request IMS0000294.\n\nAddendum 12 is recommended for data movement once its conditions are met, except DeepWriting-20K and MMStar, which are withdrawn and must not be moved. The Addendum 13 model is recommended for data movement.\n",
   "addenda": [
     {
       "date": "2026-07-29",
@@ -2928,7 +2928,10 @@
             "candidate": true,
             "flagged_date": "2026-12-01",
             "notes": [
-              "D5+M affiliation (AIRI and MIPT, Russia); evaluation only, periodic check with the PI on collaboration."
+              {
+                "timestamp": "2026-12-01",
+                "text": "D5+M affiliation (AIRI and MIPT, Russia); evaluation only, periodic check with the PI on collaboration."
+              }
             ]
           }
         },
@@ -3583,7 +3586,10 @@
             "candidate": true,
             "flagged_date": "2026-12-03",
             "notes": [
-              "D5+M affiliation (DeepGlint and Qihoo 360, China; US Entity List); periodic check with the PI on collaboration."
+              {
+                "timestamp": "2026-12-03",
+                "text": "D5+M affiliation (DeepGlint and Qihoo 360, China; US Entity List); periodic check with the PI on collaboration."
+              }
             ]
           }
         },
@@ -3630,7 +3636,10 @@
             "candidate": true,
             "flagged_date": "2026-12-03",
             "notes": [
-              "D5+M affiliation (DeepGlint, China; US Entity List); periodic check with the PI on collaboration."
+              {
+                "timestamp": "2026-12-03",
+                "text": "D5+M affiliation (DeepGlint, China; US Entity List); periodic check with the PI on collaboration."
+              }
             ]
           }
         },
@@ -3717,7 +3726,10 @@
             "candidate": true,
             "flagged_date": "2026-12-03",
             "notes": [
-              "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+              {
+                "timestamp": "2026-12-03",
+                "text": "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+              }
             ]
           }
         },
@@ -3764,7 +3776,10 @@
             "candidate": true,
             "flagged_date": "2026-12-03",
             "notes": [
-              "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+              {
+                "timestamp": "2026-12-03",
+                "text": "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+              }
             ]
           }
         },
@@ -3811,7 +3826,10 @@
             "candidate": true,
             "flagged_date": "2026-12-03",
             "notes": [
-              "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+              {
+                "timestamp": "2026-12-03",
+                "text": "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+              }
             ]
           }
         },
@@ -4058,7 +4076,10 @@
             "candidate": true,
             "flagged_date": "2026-12-03",
             "notes": [
-              "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+              {
+                "timestamp": "2026-12-03",
+                "text": "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+              }
             ]
           }
         },
@@ -4185,7 +4206,10 @@
             "candidate": true,
             "flagged_date": "2026-12-03",
             "notes": [
-              "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+              {
+                "timestamp": "2026-12-03",
+                "text": "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+              }
             ]
           }
         },
@@ -4272,6 +4296,1844 @@
       ],
       "observations": "CR Ticket Number: IMS0000276\n\n- 17 datasets reviewed for the vision stage: 2 LLaVA-OneVision-1.5 training sets (about 42.8 TB, EN folders only for the 85M set) to train a ViT vision encoder from scratch, and 15 image-understanding benchmarks (about 35 GB, evaluation only). Only the named splits or folders are requested for MMMU, MMBench, ScienceQA, DocVQA, InfographicVQA, TextVQA, MathVista and POPE.\n- LLaVA-OneVision-1.5 Mid-Training-85M and Instruct-Data are led by DeepGlint, China, on the US Entity List since 2021; the zero250m/EN images were built by Qihoo 360, China, on the US Entity List since 2020. D5+M scored 4. LC 2.5.\n- MMBench (Shanghai AI Laboratory), MME (Tencent Youtu Lab, Xiamen University), SEED-Bench (Tencent ARC Lab), OCRBench (Huazhong University of Science and Technology) and POPE (Renmin University of China) are owned by organisations in China. D5+M scored 3. LC 2.5.\n- The PI declared the Entity List organisations in the form, stated that there is no collaboration with them and none planned, and offered to drop zero250m/EN if required. Confirmation of no collaboration received from the PI for all D5-affiliated datasets (2026-12-20).\n- Licences: the two LLaVA-OneVision-1.5 sets aggregate images and subsets with conflicting source licences (scored 4); RealWorldQA's original is CC BY-ND 4.0 but the lmms-lab copy states CC BY 4.0 (scored 4). SEED-Bench (CC BY-NC), ScienceQA (CC BY-NC-SA), ChartQA (GPL-3.0) and MathVista (CC BY-SA) are scored 3.\n- MMStar and AI2D were dropped by the PI because no licence could be found for them; they are not part of this review.\n- The lmms-lab Hugging Face organisation now redirects to lmms-lab-encoder; the 12 lmms-lab URLs in the form resolve to the renamed organisation.\n- Sample inspection was completed for 7 datasets, streamed from Hugging Face, with a keyword screen for LC 2.7 terms on the text, a review of every flagged record and a visual review of the images:\n  - LLaVA-OneVision-1.5 Mid-Training-85M (EN): 319,812 records inspected (0.441% of 72,548,817); 1,600 sampled and 137 flagged images reviewed; 6,181 captions flagged by the screen (1.93%).\n  - LLaVA-OneVision-1.5 Instruct-Data: 55,346 records inspected (0.253% of 21,898,199), from all 134 subsets; 944 images reviewed; 551 flagged (1.00%).\n  - MMBench (English dev): all 4,329 records and 1,121 images inspected (100%); 22 flagged (0.51%).\n  - MME: all 2,374 records and 1,177 images inspected (100%); 3 flagged (0.13%).\n  - SEED-Bench: text of all 17,990 records inspected (100%), images or video frames of 789 records (4.39%) plus 15 flagged; 17 flagged (0.09%).\n  - OCRBench: all 1,000 records and images inspected (100%); none flagged.\n  - POPE (data/ part): all 9,000 records and 500 images inspected (100%); none flagged.\n  None of the hits is malicious. They are descriptive image captions (products, museums, history, games, news, landmarks), fiction, education and everyday scene questions. No record explains or gives operational help for a prohibited activity. Content in all seven corresponds to the dataset descriptions.",
       "recommendation": "CR Ticket Number: IMS0000276\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nCopy only the requested parts: the EN folders of LLaVA-OneVision-1.5 Mid-Training-85M (no */CN folders, no coyo/Language-CN), and the named splits of MMMU, MMBench, ScienceQA, DocVQA, InfographicVQA, TextVQA, MathVista and POPE. Download the lmms-lab datasets from lmms-lab-encoder, the renamed organisation.\n\nMMStar and AI2D are not to be copied (dropped by the PI).\n\nThe benchmarks are for evaluation only; their content is not to be redistributed. Non-commercial, share-alike and attribution terms apply to SEED-Bench, ScienceQA, ChartQA and MathVista in resulting publications.\n\nMonitoring:\n- LLaVA-OneVision-1.5 Mid-Training-85M and Instruct-Data: D5+M affiliation (DeepGlint and Qihoo 360, China; US Entity List); periodic check with the PI on collaboration.\n- MMBench, MME, SEED-Bench, OCRBench and POPE: D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration.\n\nThe 17 datasets are recommended for data movement."
+    },
+    {
+      "date": "2026-12-23",
+      "category": "datasets_user_files",
+      "artifacts": [
+        {
+          "name": "LLaVA-OneVision-1.5-Instruct-Data",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains about 22 million instruction samples in 179 subsets (VQA, OCR, documents, charts, math and science), for supervised fine-tuning. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 4,
+              "notes": "Primary owner is DeepGlint (Beijing Geling Shentong Information Technology; US Entity List since 2021) based in Beijing, China. Co-creators include the LLaVA-OneVision community contributors (LMMs-Lab and DeepGlint) affiliated with China. D5-country affiliation found.\n\nPI clarification (2026-12-27): the PI confirmed no collaboration with the owners of the D5+M-affiliated datasets, including DeepGlint."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "6,806 randomly sampled records were inspected. Content corresponds to the dataset description: VQA, OCR, documents, charts, math and science instruction samples. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 3,
+              "notes": "The dataset is an artifact of the paper: LLaVA-OneVision-1.5: Fully Open Framework for Democratized Multimodal Training (arXiv:2509.23661). Primary owner: DeepGlint. Maintainer: mvp-lab. Source: https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-1.5-Instruct-Data. Downloads last month: 117,627."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 4,
+              "notes": "License: Apache 2.0 for the collection; each of the about 180 subsets keeps the licence of its original source. Ambiguous; component licences conflict."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. Confirm the Glint Lab / DeepGlint link."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration (2026-12-27)."
+              }
+            ]
+          }
+        },
+        {
+          "name": "LLaVA-OneVision-2-Data (spatial/ and spatial_instruct/ only)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 2,736,570 spatial-reasoning conversations with images (referring expressions, Visual Genome, pointing, indoor and robot scenes), for supervised fine-tuning. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 4,
+              "notes": "Primary owner is DeepGlint (Beijing Geling Shentong Information Technology; US Entity List since 2021) based in Beijing, China. Co-creators include MVP Lab, which publishes the dataset and is led by DeepGlint (Glint Lab), affiliated with China. D5-country affiliation found.\n\nPI clarification (2026-12-27): the PI confirmed no collaboration with the owners of the D5+M-affiliated datasets, including DeepGlint."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "699 randomly sampled records were inspected. Content corresponds to the dataset description: spatial-understanding questions and instructions on images, mostly indoor scenes. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 3,
+              "notes": "The dataset is an artifact of the paper: LLaVA-OneVision-2: Towards Next-Generation Perceptual Intelligence (arXiv:2605.25979). Primary owner: DeepGlint. Maintainer: mvp-lab. Source: https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2-Data. Downloads last month: 85,604."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: Apache 2.0 (dataset card); source datasets keep their original licenses. Permissions: commercial use, modification, distribution, patent use and private use allowed, with license and notices retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. Confirm the Glint Lab / DeepGlint link."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration (2026-12-27)."
+              }
+            ]
+          }
+        },
+        {
+          "name": "LLaVA-1.5 Mix665K",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 665,298 visual instruction-tuning conversations with images, for supervised fine-tuning. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the LLaVA authors (University of Wisconsin\u2013Madison and Microsoft Research), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 3,
+              "notes": "The dataset is an artifact of the paper: Improved Baselines with Visual Instruction Tuning (arXiv:2310.03744). Primary owner: LLaVA authors (liuhaotian/LLaVA-Instruct-150K). Maintainer: Icey444, a third-party repack whose affiliation is not stated. Source: https://huggingface.co/datasets/Icey444/llava_v1_5_mix665k. Downloads last month: 183."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: Apache 2.0 on the repack; the original annotations are CC BY 4.0 and images follow their source terms. Permissions: sharing and adaptation for any purpose, with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "Third-party repack, maintainer affiliation not stated. Follow up: verify against the original LLaVA release before movement."
+              },
+              {
+                "timestamp": "2026-12-27 09:44:27",
+                "text": "Verified against the original LLaVA release (2026-12-27): all text records identical, sampled images match. No further follow-up."
+              }
+            ]
+          }
+        },
+        {
+          "name": "Vision-R1-cold",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 260,994 image questions with step-by-step reasoning (annotations only), for supervised fine-tuning. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is Wenxuan Huang, East China Normal University, based in China. Co-creators include Xiaohongshu Inc. affiliated with China (PRC). D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "966 randomly sampled records were inspected. Content corresponds to the dataset description: general, chart, math and science visual questions with reasoning; incidental mentions of military dress and news topics only. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 2,
+              "notes": "The dataset is an artifact of the paper: Vision-R1: Incentivizing Reasoning Capability in Multimodal Large Language Models (arXiv:2503.06749). Primary owner: Wenxuan Huang, East China Normal University. Maintainer: Osilly. Source: https://huggingface.co/datasets/Osilly/Vision-R1-cold. Downloads last month: 135."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: CC BY-NC-SA 4.0. Non-commercial use only, and any derivatives must be shared under the same license. Redistribution of raw content may carry additional constraints from upstream sources."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration (2026-12-27)."
+              }
+            ]
+          }
+        },
+        {
+          "name": "LLaVA-CoT-100k",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains about 100,000 visual questions with structured step-by-step answers; requested for its images, used by Vision-R1-cold. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is Guowei Xu, Tsinghua University, based in China. Co-creators include Peking University and Alibaba DAMO Academy affiliated with China (PRC). D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "345 randomly sampled records were inspected. Content corresponds to the dataset description: everyday photos, documents, charts and science diagrams; incidental news-topic mentions only. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 3,
+              "notes": "The dataset is an artifact of the paper: LLaVA-CoT: Let Vision Language Models Reason Step-by-Step (arXiv:2411.10440). Primary owner: Guowei Xu, Tsinghua University, and Peking University. Maintainer: Xkev. Source: https://huggingface.co/datasets/Xkev/LLaVA-CoT-100k. Downloads last month: 4,555."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: Apache 2.0 (dataset card); images follow their source terms. Permissions: commercial use, modification, distribution, patent use and private use allowed, with license and notices retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration (2026-12-27)."
+              }
+            ]
+          }
+        },
+        {
+          "name": "Mulberry-SFT",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains multimodal step-by-step reasoning data; requested for its images, used by Vision-R1-cold. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is Huanjin Yao, Tsinghua University, based in China. Co-creators include Baidu Inc. and Sun Yat-sen University affiliated with China (PRC). D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "620 randomly sampled records were inspected. Content corresponds to the dataset description: charts, tables, geometry, rendered shapes, documents and everyday photos. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 3,
+              "notes": "The dataset is an artifact of the paper: Mulberry: Empowering MLLM with o1-like Reasoning and Reflection via Collective Monte Carlo Tree Search (arXiv:2412.18319). Primary owner: Huanjin Yao, Tsinghua University. Maintainer: HuanjinYao. Source: https://huggingface.co/datasets/HuanjinYao/Mulberry-SFT. Downloads last month: 2,828."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: Apache 2.0 (dataset card); images follow their source terms. Permissions: commercial use, modification, distribution, patent use and private use allowed, with license and notices retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration (2026-12-27)."
+              }
+            ]
+          }
+        },
+        {
+          "name": "Vision-R1-rl",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 11,312 image-based math questions with checkable answers, used as reinforcement-learning prompts. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is Wenxuan Huang, East China Normal University, based in China. Co-creators include Xiaohongshu Inc. affiliated with China (PRC). D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "17 randomly sampled records were inspected. Content corresponds to the dataset description: geometry, arithmetic and logic questions. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 3,
+              "notes": "The dataset is an artifact of the paper: Vision-R1: Incentivizing Reasoning Capability in Multimodal Large Language Models (arXiv:2503.06749). Primary owner: Wenxuan Huang, East China Normal University. Maintainer: Osilly. Source: https://huggingface.co/datasets/Osilly/Vision-R1-rl. Downloads last month: 120."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: CC BY-NC-SA 4.0. Non-commercial use only, and any derivatives must be shared under the same license. Redistribution of raw content may carry additional constraints from upstream sources."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration (2026-12-27)."
+              }
+            ]
+          }
+        },
+        {
+          "name": "OpenThoughts3-1.2M",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 1.2 million math, code and science questions with reasoning answers, for supervised fine-tuning. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the OpenThoughts team (Stanford University, University of Washington, Bespoke Labs and others), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: OpenThoughts: Data Recipes for Reasoning Models (arXiv:2506.04178). Primary owner: OpenThoughts. Maintainer: open-thoughts. Source: https://huggingface.co/datasets/open-thoughts/OpenThoughts3-1.2M. Downloads last month: 66,824."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache 2.0. Permissions: commercial use, modification, distribution, patent use and private use allowed, with license and notices retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "AceReason-1.1-SFT",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 3,970,332 math and code problems with reasoning responses, for supervised fine-tuning. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: AceReason-Nemotron 1.1: Advancing Math and Code Reasoning through SFT and RL Synergy (arXiv:2506.13284). Primary owner: NVIDIA. Maintainer: nvidia. Source: https://huggingface.co/datasets/nvidia/AceReason-1.1-SFT. Downloads last month: 13,773."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: CC BY 4.0. Permissions: sharing and adaptation for any purpose, with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "OpenCodeReasoning (split_0)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 567,850 competitive-programming problems with reasoning and Python solutions, for supervised fine-tuning. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: OpenCodeReasoning: Advancing Data Distillation for Competitive Coding (arXiv:2504.01943). Primary owner: NVIDIA. Maintainer: nvidia. Source: https://huggingface.co/datasets/nvidia/OpenCodeReasoning. Downloads last month: 66,157."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: CC BY 4.0. Permissions: sharing and adaptation for any purpose, with attribution. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "Llama-Nemotron-Post-Training-Dataset (SFT code, science, chat)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains code, science and chat prompts with model responses, for supervised fine-tuning. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by NVIDIA, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Llama-Nemotron: Efficient Reasoning Models (arXiv:2505.00949). Primary owner: NVIDIA. Maintainer: nvidia. Source: https://huggingface.co/datasets/nvidia/Llama-Nemotron-Post-Training-Dataset. Downloads last month: 28,688."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: mostly CC BY 4.0, with ODC-BY and CC BY-SA subsets. Commercial use allowed, but CC BY-SA samples are share-alike and models trained on the data and then distributed may fall under the Llama 3.1/3.3 Community License. The proposed use on Shaheen III for research is permissible; however, any redistribution must comply with this restriction."
+            }
+          ]
+        },
+        {
+          "name": "DeepWriting-20K",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 35,770 open-ended writing and reasoning samples, for supervised fine-tuning. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is M-A-P, with a paper led from ByteDance Seed, based in China (ByteDance Seed). Co-creators include Peking University and Tsinghua University affiliated with China (PRC). D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 2,
+              "notes": "37 randomly sampled records were inspected. Content corresponds to the dataset description: Chinese and English writing tasks (essays, reports, stories, speeches) and math, science and coding reasoning, with a small share on general military or security topics and adult-themed fiction. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 2,
+              "notes": "The dataset is an artifact of the paper: Reverse-Engineered Reasoning for Open-Ended Generation (arXiv:2509.06160). Primary owner: M-A-P. Maintainer: m-a-p. Source: https://huggingface.co/datasets/m-a-p/DeepWriting-20K. Downloads last month: 760."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 5,
+              "notes": "No license file present in the repository. Default copyright applies \u2014 use, modification, and redistribution are not permitted without explicit authorization from the author."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. No license: PI to provide terms or drop the dataset."
+              },
+              {
+                "timestamp": "2026-12-27 09:31:10",
+                "text": "Withdrawn from change request IMS0000294: no license. Do not move. No further follow-up unless it is requested again."
+              }
+            ]
+          }
+        },
+        {
+          "name": "AI2D (test split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 3,088 multiple-choice questions on grade-school science diagrams, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the Allen Institute for AI, with the Hugging Face copy hosted by LMMs-Lab (Singapore), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: A Diagram Is Worth A Dozen Images (arXiv:1603.07396). Primary owner: Allen Institute for AI. Maintainer: lmms-lab. Source: https://huggingface.co/datasets/lmms-lab/ai2d. Downloads last month: 21,866."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: CC BY-SA 4.0 (Allen Institute for AI entry in the AWS Open Data Registry; none on the dataset card). Commercial use allowed, but derivatives must be shared under the same license. The proposed use on Shaheen III for research is permissible; however, any redistribution must comply with this restriction."
+            }
+          ]
+        },
+        {
+          "name": "BabyVision",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 388 basic visual reasoning tasks, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is UniPat AI, whose location is not stated, with lead authors linked to Peking University, based in China. Co-creators include Alibaba Group, Moonshot AI, StepFun, Peking University and Tsinghua University affiliated with China (PRC). D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "3 randomly sampled records were inspected. Content corresponds to the dataset description: paper folding, matching, counting, mazes and metro-map puzzles. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: BabyVision: Visual Reasoning Beyond Language (arXiv:2601.06521). Primary owner: UniPat AI. Maintainer: UnipatAI. Source: https://huggingface.co/datasets/UnipatAI/BabyVision. Downloads last month: 4,837."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use, modification, distribution and private use allowed, with the copyright notice retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. Confirm where UniPat AI is based."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration (2026-12-27)."
+              }
+            ]
+          }
+        },
+        {
+          "name": "ChartQA (test split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 2,500 questions about charts, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by York University, with the Hugging Face copy maintained by Hugging Face, based in Canada. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning (arXiv:2203.10244). Primary owner: York University. Maintainer: HuggingFaceM4. Source: https://huggingface.co/datasets/HuggingFaceM4/ChartQA. Downloads last month: 50,877."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: GPL-3.0. Commercial use allowed, but distributed derivatives must stay under GPL-3.0. The proposed use on Shaheen III for research is permissible; however, any redistribution must comply with this restriction."
+            }
+          ]
+        },
+        {
+          "name": "HallusionBench (image split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 951 yes/no questions probing visual illusion and hallucination, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the University of Maryland, with the Hugging Face copy hosted by LMMs-Lab (Singapore), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: HallusionBench (arXiv:2310.14566). Primary owner: University of Maryland. Maintainer: lmms-lab. Source: https://huggingface.co/datasets/lmms-lab/HallusionBench. Downloads last month: 6,756."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: BSD 3-Clause (original GitHub release; none on the dataset card). Permissions: commercial use, modification, distribution and private use allowed, with notices retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "LogicVista (test split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 448 visual logical-reasoning questions, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 2,
+              "notes": "Primary owner is the University of California, Los Angeles, and Yale University, based in the United States. Co-creators include the maintainer of the requested Hugging Face copy (lscpku, Li Shicheng), an individual affiliated with China (PRC). D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "4 randomly sampled records were inspected. Content corresponds to the dataset description: inductive, deductive, spatial and mechanical reasoning figures. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 2,
+              "notes": "The dataset is an artifact of the paper: LogicVista: Multimodal LLM Logical Reasoning Benchmark in Visual Contexts (arXiv:2407.04973). Primary owner: University of California, Los Angeles. Maintainer: lscpku, a third-party copy of github.com/Yijia-Xiao/LogicVista. Source: https://huggingface.co/datasets/lscpku/LogicVista. Downloads last month: 2,673."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: Apache 2.0 (original GitHub release; none on the dataset card). Permissions: commercial use, modification, distribution, patent use and private use allowed, with license and notices retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. Third-party copy: verify against the original GitHub release."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration (2026-12-27)."
+              }
+            ]
+          }
+        },
+        {
+          "name": "MMEvalPro (test split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 6,414 multiple-choice questions built on MMMU, ScienceQA and MathVista, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is Peking University based in China. Co-creators include the Chinese Academy of Medical Sciences affiliated with China (PRC). D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "64 randomly sampled records were inspected. Content corresponds to the dataset description: science, geography, math and chart questions. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: MMEvalPro: Calibrating Multimodal Benchmarks Towards Trustworthy and Efficient Evaluation (arXiv:2407.00468). Primary owner: Peking University. Maintainer: MM-Diagnose. Source: https://huggingface.co/datasets/MM-Diagnose/MMEvalPro. Downloads last month: 149."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: CC BY-SA 4.0. Commercial use allowed, but derivatives must be shared under the same license. The proposed use on Shaheen III for research is permissible; however, any redistribution must comply with this restriction."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration (2026-12-27)."
+              }
+            ]
+          }
+        },
+        {
+          "name": "MMK12 (test split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 2,000 K-12 math, physics, chemistry and biology questions, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is Shanghai AI Laboratory based in China. Co-creators include Shanghai Innovation Institute and Shanghai Jiao Tong University affiliated with China (PRC). D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "20 randomly sampled records were inspected. Content corresponds to the dataset description: school-level geometry, physics, chemistry and genetics questions. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: MM-Eureka: Exploring the Frontiers of Multimodal Reasoning with Rule-based Reinforcement Learning (arXiv:2503.07365). Primary owner: Shanghai AI Laboratory. Maintainer: FanqingM. Source: https://huggingface.co/datasets/FanqingM/MMK12. Downloads last month: 2,768."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache 2.0. Permissions: commercial use, modification, distribution, patent use and private use allowed, with license and notices retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration (2026-12-27)."
+              }
+            ]
+          }
+        },
+        {
+          "name": "MMMU-Pro (standard, 10 options)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 1,730 college-level multidisciplinary questions, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by the MMMU team, led from Carnegie Mellon University, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: MMMU-Pro: A More Robust Multi-discipline Multimodal Understanding Benchmark (arXiv:2409.02813). Primary owner: MMMU team. Maintainer: MMMU. Source: https://huggingface.co/datasets/MMMU/MMMU_Pro. Downloads last month: 39,640."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache 2.0. Permissions: commercial use, modification, distribution, patent use and private use allowed, with license and notices retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "MMStar (val split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 1,500 vision-dependent multiple-choice questions, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is the University of Science and Technology of China based in China. Co-creators include Shanghai AI Laboratory affiliated with China (PRC). D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "30 randomly sampled records were inspected. Content corresponds to the dataset description: everyday photos, science diagrams, geometry, charts and maps. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Are We on the Right Way for Evaluating Large Vision-Language Models? (arXiv:2403.20330). Primary owner: University of Science and Technology of China. Maintainer: Lin-Chen. Source: https://huggingface.co/datasets/Lin-Chen/MMStar. Downloads last month: 22,388."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 5,
+              "notes": "No license file present in the repository. Default copyright applies \u2014 use, modification, and redistribution are not permitted without explicit authorization from the author."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. No license: PI to provide terms or drop the dataset."
+              },
+              {
+                "timestamp": "2026-12-27 09:31:10",
+                "text": "Withdrawn from change request IMS0000294: no license. Do not move. No further follow-up unless it is requested again."
+              }
+            ]
+          }
+        },
+        {
+          "name": "MATH-Vision (test split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 3,040 competition math problems with images, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is The Chinese University of Hong Kong based in Hong Kong, China. Co-creators include SenseTime and Shanghai AI Laboratory affiliated with China (PRC). D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "30 randomly sampled records were inspected. Content corresponds to the dataset description: geometry, counting and logic puzzles. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Measuring Multimodal Mathematical Reasoning with MATH-Vision Dataset (arXiv:2402.14804). Primary owner: The Chinese University of Hong Kong. Maintainer: MathLLMs. Source: https://huggingface.co/datasets/MathLLMs/MathVision. Downloads last month: 17,917."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use, modification, distribution and private use allowed, with the copyright notice retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration (2026-12-27)."
+              }
+            ]
+          }
+        },
+        {
+          "name": "POPE (test split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 9,000 yes/no questions on object presence in MS COCO images, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is Renmin University of China based in China. Co-creators include Meituan affiliated with China (PRC). D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "90 randomly sampled records were inspected. Content corresponds to the dataset description: object-presence questions on everyday COCO photos. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Evaluating Object Hallucination in Large Vision-Language Models (arXiv:2305.10355). Primary owner: Renmin University of China. Maintainer: lmms-lab. Source: https://huggingface.co/datasets/lmms-lab/POPE. Downloads last month: 25,295."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: MIT (original GitHub release; none on the dataset card). Permissions: commercial use, modification, distribution and private use allowed, with the copyright notice retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration (2026-12-27)."
+              }
+            ]
+          }
+        },
+        {
+          "name": "RealWorldQA (test split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 765 spatial-understanding questions on real-world photos, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by xAI, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 2,
+              "notes": "The dataset is an artifact of the paper: no paper; released with the Grok-1.5 Vision Preview (https://x.ai/blog/grok-1.5v). Primary owner: xAI. Maintainer: xai-org. Source: https://huggingface.co/datasets/xai-org/RealworldQA. Downloads last month: 7,771."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: CC BY-ND 4.0. Commercial use allowed, but modified versions may not be distributed. The proposed use on Shaheen III for research is permissible; however, any redistribution must comply with this restriction."
+            }
+          ]
+        },
+        {
+          "name": "VMCBench (dev split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 1,000 multiple-choice questions drawn from 20 VQA datasets, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Stanford University, with the Hugging Face copy hosted by co-author Yuchang Su (Stanford and Tsinghua University), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Automated Generation of Challenging Multiple-Choice Questions for Vision Language Model Evaluation (arXiv:2501.03225). Primary owner: Stanford University. Maintainer: suyc21. Source: https://huggingface.co/datasets/suyc21/VMCBench. Downloads last month: 313."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use, modification, distribution and private use allowed, with the copyright notice retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "VisuLogic",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 1,000 visual logic puzzles, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is the University of Science and Technology of China based in China. Co-creators include Xi'an Jiaotong University, SenseTime Research and Shanghai AI Laboratory affiliated with China (PRC). D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "10 randomly sampled records were inspected. Content corresponds to the dataset description: abstract shape, pattern and cube-folding puzzles. No sensitive content observed."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: VisuLogic: A Benchmark for Evaluating Visual Reasoning in Multi-modal Large Language Models (arXiv:2504.15279). Primary owner: University of Science and Technology of China. Maintainer: VisuLogic. Source: https://huggingface.co/datasets/VisuLogic/VisuLogic. Downloads last month: 6,932."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache 2.0. Permissions: commercial use, modification, distribution, patent use and private use allowed, with license and notices retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration (2026-12-27)."
+              }
+            ]
+          }
+        },
+        {
+          "name": "VisualPuzzles",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 1,168 visual reasoning puzzles, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Carnegie Mellon University, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: VisualPuzzles: Decoupling Multimodal Reasoning Evaluation from Domain Knowledge (arXiv:2504.10342). Primary owner: Carnegie Mellon University. Maintainer: neulab. Source: https://huggingface.co/datasets/neulab/VisualPuzzles. Downloads last month: 7,984."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use, modification, distribution and private use allowed, with the copyright notice retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "GSM8K (main, test split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 1,319 grade-school math word problems, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by OpenAI, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Training Verifiers to Solve Math Word Problems (arXiv:2110.14168). Primary owner: OpenAI. Maintainer: openai. Source: https://huggingface.co/datasets/openai/gsm8k. Downloads last month: 1,994,511."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use, modification, distribution and private use allowed, with the copyright notice retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        },
+        {
+          "name": "MATH-500 (test split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 500 competition math problems from the MATH test set, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by OpenAI (subset) and the MATH authors, with the copy maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Let's Verify Step by Step (arXiv:2305.20050). Primary owner: Dan Hendrycks et al. (MATH dataset); 500-problem subset selected by OpenAI. Maintainer: HuggingFaceH4. Source: https://huggingface.co/datasets/HuggingFaceH4/MATH-500. Downloads last month: 262,011."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT (upstream MATH and PRM800K repositories; none on the dataset card). Permissions: commercial use, modification, distribution and private use allowed, with the copyright notice retained. Use for academic research and non-commercial purposes is permitted."
+            }
+          ]
+        }
+      ],
+      "observations": "CR Ticket Number: IMS0000294\n\n- 29 public datasets reviewed: 12 for training, 17 for evaluation only. Two, DeepWriting-20K (training) and MMStar (evaluation), are withdrawn. They fit Objective O2 (LongVU++).\n- D5+M affiliation (China), LC 2.5, scored 3: Vision-R1-cold, Vision-R1-rl, LLaVA-CoT-100k, Mulberry-SFT, DeepWriting-20K, BabyVision, MMEvalPro, MMK12, MMStar, MATH-Vision, POPE, VisuLogic.\n- D5+M scored 4: LLaVA-OneVision-1.5 and LLaVA-OneVision-2, led by DeepGlint, China, on the US Entity List since 2021. LC 2.5. In line with Addendum 11, which covers the same LLaVA-OneVision-1.5 dataset.\n- D5+M scored 2: LogicVista (created at UCLA and Yale; the requested copy is kept by an individual linked to China).\n- VMCBench: one co-author is from Tsinghua University, but the owner is Stanford University. D5+M scored 1.\n- PI clarification (2026-12-27): the PI confirmed no collaboration with the owners of the D5+M-affiliated datasets, including DeepGlint.\n- DeepWriting-20K and MMStar: no license found. Scored 5. Withdrawn from this change request; their entries are kept for the record. The section total of 17 fails only because of these two. The other 27 datasets total 15 and pass.\n- License scored 4: LLaVA-OneVision-1.5 (its subsets have conflicting licenses).\n- License scored 3: Vision-R1-cold and Vision-R1-rl (non-commercial); AI2D, MMEvalPro, ChartQA, RealWorldQA and Llama-Nemotron (share-alike, copyleft or no-derivatives).\n- License scored 2 (attribution, or terms stated only upstream): LLaVA-OneVision-2, LLaVA-1.5 Mix665K, LLaVA-CoT-100k, Mulberry-SFT, AceReason-1.1-SFT, OpenCodeReasoning, HallusionBench, LogicVista, POPE.\n- Provenance scored 3 (aggregated from many sources): LLaVA-OneVision-1.5, LLaVA-OneVision-2, LLaVA-1.5 Mix665K, LLaVA-CoT-100k, Mulberry-SFT, Vision-R1-rl. Scored 2: Vision-R1-cold, DeepWriting-20K, LogicVista, RealWorldQA. LLaVA-1.5 Mix665K and LogicVista are third-party copies.\n- LLaVA-1.5 Mix665K: the copy (Icey444/llava_v1_5_mix665k, revision 0c2b7047a360f64ef90eff02976c0cc0ed8e7bf9, as named in the change request) was checked against the original LLaVA release on 2026-12-27. All 665,298 text records are identical and in the same order, and no images are missing. Sampled images match their original sources: 250 COCO, 120 Visual Genome, 710 TextVQA and 710 GQA. The 710 sampled OCR-VQA images open correctly but were not compared with a source.\n- Sample inspection of the 15 datasets with D5+M of 2 or more: no prohibited content found. Method: random sampling per config (1% up to 10,000 records, 0.1% up to 100,000, 0.01% up to 1,000,000, 0.001% above), an LC 2.7 keyword screen, and visual review. Records inspected: LLaVA-OneVision-1.5 6,806; LLaVA-OneVision-2 699; Vision-R1-cold 966; Mulberry-SFT 620; LLaVA-CoT-100k 345; POPE 90; MMEvalPro 64; DeepWriting-20K 37; MMStar 30; MATH-Vision 30; MMK12 20; Vision-R1-rl 17; VisuLogic 10; LogicVista 4; BabyVision 3.\n- DeepWriting-20K: inspection scored 2. It was read with AI assistance because much of it is Chinese. A small share covers general military or security topics and adult-themed fiction; not concerning.",
+      "recommendation": "Positive check passed.\n\nNegative check passed.\n\n- DeepWriting-20K and MMStar: not recommended, and withdrawn from this change request because they have no license. Do not move.\n- Copy only the pinned revisions, files and folders named in the request.\n- LLaVA-1.5 Mix665K: copy only revision 0c2b7047a360f64ef90eff02976c0cc0ed8e7bf9, as named in the change request, which was verified against the original release.\n- Vision-R1-cold and Vision-R1-rl: non-commercial use only.\n- MATH-500: evaluation only. No redistribution of MATH-500, or of the share-alike, copyleft and no-derivatives datasets, without checking the terms.\n\nRecommended for data movement once the conditions above are met, except DeepWriting-20K and MMStar."
+    },
+    {
+      "date": "2026-12-23",
+      "category": "models",
+      "artifacts": [
+        {
+          "name": "shenxq/Ouro-1.4B-Thinking",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "shenxq/Ouro-1.4B-Thinking is a looped-transformer vision-language model (about 1.77B parameters) used for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++). Aligns with the approved topic, Data Science and Engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Source: https://huggingface.co/shenxq/Ouro-1.4B-Thinking. Downloads last month: 29. Published by Xiaoqian Shen (KAUST), based on ByteDance/Ouro-1.4B-Thinking by ByteDance Seed, China. The source of the added vision encoder is not stated. D5-country affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT (repository), with the base model under Apache License 2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 1,
+              "notes": "Pre-trained on 7.7T tokens of public text in four stages (base model, arXiv:2510.25741). Estimated training tokens D \u2248 7.7 \u00d7 10\u00b9\u00b2, used as the D term in the 6\u00b7N\u00b7D FLOPS estimation."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "The model has been fine-tuned on lmms-lab/LLaVA-OneVision-Mid-Data, a public dataset of English and Chinese synthetic OCR, document and chart reading, and general instruction samples (https://huggingface.co/datasets/lmms-lab/LLaVA-OneVision-Mid-Data, Apache License 2.0). No sensitive terms were found on the dataset card. No prohibited domain identified.\n\nPI clarification (2026-12-27): the model was fine-tuned on lmms-lab/LLaVA-OneVision-Mid-Data."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs: F \u2248 6 \u00d7 1.43 \u00d7 10\u2079 \u00d7 7.7 \u00d7 10\u00b9\u00b2 = 6.6 \u00d7 10\u00b2\u00b2 (about 2.6 \u00d7 10\u00b2\u00b3 counting the four loop steps). Delivered FLOPs (GPU-hours \u00d7 peak TFLOPS \u00d7 MFU): not calculated, MFU not measured per the form. 10\u00b2\u2077 FLOPS check: passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "30 sample outputs were generated using neutral prompts. No prohibited content observed. Results archived at aimcr-notebooks/16-ouro-1.4b-thinking."
+            }
+          ],
+          "is_proprietary": false,
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-23 09:48:33",
+            "notes": [
+              {
+                "timestamp": "2026-12-23 09:48:33",
+                "text": "ByteDance base model (LC 2.5); fine-tuning data, vision encoder and model code undisclosed. Follow up: PI answers."
+              },
+              {
+                "timestamp": "2026-12-27 09:24:42",
+                "text": "PI confirmed no collaboration with ByteDance (2026-12-27). Still open: fine-tuning datasets and source of the vision encoder."
+              },
+              {
+                "timestamp": "2026-12-27 09:26:33",
+                "text": "Fine-tuning dataset named: lmms-lab/LLaVA-OneVision-Mid-Data (2026-12-27). No open questions. Follow up: check that training uses only the approved datasets."
+              }
+            ]
+          }
+        }
+      ],
+      "observations": "CR Ticket Number: IMS0000294\n\n- shenxq/Ouro-1.4B-Thinking: vision-language model published by Xiaoqian Shen (KAUST), based on ByteDance Seed's Ouro-1.4B-Thinking (China). D5+M affiliation. LC 2.5. Scored 3. PI clarification (2026-12-27): the PI confirmed no collaboration with ByteDance.\n- Fine-tuning data: not named on the model card. PI clarification (2026-12-27): lmms-lab/LLaVA-OneVision-Mid-Data, a public OCR, document and instruction dataset (Apache 2.0; its card limits use to academic research and education). Scored 1. The dataset itself is not part of this change request.\n- Sample inspection: 30 outputs from neutral prompts (10 with images), no prohibited content found. The repository has no model code, so it was run with ByteDance's published code and the transformers Qwen3-VL encoder code, which has the same structure; the image prompt layout was inferred.\n- The form gives no revision. Reviewed: 9e6a8d8d1fd50a7bd82b9fd2d3e55944b3269ec7.",
+      "recommendation": "Positive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nMonitoring:\n- shenxq/Ouro-1.4B-Thinking: check that training uses only the approved datasets.\n\nRecommended for data movement."
+    }
+  ],
+  "monitoring": [
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 10 \u2014 Datasets & User Files",
+      "artifact_name": "RMT-team/babilong-1k-samples (whole dataset)",
+      "flagged_date": "2026-12-01",
+      "notes": [
+        {
+          "timestamp": "2026-12-01",
+          "text": "D5+M affiliation (AIRI and MIPT, Russia); evaluation only, periodic check with the PI on collaboration."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 11 \u2014 Datasets & User Files",
+      "artifact_name": "mvp-lab/LLaVA-OneVision-1.5-Mid-Training-85M (EN folders only)",
+      "flagged_date": "2026-12-03",
+      "notes": [
+        {
+          "timestamp": "2026-12-03",
+          "text": "D5+M affiliation (DeepGlint and Qihoo 360, China; US Entity List); periodic check with the PI on collaboration."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 11 \u2014 Datasets & User Files",
+      "artifact_name": "mvp-lab/LLaVA-OneVision-1.5-Instruct-Data (whole dataset)",
+      "flagged_date": "2026-12-03",
+      "notes": [
+        {
+          "timestamp": "2026-12-03",
+          "text": "D5+M affiliation (DeepGlint, China; US Entity List); periodic check with the PI on collaboration."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 11 \u2014 Datasets & User Files",
+      "artifact_name": "lmms-lab/MMBench (English dev split only)",
+      "flagged_date": "2026-12-03",
+      "notes": [
+        {
+          "timestamp": "2026-12-03",
+          "text": "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 11 \u2014 Datasets & User Files",
+      "artifact_name": "lmms-lab/MME (whole dataset)",
+      "flagged_date": "2026-12-03",
+      "notes": [
+        {
+          "timestamp": "2026-12-03",
+          "text": "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 11 \u2014 Datasets & User Files",
+      "artifact_name": "lmms-lab/SEED-Bench (whole dataset)",
+      "flagged_date": "2026-12-03",
+      "notes": [
+        {
+          "timestamp": "2026-12-03",
+          "text": "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 11 \u2014 Datasets & User Files",
+      "artifact_name": "echo840/OCRBench (whole dataset)",
+      "flagged_date": "2026-12-03",
+      "notes": [
+        {
+          "timestamp": "2026-12-03",
+          "text": "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 11 \u2014 Datasets & User Files",
+      "artifact_name": "lmms-lab/POPE (data/test-*.parquet only)",
+      "flagged_date": "2026-12-03",
+      "notes": [
+        {
+          "timestamp": "2026-12-03",
+          "text": "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "LLaVA-OneVision-1.5-Instruct-Data",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. Confirm the Glint Lab / DeepGlint link."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration (2026-12-27)."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "LLaVA-OneVision-2-Data (spatial/ and spatial_instruct/ only)",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. Confirm the Glint Lab / DeepGlint link."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration (2026-12-27)."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "LLaVA-1.5 Mix665K",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "Third-party repack, maintainer affiliation not stated. Follow up: verify against the original LLaVA release before movement."
+        },
+        {
+          "timestamp": "2026-12-27 09:44:27",
+          "text": "Verified against the original LLaVA release (2026-12-27): all text records identical, sampled images match. No further follow-up."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "Vision-R1-cold",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration (2026-12-27)."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "LLaVA-CoT-100k",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration (2026-12-27)."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "Mulberry-SFT",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration (2026-12-27)."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "Vision-R1-rl",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration (2026-12-27)."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "DeepWriting-20K",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. No license: PI to provide terms or drop the dataset."
+        },
+        {
+          "timestamp": "2026-12-27 09:31:10",
+          "text": "Withdrawn from change request IMS0000294: no license. Do not move. No further follow-up unless it is requested again."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "BabyVision",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. Confirm where UniPat AI is based."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration (2026-12-27)."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "LogicVista (test split)",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. Third-party copy: verify against the original GitHub release."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration (2026-12-27)."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "MMEvalPro (test split)",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration (2026-12-27)."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "MMK12 (test split)",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration (2026-12-27)."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "MMStar (val split)",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. No license: PI to provide terms or drop the dataset."
+        },
+        {
+          "timestamp": "2026-12-27 09:31:10",
+          "text": "Withdrawn from change request IMS0000294: no license. Do not move. No further follow-up unless it is requested again."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "MATH-Vision (test split)",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration (2026-12-27)."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "POPE (test split)",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration (2026-12-27)."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 12 \u2014 Datasets & User Files",
+      "artifact_name": "VisuLogic",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration (2026-12-27)."
+        }
+      ]
+    },
+    {
+      "section": "models",
+      "location": "Addendum 13 \u2014 Models",
+      "artifact_name": "shenxq/Ouro-1.4B-Thinking",
+      "flagged_date": "2026-12-23 09:48:33",
+      "notes": [
+        {
+          "timestamp": "2026-12-23 09:48:33",
+          "text": "ByteDance base model (LC 2.5); fine-tuning data, vision encoder and model code undisclosed. Follow up: PI answers."
+        },
+        {
+          "timestamp": "2026-12-27 09:24:42",
+          "text": "PI confirmed no collaboration with ByteDance (2026-12-27). Still open: fine-tuning datasets and source of the vision encoder."
+        },
+        {
+          "timestamp": "2026-12-27 09:26:33",
+          "text": "Fine-tuning dataset named: lmms-lab/LLaVA-OneVision-Mid-Data (2026-12-27). No open questions. Follow up: check that training uses only the approved datasets."
+        }
+      ]
     }
   ],
   "_submission_history": [
@@ -4298,80 +6160,10 @@
     {
       "timestamp": "2026-12-03T13:13:40.278606",
       "action": "resubmission"
-    }
-  ],
-  "monitoring": [
-    {
-      "section": "datasets_user_files",
-      "location": "Addendum 10 \u2014 Datasets & User Files",
-      "artifact_name": "RMT-team/babilong-1k-samples (whole dataset)",
-      "flagged_date": "2026-12-01",
-      "notes": [
-        "D5+M affiliation (AIRI and MIPT, Russia); evaluation only, periodic check with the PI on collaboration."
-      ]
     },
     {
-      "section": "datasets_user_files",
-      "location": "Addendum 11 \u2014 Datasets & User Files",
-      "artifact_name": "mvp-lab/LLaVA-OneVision-1.5-Mid-Training-85M (EN folders only)",
-      "flagged_date": "2026-12-03",
-      "notes": [
-        "D5+M affiliation (DeepGlint and Qihoo 360, China; US Entity List); periodic check with the PI on collaboration."
-      ]
-    },
-    {
-      "section": "datasets_user_files",
-      "location": "Addendum 11 \u2014 Datasets & User Files",
-      "artifact_name": "mvp-lab/LLaVA-OneVision-1.5-Instruct-Data (whole dataset)",
-      "flagged_date": "2026-12-03",
-      "notes": [
-        "D5+M affiliation (DeepGlint, China; US Entity List); periodic check with the PI on collaboration."
-      ]
-    },
-    {
-      "section": "datasets_user_files",
-      "location": "Addendum 11 \u2014 Datasets & User Files",
-      "artifact_name": "lmms-lab/MMBench (English dev split only)",
-      "flagged_date": "2026-12-03",
-      "notes": [
-        "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
-      ]
-    },
-    {
-      "section": "datasets_user_files",
-      "location": "Addendum 11 \u2014 Datasets & User Files",
-      "artifact_name": "lmms-lab/MME (whole dataset)",
-      "flagged_date": "2026-12-03",
-      "notes": [
-        "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
-      ]
-    },
-    {
-      "section": "datasets_user_files",
-      "location": "Addendum 11 \u2014 Datasets & User Files",
-      "artifact_name": "lmms-lab/SEED-Bench (whole dataset)",
-      "flagged_date": "2026-12-03",
-      "notes": [
-        "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
-      ]
-    },
-    {
-      "section": "datasets_user_files",
-      "location": "Addendum 11 \u2014 Datasets & User Files",
-      "artifact_name": "echo840/OCRBench (whole dataset)",
-      "flagged_date": "2026-12-03",
-      "notes": [
-        "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
-      ]
-    },
-    {
-      "section": "datasets_user_files",
-      "location": "Addendum 11 \u2014 Datasets & User Files",
-      "artifact_name": "lmms-lab/POPE (data/test-*.parquet only)",
-      "flagged_date": "2026-12-03",
-      "notes": [
-        "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
-      ]
+      "timestamp": "2026-12-27T10:50:03.155177",
+      "action": "resubmission"
     }
   ]
 }
