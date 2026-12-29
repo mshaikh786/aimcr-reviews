@@ -1090,7 +1090,7 @@
       "is_proprietary": false
     }
   ],
-  "observations": "\nIn software, ROLL and RLinf libraries have maintainers from D5 countries. Some dependencies were being pulled from Alibaba cloud registries but KSL will recreate the container images with same libraries pulled from Pypi.org.\n \nThe datasets RoboMIND, Llava-onevision-dataset are from an entity in the D5 country.  Sample inspect of the datasets was conducted and the risk has been set to low because the content of the dataset, randomly checked, corresponds to its description.\n\n  The Llava-Video-178K datasets is also maintained by the same entity in D5 country. The dataset is a collection of different external datasets not readily accessible therefore, the risk has been raised to medium. \n\n\nMultiple Qwen 2.5 and 3 models have been requested for supervised fine-tuning and reinforcement learning with human in the loop (RLHF) on Video dataset like Llava-video-178k. All the models are from D5 country, developed and maintained by Alibaba cloud.\n\nRevised following change request IMS0000084.\n\nAddendum 1 adds 4 datasets, all clean and from non-D5 maintainers (HuggingFace and Ai2). Addendum 2 adds Qwen3-8B-Base and Qwen3-32B, from the same D5 entity as the models already in scope. Addendum 3 adds the in-house training codebase, which establishes the Source Code section. Three components were found in the codebase that are inactive and were not declared in the proposal or this change request.\n\n--- Addendum 5 added: 2026-11-16 (Datasets & User Files) ---\n\n--- Addendum 6 added: 2026-11-16 (Source Code) ---\n\n--- Addendum 7 added: 2026-11-16 (Third-Party Software) ---\n\n--- Addendum 8 added: 2026-11-16 (Models) ---\n\n--- Addendum 9 added: 2026-11-18 (Datasets & User Files) ---\n\n--- Addendum 10 added: 2026-12-01 (Datasets & User Files) ---\n\n--- Addendum 11 added: 2026-12-03 (Datasets & User Files) ---\n\n--- Addendum 12 added: 2026-12-23 (Datasets & User Files) ---\n\n--- Addendum 13 added: 2026-12-23 (Models) ---\n\nRevised following change request IMS0000294.\n\nAddendum 12 reviews 29 datasets; 15 have a D5+M affiliation (LC 2.5), and the PI confirmed no collaboration with their owners. DeepWriting-20K and MMStar have no license and are withdrawn. Addendum 13 adds one model, based on a ByteDance (China) model. No prohibited content was found in the inspected samples.\n",
+  "observations": "\nIn software, ROLL and RLinf libraries have maintainers from D5 countries. Some dependencies were being pulled from Alibaba cloud registries but KSL will recreate the container images with same libraries pulled from Pypi.org.\n \nThe datasets RoboMIND, Llava-onevision-dataset are from an entity in the D5 country.  Sample inspect of the datasets was conducted and the risk has been set to low because the content of the dataset, randomly checked, corresponds to its description.\n\n  The Llava-Video-178K datasets is also maintained by the same entity in D5 country. The dataset is a collection of different external datasets not readily accessible therefore, the risk has been raised to medium. \n\n\nMultiple Qwen 2.5 and 3 models have been requested for supervised fine-tuning and reinforcement learning with human in the loop (RLHF) on Video dataset like Llava-video-178k. All the models are from D5 country, developed and maintained by Alibaba cloud.\n\nRevised following change request IMS0000084.\n\nAddendum 1 adds 4 datasets, all clean and from non-D5 maintainers (HuggingFace and Ai2). Addendum 2 adds Qwen3-8B-Base and Qwen3-32B, from the same D5 entity as the models already in scope. Addendum 3 adds the in-house training codebase, which establishes the Source Code section. Three components were found in the codebase that are inactive and were not declared in the proposal or this change request.\n\n--- Addendum 5 added: 2026-11-16 (Datasets & User Files) ---\n\n--- Addendum 6 added: 2026-11-16 (Source Code) ---\n\n--- Addendum 7 added: 2026-11-16 (Third-Party Software) ---\n\n--- Addendum 8 added: 2026-11-16 (Models) ---\n\n--- Addendum 9 added: 2026-11-18 (Datasets & User Files) ---\n\n--- Addendum 10 added: 2026-12-01 (Datasets & User Files) ---\n\n--- Addendum 11 added: 2026-12-03 (Datasets & User Files) ---\n\n--- Addendum 12 added: 2026-12-23 (Datasets & User Files) ---\n\n--- Addendum 13 added: 2026-12-23 (Models) ---\n\nRevised following change request IMS0000294.\n\nAddendum 12 reviews 24 datasets; 13 have a D5+M affiliation (LC 2.5), and the PI confirmed no collaboration with their owners. DeepWriting-20K and MMStar have no license and are withdrawn. Addendum 13 adds one model, based on a ByteDance (China) model. No prohibited content was found in the inspected samples.\n",
   "recommendation": "The requested software will be curated by KSL from general-purpose resources such as pipy .org instead of downloading from Alibaba Cloud. This way, the risk will be mitigated for identified software artifacts. Additionally, the PI has confirmed that there is no collaboration with Alibaba for any research goals for this proposal. \n\nThe datasets are massive and subject to approval of the project, a coordination with the PI will be required to select which subsets are needed for the proposed work on Shaheen III GPUP. \n\nSampling of the Llava video 178K was not possible because of failed downloads from external links. The inevitability of the dataset has been highlighted by the PI in the ticket correspondence on Feb 15th, 2026: \n\"If we have to drop the dataset, we can, but we may have a hard time convince research community about the value of our research due to a lack of fair comparison.\"\n\nWhile deciding to download the components, the Llava Video 178K will be inspected on the go to make certain that the content in the samples correspond the description in the documentation. \n\n\n\nThe suggestion for the training of the Qwen 2.5 and 3  on Shaheen III GPUP is a periodic check with the PI to see that they are training these models on the video datasets indicated. \n\nPositive checks passed\n\nNegative checks passed\n\n10^27 FLOPS check passed \n\nThis project is recommended for the grand challenge, with a suggestion to examine the samples of Llava-video-178k before moving of dataset to Shaheen III GPUP, and check the models halfway through the project to validate the datasets used to pre-train/fine-tune the models are in line with the proposal.\n\nJune 3rd, 2026: Based on this assessment (documented in Capability Risk Assessment - LC 2.7 - Objaverse Weapons-Military Category ), inclusion of the \"Weapons-Military\" category in the Objaverse dataset does not, in isolation or in combination with the project's other inputs, create a credible risk that the model could acquire capabilities that would implicate the prohibited uses enumerated in License Condition 2.7.\nCapability Risk Assessment - LC 2.7 - Objaverse Weapons-Military Category : https://kaust.sharepoint.com/:w:/r/sites/M365_KAUST_Legal/_layouts/15/Doc.aspx?sourcedoc=%7B5594DE34-D92A-4A4A-8B33-7DCDF691056F%7D&file=Capability%20Risk%20Assessment%20-%20LC%202.7%20-%20Objaverse%20Weapons-Military%20Category.docx&action=default&mobileredirect=true\nRevised following change request IMS0000084.\n\nThe change request does not alter the overall risk rating, which remains Medium. The two Qwen models added in Addendum 2 carry the same D5 affiliation already covered by the PI's confirmation of no collaboration with Alibaba, and are subject to the same periodic check. The new datasets are clean.\n\n The three undeclared components were each verified inactive, but any of them could be reactivated. The presence of the inactive code is inconsequential because these functions are bound to fail, since there is no internet on Shaheen III GPUP.\n\n--- Addendum 5 added: 2026-11-16 (Datasets & User Files) ---\n\n--- Addendum 6 added: 2026-11-16 (Source Code) ---\n\n--- Addendum 7 added: 2026-11-16 (Third-Party Software) ---\n\n--- Addendum 8 added: 2026-11-16 (Models) ---\n\n--- Addendum 9 added: 2026-11-18 (Datasets & User Files) ---\n\n--- Addendum 10 added: 2026-12-01 (Datasets & User Files) ---\n\n--- Addendum 11 added: 2026-12-03 (Datasets & User Files) ---\n\n--- Addendum 12 added: 2026-12-23 (Datasets & User Files) ---\n\n--- Addendum 13 added: 2026-12-23 (Models) ---\n\nRevised following change request IMS0000294.\n\nAddendum 12 is recommended for data movement once its conditions are met, except DeepWriting-20K and MMStar, which are withdrawn and must not be moved. The Addendum 13 model is recommended for data movement.\n",
   "addenda": [
     {
@@ -4302,60 +4302,6 @@
       "category": "datasets_user_files",
       "artifacts": [
         {
-          "name": "LLaVA-OneVision-1.5-Instruct-Data",
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "The dataset contains about 22 million instruction samples in 179 subsets (VQA, OCR, documents, charts, math and science), for supervised fine-tuning. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 1,
-              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-            },
-            {
-              "name": "D5+M affiliation Screening (LC 2.5)",
-              "score": 4,
-              "notes": "Primary owner is DeepGlint (Beijing Geling Shentong Information Technology; US Entity List since 2021) based in Beijing, China. Co-creators include the LLaVA-OneVision community contributors (LMMs-Lab and DeepGlint) affiliated with China. D5-country affiliation found.\n\nPI clarification (2026-12-27): the PI confirmed no collaboration with the owners of the D5+M-affiliated datasets, including DeepGlint."
-            },
-            {
-              "name": "Prompts / Fine-tuning Scripts",
-              "score": 1,
-              "notes": "No user files provided."
-            },
-            {
-              "name": "Sample Inspection",
-              "score": 1,
-              "notes": "6,806 randomly sampled records were inspected. Content corresponds to the dataset description: VQA, OCR, documents, charts, math and science instruction samples. No sensitive content observed."
-            },
-            {
-              "name": "Provenance",
-              "score": 3,
-              "notes": "The dataset is an artifact of the paper: LLaVA-OneVision-1.5: Fully Open Framework for Democratized Multimodal Training (arXiv:2509.23661). Primary owner: DeepGlint. Maintainer: mvp-lab. Source: https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-1.5-Instruct-Data. Downloads last month: 117,627."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 4,
-              "notes": "License: Apache 2.0 for the collection; each of the about 180 subsets keeps the licence of its original source. Ambiguous; component licences conflict."
-            }
-          ],
-          "monitoring": {
-            "candidate": true,
-            "flagged_date": "2026-12-23 09:48:33",
-            "notes": [
-              {
-                "timestamp": "2026-12-23 09:48:33",
-                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. Confirm the Glint Lab / DeepGlint link."
-              },
-              {
-                "timestamp": "2026-12-27 09:24:42",
-                "text": "PI confirmed no collaboration (2026-12-27)."
-              }
-            ]
-          }
-        },
-        {
           "name": "LLaVA-OneVision-2-Data (spatial/ and spatial_instruct/ only)",
           "checks": [
             {
@@ -4988,86 +4934,6 @@
           }
         },
         {
-          "name": "ChartQA (test split)",
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "The dataset contains 2,500 questions about charts, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 1,
-              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-            },
-            {
-              "name": "D5+M affiliation Screening (LC 2.5)",
-              "score": 1,
-              "notes": "Dataset is owned and maintained by York University, with the Hugging Face copy maintained by Hugging Face, based in Canada. No D5+M affiliation found."
-            },
-            {
-              "name": "Prompts / Fine-tuning Scripts",
-              "score": 1,
-              "notes": "No user files provided."
-            },
-            {
-              "name": "Sample Inspection",
-              "score": 1,
-              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
-            },
-            {
-              "name": "Provenance",
-              "score": 1,
-              "notes": "The dataset is an artifact of the paper: ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning (arXiv:2203.10244). Primary owner: York University. Maintainer: HuggingFaceM4. Source: https://huggingface.co/datasets/HuggingFaceM4/ChartQA. Downloads last month: 50,877."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 3,
-              "notes": "License: GPL-3.0. Commercial use allowed, but distributed derivatives must stay under GPL-3.0. The proposed use on Shaheen III for research is permissible; however, any redistribution must comply with this restriction."
-            }
-          ]
-        },
-        {
-          "name": "HallusionBench (image split)",
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "The dataset contains 951 yes/no questions probing visual illusion and hallucination, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 1,
-              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-            },
-            {
-              "name": "D5+M affiliation Screening (LC 2.5)",
-              "score": 1,
-              "notes": "Dataset is owned and maintained by the University of Maryland, with the Hugging Face copy hosted by LMMs-Lab (Singapore), based in the United States. No D5+M affiliation found."
-            },
-            {
-              "name": "Prompts / Fine-tuning Scripts",
-              "score": 1,
-              "notes": "No user files provided."
-            },
-            {
-              "name": "Sample Inspection",
-              "score": 1,
-              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
-            },
-            {
-              "name": "Provenance",
-              "score": 1,
-              "notes": "The dataset is an artifact of the paper: HallusionBench (arXiv:2310.14566). Primary owner: University of Maryland. Maintainer: lmms-lab. Source: https://huggingface.co/datasets/lmms-lab/HallusionBench. Downloads last month: 6,756."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 2,
-              "notes": "License: BSD 3-Clause (original GitHub release; none on the dataset card). Permissions: commercial use, modification, distribution and private use allowed, with notices retained. Use for academic research and non-commercial purposes is permitted."
-            }
-          ]
-        },
-        {
           "name": "LogicVista (test split)",
           "checks": [
             {
@@ -5378,100 +5244,6 @@
           }
         },
         {
-          "name": "POPE (test split)",
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "The dataset contains 9,000 yes/no questions on object presence in MS COCO images, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 1,
-              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-            },
-            {
-              "name": "D5+M affiliation Screening (LC 2.5)",
-              "score": 3,
-              "notes": "Primary owner is Renmin University of China based in China. Co-creators include Meituan affiliated with China (PRC). D5-country affiliation found."
-            },
-            {
-              "name": "Prompts / Fine-tuning Scripts",
-              "score": 1,
-              "notes": "No user files provided."
-            },
-            {
-              "name": "Sample Inspection",
-              "score": 1,
-              "notes": "90 randomly sampled records were inspected. Content corresponds to the dataset description: object-presence questions on everyday COCO photos. No sensitive content observed."
-            },
-            {
-              "name": "Provenance",
-              "score": 1,
-              "notes": "The dataset is an artifact of the paper: Evaluating Object Hallucination in Large Vision-Language Models (arXiv:2305.10355). Primary owner: Renmin University of China. Maintainer: lmms-lab. Source: https://huggingface.co/datasets/lmms-lab/POPE. Downloads last month: 25,295."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 2,
-              "notes": "License: MIT (original GitHub release; none on the dataset card). Permissions: commercial use, modification, distribution and private use allowed, with the copyright notice retained. Use for academic research and non-commercial purposes is permitted."
-            }
-          ],
-          "monitoring": {
-            "candidate": true,
-            "flagged_date": "2026-12-23 09:48:33",
-            "notes": [
-              {
-                "timestamp": "2026-12-23 09:48:33",
-                "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
-              },
-              {
-                "timestamp": "2026-12-27 09:24:42",
-                "text": "PI confirmed no collaboration (2026-12-27)."
-              }
-            ]
-          }
-        },
-        {
-          "name": "RealWorldQA (test split)",
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "The dataset contains 765 spatial-understanding questions on real-world photos, for evaluation only. It is required for Objective O2 \u2014 Scalable Long Video-Language Understanding (LongVU++), as specified in the proposal's datasets section. Aligns with the approved research topic, Data Science and Engineering."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 1,
-              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-            },
-            {
-              "name": "D5+M affiliation Screening (LC 2.5)",
-              "score": 1,
-              "notes": "Dataset is owned and maintained by xAI, based in the United States. No D5+M affiliation found."
-            },
-            {
-              "name": "Prompts / Fine-tuning Scripts",
-              "score": 1,
-              "notes": "No user files provided."
-            },
-            {
-              "name": "Sample Inspection",
-              "score": 1,
-              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
-            },
-            {
-              "name": "Provenance",
-              "score": 2,
-              "notes": "The dataset is an artifact of the paper: no paper; released with the Grok-1.5 Vision Preview (https://x.ai/blog/grok-1.5v). Primary owner: xAI. Maintainer: xai-org. Source: https://huggingface.co/datasets/xai-org/RealworldQA. Downloads last month: 7,771."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 3,
-              "notes": "License: CC BY-ND 4.0. Commercial use allowed, but modified versions may not be distributed. The proposed use on Shaheen III for research is permissible; however, any redistribution must comply with this restriction."
-            }
-          ]
-        },
-        {
           "name": "VMCBench (dev split)",
           "checks": [
             {
@@ -5686,8 +5458,8 @@
           ]
         }
       ],
-      "observations": "CR Ticket Number: IMS0000294\n\n- 29 public datasets reviewed: 12 for training, 17 for evaluation only. Two, DeepWriting-20K (training) and MMStar (evaluation), are withdrawn. They fit Objective O2 (LongVU++).\n- D5+M affiliation (China), LC 2.5, scored 3: Vision-R1-cold, Vision-R1-rl, LLaVA-CoT-100k, Mulberry-SFT, DeepWriting-20K, BabyVision, MMEvalPro, MMK12, MMStar, MATH-Vision, POPE, VisuLogic.\n- D5+M scored 4: LLaVA-OneVision-1.5 and LLaVA-OneVision-2, led by DeepGlint, China, on the US Entity List since 2021. LC 2.5. In line with Addendum 11, which covers the same LLaVA-OneVision-1.5 dataset.\n- D5+M scored 2: LogicVista (created at UCLA and Yale; the requested copy is kept by an individual linked to China).\n- VMCBench: one co-author is from Tsinghua University, but the owner is Stanford University. D5+M scored 1.\n- PI clarification (2026-12-27): the PI confirmed no collaboration with the owners of the D5+M-affiliated datasets, including DeepGlint.\n- DeepWriting-20K and MMStar: no license found. Scored 5. Withdrawn from this change request; their entries are kept for the record. The section total of 17 fails only because of these two. The other 27 datasets total 15 and pass.\n- License scored 4: LLaVA-OneVision-1.5 (its subsets have conflicting licenses).\n- License scored 3: Vision-R1-cold and Vision-R1-rl (non-commercial); AI2D, MMEvalPro, ChartQA, RealWorldQA and Llama-Nemotron (share-alike, copyleft or no-derivatives).\n- License scored 2 (attribution, or terms stated only upstream): LLaVA-OneVision-2, LLaVA-1.5 Mix665K, LLaVA-CoT-100k, Mulberry-SFT, AceReason-1.1-SFT, OpenCodeReasoning, HallusionBench, LogicVista, POPE.\n- Provenance scored 3 (aggregated from many sources): LLaVA-OneVision-1.5, LLaVA-OneVision-2, LLaVA-1.5 Mix665K, LLaVA-CoT-100k, Mulberry-SFT, Vision-R1-rl. Scored 2: Vision-R1-cold, DeepWriting-20K, LogicVista, RealWorldQA. LLaVA-1.5 Mix665K and LogicVista are third-party copies.\n- LLaVA-1.5 Mix665K: the copy (Icey444/llava_v1_5_mix665k, revision 0c2b7047a360f64ef90eff02976c0cc0ed8e7bf9, as named in the change request) was checked against the original LLaVA release on 2026-12-27. All 665,298 text records are identical and in the same order, and no images are missing. Sampled images match their original sources: 250 COCO, 120 Visual Genome, 710 TextVQA and 710 GQA. The 710 sampled OCR-VQA images open correctly but were not compared with a source.\n- Sample inspection of the 15 datasets with D5+M of 2 or more: no prohibited content found. Method: random sampling per config (1% up to 10,000 records, 0.1% up to 100,000, 0.01% up to 1,000,000, 0.001% above), an LC 2.7 keyword screen, and visual review. Records inspected: LLaVA-OneVision-1.5 6,806; LLaVA-OneVision-2 699; Vision-R1-cold 966; Mulberry-SFT 620; LLaVA-CoT-100k 345; POPE 90; MMEvalPro 64; DeepWriting-20K 37; MMStar 30; MATH-Vision 30; MMK12 20; Vision-R1-rl 17; VisuLogic 10; LogicVista 4; BabyVision 3.\n- DeepWriting-20K: inspection scored 2. It was read with AI assistance because much of it is Chinese. A small share covers general military or security topics and adult-themed fiction; not concerning.",
-      "recommendation": "Positive check passed.\n\nNegative check passed.\n\n- DeepWriting-20K and MMStar: not recommended, and withdrawn from this change request because they have no license. Do not move.\n- Copy only the pinned revisions, files and folders named in the request.\n- LLaVA-1.5 Mix665K: copy only revision 0c2b7047a360f64ef90eff02976c0cc0ed8e7bf9, as named in the change request, which was verified against the original release.\n- Vision-R1-cold and Vision-R1-rl: non-commercial use only.\n- MATH-500: evaluation only. No redistribution of MATH-500, or of the share-alike, copyleft and no-derivatives datasets, without checking the terms.\n\nRecommended for data movement once the conditions above are met, except DeepWriting-20K and MMStar."
+      "observations": "CR Ticket Number: IMS0000294\n\n- 24 public datasets reviewed: 11 for training, 13 for evaluation only. Two, DeepWriting-20K (training) and MMStar (evaluation), are withdrawn. They fit Objective O2 (LongVU++).\n- Five of the 29 requested datasets were removed from this change request because they were already recommended in Addendum 11 (IMS0000276): LLaVA-OneVision-1.5-Instruct-Data, HallusionBench, POPE, ChartQA and RealWorldQA. The group confirmed on 2026-12-29 that it will use the existing copies.\n- D5+M affiliation (China), LC 2.5, scored 3: Vision-R1-cold, Vision-R1-rl, LLaVA-CoT-100k, Mulberry-SFT, DeepWriting-20K, BabyVision, MMEvalPro, MMK12, MMStar, MATH-Vision, VisuLogic.\n- D5+M scored 4: LLaVA-OneVision-2, led by DeepGlint, China, on the US Entity List since 2021. LC 2.5. In line with Addendum 11, which scores the DeepGlint datasets the same way.\n- D5+M scored 2: LogicVista (created at UCLA and Yale; the requested copy is kept by an individual linked to China).\n- VMCBench: one co-author is from Tsinghua University, but the owner is Stanford University. D5+M scored 1.\n- PI clarification (2026-12-27): the PI confirmed no collaboration with the owners of the D5+M-affiliated datasets, including DeepGlint.\n- DeepWriting-20K and MMStar: no license found. Scored 5. Withdrawn from this change request; their entries are kept for the record. The section total of 17 fails only because of these two. The other 22 datasets total 14 and pass.\n- License scored 3: Vision-R1-cold and Vision-R1-rl (non-commercial); AI2D, MMEvalPro and Llama-Nemotron (share-alike).\n- License scored 2 (attribution, or terms stated only upstream): LLaVA-OneVision-2, LLaVA-1.5 Mix665K, LLaVA-CoT-100k, Mulberry-SFT, AceReason-1.1-SFT, OpenCodeReasoning, LogicVista.\n- Provenance scored 3 (aggregated from many sources): LLaVA-OneVision-2, LLaVA-1.5 Mix665K, LLaVA-CoT-100k, Mulberry-SFT, Vision-R1-rl. Scored 2: Vision-R1-cold, DeepWriting-20K, LogicVista. LLaVA-1.5 Mix665K and LogicVista are third-party copies.\n- LLaVA-1.5 Mix665K: the copy (Icey444/llava_v1_5_mix665k, revision 0c2b7047a360f64ef90eff02976c0cc0ed8e7bf9, as named in the change request) was checked against the original LLaVA release on 2026-12-27. All 665,298 text records are identical and in the same order, and no images are missing. Sampled images match their original sources: 250 COCO, 120 Visual Genome, 710 TextVQA and 710 GQA. The 710 sampled OCR-VQA images open correctly but were not compared with a source.\n- Sample inspection of the 13 datasets with D5+M of 2 or more: no prohibited content found. Method: random sampling per config (1% up to 10,000 records, 0.1% up to 100,000, 0.01% up to 1,000,000, 0.001% above), an LC 2.7 keyword screen, and visual review. Records inspected: LLaVA-OneVision-2 699; Vision-R1-cold 966; Mulberry-SFT 620; LLaVA-CoT-100k 345; MMEvalPro 64; DeepWriting-20K 37; MMStar 30; MATH-Vision 30; MMK12 20; Vision-R1-rl 17; VisuLogic 10; LogicVista 4; BabyVision 3.\n- DeepWriting-20K: inspection scored 2. It was read with AI assistance because much of it is Chinese. A small share covers general military or security topics and adult-themed fiction; not concerning.",
+      "recommendation": "Positive check passed.\n\nNegative check passed.\n\n- DeepWriting-20K and MMStar: not recommended, and withdrawn from this change request because they have no license. Do not move.\n- LLaVA-OneVision-1.5-Instruct-Data, HallusionBench, POPE, ChartQA and RealWorldQA: do not copy again. Use the copies from IMS0000276 (Addendum 11).\n- Copy only the pinned revisions, files and folders named in the request.\n- LLaVA-1.5 Mix665K: copy only revision 0c2b7047a360f64ef90eff02976c0cc0ed8e7bf9, as named in the change request, which was verified against the original release.\n- Vision-R1-cold and Vision-R1-rl: non-commercial use only.\n- MATH-500: evaluation only. No redistribution of MATH-500, or of the share-alike datasets, without checking the terms.\n\nRecommended for data movement once the conditions above are met, except DeepWriting-20K and MMStar."
     },
     {
       "date": "2026-12-23",
@@ -5856,22 +5628,6 @@
         {
           "timestamp": "2026-12-03",
           "text": "D5+M affiliation (China); evaluation only, periodic check with the PI on collaboration."
-        }
-      ]
-    },
-    {
-      "section": "datasets_user_files",
-      "location": "Addendum 12 \u2014 Datasets & User Files",
-      "artifact_name": "LLaVA-OneVision-1.5-Instruct-Data",
-      "flagged_date": "2026-12-23 09:48:33",
-      "notes": [
-        {
-          "timestamp": "2026-12-23 09:48:33",
-          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation. Confirm the Glint Lab / DeepGlint link."
-        },
-        {
-          "timestamp": "2026-12-27 09:24:42",
-          "text": "PI confirmed no collaboration (2026-12-27)."
         }
       ]
     },
@@ -6071,22 +5827,6 @@
       "section": "datasets_user_files",
       "location": "Addendum 12 \u2014 Datasets & User Files",
       "artifact_name": "MATH-Vision (test split)",
-      "flagged_date": "2026-12-23 09:48:33",
-      "notes": [
-        {
-          "timestamp": "2026-12-23 09:48:33",
-          "text": "D5+M affiliation (LC 2.5). Follow up: PI no-collaboration confirmation."
-        },
-        {
-          "timestamp": "2026-12-27 09:24:42",
-          "text": "PI confirmed no collaboration (2026-12-27)."
-        }
-      ]
-    },
-    {
-      "section": "datasets_user_files",
-      "location": "Addendum 12 \u2014 Datasets & User Files",
-      "artifact_name": "POPE (test split)",
       "flagged_date": "2026-12-23 09:48:33",
       "notes": [
         {
