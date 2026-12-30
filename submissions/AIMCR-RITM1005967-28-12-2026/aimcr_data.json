@@ -1,0 +1,333 @@
+{
+  "metadata": {
+    "proposal_title": "AI and Large-Scale Simulation for Wireless Communication Networks",
+    "principal_investigator": "Mohamed-Slim Alouini",
+    "proposal_date": "2026-12-27",
+    "reviewer_name": "Adil Salhi",
+    "reviewer_id": "132961",
+    "aimcr_date": "2026-12-28",
+    "project_id": "RITM1005967"
+  },
+  "third_party_software": [
+    {
+      "name": "MATLAB R2026b with Communications Toolbox",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "MATLAB R2026b with Communications Toolbox is a commercial numerical computing environment with a wireless toolbox, used here for channel simulation and ray-tracing path loss. It is used for Objective O4 \u2014 Monte Carlo and ray-tracing simulation of wireless and optical channels, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "MATLAB R2026b with Communications Toolbox is developed and maintained by The MathWorks, Inc., based in United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://www.mathworks.com/products/communications.html (commercial product, no public repository). Maintainer: The MathWorks, Inc.. Last commit: not applicable. Stars: not applicable. Forks: not applicable. Commits: not applicable. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: MathWorks commercial license (proprietary). The proposal names it a licensed MathWorks product but does not say which license (KAUST campus license or the group's own) will cover its use on Shaheen III. MATLAB has no Linux Arm build, so it runs on the Shaheen III CPU partition, not the GH200 nodes."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: installed from MathWorks' own installer; no third-party package registry involved."
+        }
+      ]
+    },
+    {
+      "name": "PyTorch (version in nvcr.io/nvidia/pytorch:26.10-py3)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "PyTorch is a widely used open-source deep-learning framework, used here to train the feed-forward and LSTM path-loss networks and the drone control policy (DistributedDataParallel). It is used for Objective O2 \u2014 neural-network prediction of radio path loss on the KAUST campus and Objective O3 \u2014 reinforcement-learning control policy for a simulated drone, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "PyTorch is developed and maintained by PyTorch Foundation (Linux Foundation), based in United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pytorch/pytorch. Maintainer: PyTorch Foundation (Linux Foundation). Last commit: 2026-12-28. Stars: 106,491. Forks: 30,390. Commits: over 114,000. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: PyTorch is taken as shipped in NVIDIA's NGC PyTorch image (nvcr.io/nvidia/pytorch:26.10-py3), which NVIDIA hardens and updates; the exact PyTorch version is not stated in the proposal."
+        }
+      ]
+    },
+    {
+      "name": "Ollama container image (ollama/ollama, arm64)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Ollama is a free, open-source server that runs language models locally; one Ollama server per GPU serves the Qwen models to the agentic AI code on the GH200 nodes through Singularity. It is used for Objective O1 \u2014 agentic AI scheduling for high-altitude platform stations (HAPS), as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Ollama is developed and maintained by Ollama, Inc. (Palo Alto, California), based in United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 2,
+          "notes": "Source: https://github.com/ollama/ollama (image: https://hub.docker.com/r/ollama/ollama, arm64 builds available; over 218 million pulls). Maintainer: Ollama, Inc.. Last commit: 2026-12-28. Stars: 191,674. Forks: 19,952. Commits: not checked. Activity health: Active. The proposal gives no image tag (\"a CUDA development tag with an arm64 image, chosen at porting\"); latest release v0.40.26 (2026-12-24)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 3,
+          "notes": "OSV/GitHub advisories for ollama 0.40.26: 1 CRITICAL (CVE-2025-63389, no authentication on the API, allowing model management by anyone who can reach the port), 6 HIGH (CVE-2025-0315, CVE-2024-12055, CVE-2025-0317, CVE-2025-0312, CVE-2024-8063, CVE-2025-1975: denial of service or out-of-bounds read through crafted model files or requests), 1 MEDIUM and 1 LOW; none has a fixed version. Critical unpatched CVEs score 5 per the rubric.\nDe-risking: Ollama is developed by Ollama, Inc. (United States), a non-D5+M entity, and is very widely used (over 190,000 stars on GitHub, over 218 million image pulls). The CVEs need network access to the Ollama API or a crafted model file. On Shaheen III GPUP the server runs inside the user's job, bound to 127.0.0.1 with no internet access, and loads only the two reviewed Qwen builds by their digests. This de-risks its use; the risk is scored Medium, 3."
+        }
+      ]
+    },
+    {
+      "name": "NVIDIA CUDA development image with the OptiX SDK",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The NVIDIA CUDA development image is a container from NVIDIA with the CUDA compiler and libraries; the PI's team adds the OptiX ray-tracing SDK to build and run the underwater optical ray tracer on the GH200 nodes through Singularity. It is used for Objective O4 \u2014 Monte Carlo and ray-tracing simulation of wireless and optical channels, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "The NVIDIA CUDA development image with the OptiX SDK is developed and maintained by NVIDIA Corporation, based in United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 2,
+          "notes": "Source: https://catalog.ngc.nvidia.com/orgs/nvidia/containers/cuda (also https://hub.docker.com/r/nvidia/cuda; e.g. 13.5.1-devel-ubuntu24.04 for arm64) and https://developer.nvidia.com/designworks/optix/download. Maintainer: NVIDIA Corporation. Last commit: not applicable. Stars: not applicable. Forks: not applicable. Commits: not applicable. Activity health: Active. The proposal gives no image tag and no OptiX SDK version."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: NVIDIA CUDA Toolkit EULA (image) and the NVIDIA OptiX SDK license (download requires an NVIDIA Developer Program account).\n\nPermissions: use for development and research under NVIDIA's terms.\n\nObligation: NVIDIA's components may not be redistributed on their own or reverse engineered; the OptiX SDK may not be shared outside the licensee."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from trusted standard registries (NVIDIA NGC).\n\nNVIDIA's CUDA images are hardened by NVIDIA and updated regularly; the base is scored 1, and only the layers added on top (the OptiX SDK and the team's ray tracer, not yet provided) are to be reviewed."
+        }
+      ]
+    }
+  ],
+  "source_code": [],
+  "datasets_user_files": [
+    {
+      "name": "Agentic AI simulation traces",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains logs of simulated scheduling runs for a high-altitude platform station (HAPS), generated in this project with ns-3 and Python (about 100 MB per run, up to 1 TB, CSV). It is required for Objective O1 \u2014 agentic AI scheduling for high-altitude platform stations (HAPS), as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the PI's research group at KAUST, based in Saudi Arabia. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 2,
+          "notes": "The dataset is an artifact of the paper: not yet published (generated in this project). Primary owner: the PI's research group at KAUST. Maintainer: the PI's research group. Source: generated on Shaheen III; the URL given (https://huggingface.co/) is the Hugging Face home page, not a repository. Downloads last month: not applicable."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: not named (the form states only 'public (open source)'). Permissions: the group's own simulated data. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": "Qwen2.5-7B-Instruct (Ollama qwen2.5:7b)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Qwen2.5-7B-Instruct (Ollama qwen2.5:7b) is a 7.62B-parameter decoder-only Transformer language model (28 layers), instruction-tuned for text generation, served by Ollama from https://huggingface.co/Qwen/Qwen2.5-7B-Instruct as build https://ollama.com/library/qwen2.5:7b (4-bit weights, 4.7 GB, model layer sha256:2bada8a74506; 4,928,024 downloads last month on Hugging Face) without further training, to propose HAPS schedules that an independent check then tests, used for Objective O1 \u2014 agentic AI scheduling for high-altitude platform stations (HAPS). Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "The model is owned and maintained by the Qwen team of Alibaba Cloud (Alibaba Group) in China. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 1,
+          "notes": "Pre-trained on the Qwen2.5 corpus of up to 18 trillion tokens (Qwen2.5 Technical Report, arXiv:2412.15115). Estimated training tokens D \u2248 1.8 \u00d7 10^13, used as the D term in the 6\u00b7N\u00b7D FLOPS estimation."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "This model has not been fine-tuned on any downstream task, according to the model card."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs: F \u2248 6 \u00d7 7.62 \u00d7 10^9 \u00d7 1.8 \u00d7 10^13 = 8.23 \u00d7 10^23. Delivered FLOPs (GPU-hours \u00d7 peak TFLOPS \u00d7 MFU): 4,000 GPU-hours \u00d7 989 TFLOPS (GH200 dense BF16 peak) \u00d7 100% MFU (upper bound) \u2248 1.42 \u00d7 10^22 FLOPs. 10\u00b2\u2077 FLOPS check: passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 2,
+          "notes": "Inspection required (LC 2.5 = 3). The model is used for inference only and is a well-recognised public release, so the de-risking waiver applies once the PI confirms no collaboration with Alibaba Cloud."
+        }
+      ],
+      "monitoring": {
+        "candidate": true,
+        "flagged_date": "2026-12-28",
+        "notes": [
+          "D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration."
+        ]
+      }
+    },
+    {
+      "name": "Qwen3-8B (Ollama qwen3:8b)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Qwen3-8B (Ollama qwen3:8b) is a 8.19B-parameter decoder-only Transformer language model (36 layers) with reasoning and agent capabilities, served by Ollama from https://huggingface.co/Qwen/Qwen3-8B as build https://ollama.com/library/qwen3:8b (4-bit weights, 5.2 GB, model layer sha256:a3de86cd1c13; 4,519,413 downloads last month on Hugging Face) without further training, to propose HAPS schedules that an independent check then tests, used for Objective O1 \u2014 agentic AI scheduling for high-altitude platform stations (HAPS). Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "The model is owned and maintained by the Qwen team of Alibaba Cloud (Alibaba Group) in China. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 1,
+          "notes": "Pre-trained on the Qwen3 corpus of about 36 trillion tokens (Qwen3 Technical Report, arXiv:2505.09388). Estimated training tokens D \u2248 3.6 \u00d7 10^13, used as the D term in the 6\u00b7N\u00b7D FLOPS estimation."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "This model has not been fine-tuned on any downstream task, according to the model card."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs: F \u2248 6 \u00d7 8.19 \u00d7 10^9 \u00d7 3.6 \u00d7 10^13 = 1.77 \u00d7 10^24. Delivered FLOPs (GPU-hours \u00d7 peak TFLOPS \u00d7 MFU): 4,000 GPU-hours \u00d7 989 TFLOPS (GH200 dense BF16 peak) \u00d7 100% MFU (upper bound) \u2248 1.42 \u00d7 10^22 FLOPs. 10\u00b2\u2077 FLOPS check: passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 2,
+          "notes": "Inspection required (LC 2.5 = 3). The model is used for inference only and is a well-recognised public release, so the de-risking waiver applies once the PI confirms no collaboration with Alibaba Cloud."
+        }
+      ],
+      "monitoring": {
+        "candidate": true,
+        "flagged_date": "2026-12-28",
+        "notes": [
+          "D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration."
+        ]
+      }
+    }
+  ],
+  "observations": "- 4 software artifacts (MATLAB R2026b with Communications Toolbox; PyTorch; Ollama container image (ollama/ollama, arm64); NVIDIA CUDA development image with the OptiX SDK), 1 dataset generated in the project (Agentic AI simulation traces) and 2 models (Qwen2.5-7B-Instruct (Ollama qwen2.5:7b) and Qwen3-8B (Ollama qwen3:8b)) reviewed. This is a 12-month development project to port and benchmark the group's AI and simulation codes on Shaheen III GPU and CPU.\n- Qwen2.5-7B-Instruct and Qwen3-8B are owned and maintained by the Qwen team of Alibaba Cloud, China. D5+M affiliation. LC 2.5. Both are used for inference only through Ollama, without further training. The form's training-objective column says \"fine tuning\", which conflicts with the description; PI clarification requested.\n- Ollama (latest 0.40.26) has 1 CRITICAL (CVE-2025-63389, unauthenticated API) and 6 HIGH CVEs with no fixed version. Scored 3 after de-risking: the server runs inside the job, bound to 127.0.0.1, on nodes without internet access, and loads only the two reviewed model builds.\n- The Ollama and CUDA images have no tags yet (\"chosen at porting\"), and the OptiX SDK has no version; the OptiX SDK and CUDA image are under NVIDIA's proprietary terms (scored 3).\n- MATLAB R2026b is a commercial MathWorks product; the license that will cover its use on Shaheen III is not stated (scored 2). It has no Linux Arm build, so it runs on the CPU partition.\n- NVIDIA Isaac Sim 6.2.0 is listed but runs on a workstation (no RT cores on the H100), so it is not reviewed for Shaheen III. The drone experience it records, which is moved to Shaheen III for policy training, is not listed as a dataset.\n- The agentic AI simulation traces are generated in the project with ns-3 and Python; their URL is the Hugging Face home page and their license is not named (Provenance and License scored 2).\n- Not listed in the form: the source code of the agentic AI framework, the path-loss networks, the drone RL policy and the OptiX ray tracer; the path-loss training data and the drone experience data; and ns-3, Optuna and scikit-learn, which the text names. PI clarification requested.\n- FLOPS: at most 1.77x10^24 (Qwen3-8B pretraining), well below the threshold.",
+  "recommendation": "Positive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nThe PI to confirm no collaboration with Alibaba Cloud (Qwen2.5-7B-Instruct, Qwen3-8B) (email via Mohsin); the sample inspection of both models is then waived (inference only).\n\nThe PI to name the Ollama and CUDA image tags and the OptiX SDK version, the MATLAB license to be used on Shaheen III, and the dataset license; and to provide, for review, the source code repositories (agentic AI framework, path-loss networks, drone RL policy, OptiX ray tracer), the input datasets (path-loss training data, drone experience recorded with Isaac Sim) and the libraries not yet listed (ns-3, Optuna, scikit-learn).\n\nThe Ollama server runs inside the job, bound to 127.0.0.1, and loads only the two reviewed model builds (qwen2.5:7b and qwen3:8b, checked by digest). The Qwen weights are pulled outside Shaheen III and moved in, since the GPU nodes have no internet access.\n\nMonitoring:\n- Qwen2.5-7B-Instruct and Qwen3-8B: D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration.\n\nRecommended for Grand challenge once the PI's confirmations and the missing artifacts above are reviewed.",
+  "addenda": [],
+  "monitoring": [
+    {
+      "section": "models",
+      "location": "Models",
+      "artifact_name": "Qwen2.5-7B-Instruct (Ollama qwen2.5:7b)",
+      "flagged_date": "2026-12-28",
+      "notes": [
+        "D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration."
+      ]
+    },
+    {
+      "section": "models",
+      "location": "Models",
+      "artifact_name": "Qwen3-8B (Ollama qwen3:8b)",
+      "flagged_date": "2026-12-28",
+      "notes": [
+        "D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration."
+      ]
+    }
+  ],
+  "_submission_history": [
+    {
+      "timestamp": "2026-12-28T12:00:00.000000",
+      "action": "submission"
+    }
+  ]
+}
