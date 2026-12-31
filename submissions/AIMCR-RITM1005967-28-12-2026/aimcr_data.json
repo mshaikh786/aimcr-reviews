@@ -80,7 +80,7 @@
       ]
     },
     {
-      "name": "Ollama container image (ollama/ollama, arm64)",
+      "name": "Ollama container image (ollama/ollama:0.40.13, arm64)",
       "checks": [
         {
           "name": "Project & Usage Alignment",
@@ -99,8 +99,8 @@
         },
         {
           "name": "Source / Provenance",
-          "score": 2,
-          "notes": "Source: https://github.com/ollama/ollama (image: https://hub.docker.com/r/ollama/ollama, arm64 builds available; over 218 million pulls). Maintainer: Ollama, Inc.. Last commit: 2026-12-28. Stars: 191,674. Forks: 19,952. Commits: not checked. Activity health: Active. The proposal gives no image tag (\"a CUDA development tag with an arm64 image, chosen at porting\"); latest release v0.40.26 (2026-12-24)."
+          "score": 1,
+          "notes": "Source: https://github.com/ollama/ollama (image: https://hub.docker.com/r/ollama/ollama, arm64 builds available; over 218 million pulls). Maintainer: Ollama, Inc.. Last commit: 2026-12-28. Stars: 191,674. Forks: 19,952. Commits: not checked. Activity health: Active. Image tag 0.40.13, pushed 2026-10-29; arm64 digest sha256:44236782466e814af687b3adc04b1b3e4b4288459fc9272e66e8671d11968f82.\n\nPI clarification (2026-12-29): the image is ollama/ollama:0.40.13 from Docker Hub. Reviewer note: the proposal had left the tag to be chosen at porting."
         },
         {
           "name": "License / Permissions",
@@ -110,12 +110,12 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 3,
-          "notes": "OSV/GitHub advisories for ollama 0.40.26: 1 CRITICAL (CVE-2025-63389, no authentication on the API, allowing model management by anyone who can reach the port), 6 HIGH (CVE-2025-0315, CVE-2024-12055, CVE-2025-0317, CVE-2025-0312, CVE-2024-8063, CVE-2025-1975: denial of service or out-of-bounds read through crafted model files or requests), 1 MEDIUM and 1 LOW; none has a fixed version. Critical unpatched CVEs score 5 per the rubric.\nDe-risking: Ollama is developed by Ollama, Inc. (United States), a non-D5+M entity, and is very widely used (over 190,000 stars on GitHub, over 218 million image pulls). The CVEs need network access to the Ollama API or a crafted model file. On Shaheen III GPUP the server runs inside the user's job, bound to 127.0.0.1 with no internet access, and loads only the two reviewed Qwen builds by their digests. This de-risks its use; the risk is scored Medium, 3."
+          "notes": "OSV/GitHub advisories for ollama 0.40.13: 1 CRITICAL (CVE-2025-63389, no authentication on the API, allowing model management by anyone who can reach the port), 6 HIGH (CVE-2025-0315, CVE-2024-12055, CVE-2025-0317, CVE-2025-0312, CVE-2024-8063, CVE-2025-1975: denial of service or out-of-bounds read through crafted model files or requests), 1 MEDIUM and 1 LOW; none has a fixed version. The later advisories checked that do state a fix (CVE-2026-7482, fixed in 0.17.1; CVE-2026-103663, fixed in 0.35.0) are already fixed in 0.40.13. The image itself has not been scanned with Trivy yet. Critical unpatched CVEs score 5 per the rubric.\nDe-risking: Ollama is developed by Ollama, Inc. (United States), a non-D5+M entity, and is very widely used (over 190,000 stars on GitHub, over 218 million image pulls). The CVEs need network access to the Ollama API or a crafted model file. On Shaheen III GPUP the server runs inside the user's job, bound to 127.0.0.1 with no internet access, and loads only the two reviewed Qwen builds by their digests. This de-risks its use; the risk is scored Medium, 3."
         }
       ]
     },
     {
-      "name": "NVIDIA CUDA development image with the OptiX SDK",
+      "name": "NVIDIA CUDA development image (13.4.3-devel-ubuntu24.04) with the OptiX SDK 9.1.0",
       "checks": [
         {
           "name": "Project & Usage Alignment",
@@ -135,7 +135,7 @@
         {
           "name": "Source / Provenance",
           "score": 2,
-          "notes": "Source: https://catalog.ngc.nvidia.com/orgs/nvidia/containers/cuda (also https://hub.docker.com/r/nvidia/cuda; e.g. 13.5.1-devel-ubuntu24.04 for arm64) and https://developer.nvidia.com/designworks/optix/download. Maintainer: NVIDIA Corporation. Last commit: not applicable. Stars: not applicable. Forks: not applicable. Commits: not applicable. Activity health: Active. The proposal gives no image tag and no OptiX SDK version."
+          "notes": "Source: https://catalog.ngc.nvidia.com/orgs/nvidia/containers/cuda (also https://hub.docker.com/r/nvidia/cuda; 13.4.3-devel-ubuntu24.04, pushed 2026-10-17, arm64 digest sha256:6f65c43bd9174e3f1a3db236b3be5019f6b1187e3f46660a757e242965e8fa39) and https://developer.nvidia.com/designworks/optix/download. Maintainer: NVIDIA Corporation. Last commit: not applicable. Stars: not applicable. Forks: not applicable. Commits: not applicable. Activity health: Active. OptiX SDK 9.1.0 is an official NVIDIA release (December 2025) and needs an R590 or newer driver.\n\nPI clarification (2026-12-29): OptiX SDK 9.1.0; the CUDA image is given as \"[to confirm: nvcr.io/nvidia/cuda:13.4.3-devel-ubuntu24.04]\" (NVIDIA NGC). Reviewer note: the tag exists for arm64 on NVIDIA's Docker Hub page; the PI still has to confirm it."
         },
         {
           "name": "License / Permissions",
@@ -148,9 +148,255 @@
           "notes": "Dependencies pulled from trusted standard registries (NVIDIA NGC).\n\nNVIDIA's CUDA images are hardened by NVIDIA and updated regularly; the base is scored 1, and only the layers added on top (the OptiX SDK and the team's ray tracer, not yet provided) are to be reviewed."
         }
       ]
+    },
+    {
+      "name": "ns-3 3.49",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "ns-3 3.49 is an open-source discrete-event network simulator, used here with Python to generate the agentic AI simulation traces. It is used for Objective O1 \u2014 agentic AI scheduling for high-altitude platform stations (HAPS), as explicitly mentioned in the proposal's data readiness section. Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "ns-3 3.49 is developed and maintained by the ns-3 project (lead maintainer Tom Henderson, University of Washington), based in United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://www.nsnam.org/releases/ns-3-49/ (repository: https://gitlab.com/nsnam/ns-3-dev). Maintainer: the ns-3 project. Last commit: not checked; ns-3.49 was released on 2026-10-07. Stars: not checked. Forks: not checked. Commits: over 21,000. Activity health: Active.\n\nPI clarification (2026-12-29): version 3.49, from the ns-3 release page. Reviewer note: the proposal named ns-3 without a version."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: GPL-2.0-or-later (copyleft). Use and modification for research on Shaheen III are permitted.\n\nObligation: if ns-3, or code built on it, is distributed outside the group, it must be shared under the GPL with its source code."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no ns-3 CVE found in a web search; ns-3 is built from its source archive and is not in a package registry that Trivy scans."
+        }
+      ]
+    },
+    {
+      "name": "Optuna 5.0.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Optuna 5.0.0 is an open-source hyperparameter optimization framework, used here to tune the feed-forward and LSTM path-loss networks. It is used for Objective O2 \u2014 neural-network prediction of radio path loss on the KAUST campus, as explicitly mentioned in the proposal's model approach & framework section. Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Optuna 5.0.0 is developed and maintained by Preferred Networks, Inc., based in Japan. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/optuna/optuna. Maintainer: Preferred Networks, Inc.. Last commit: 2026-12-11. Stars: 15.2k. Forks: 1.5k. Commits: 21,931. Activity health: Active.\n\nPI clarification (2026-12-29): version 5.0.0. Reviewer note: the proposal named Optuna without a version."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no known vulnerabilities in PyPI's advisory data for optuna 5.0.0 or the 10 packages it installs (alembic, colorlog, Mako, MarkupSafe, numpy, packaging, PyYAML, SQLAlchemy, tqdm, typing_extensions)."
+        }
+      ]
+    },
+    {
+      "name": "scikit-learn 1.9.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "scikit-learn 1.9.1 is an open-source machine-learning library for Python, used here for the decision tree, random forest and k-nearest-neighbour baselines, which run on CPU cores. It is used for Objective O2 \u2014 neural-network prediction of radio path loss on the KAUST campus, as explicitly mentioned in the proposal's model approach & framework section. Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "scikit-learn 1.9.1 is developed and maintained by the scikit-learn community project, established at Inria, based in France. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/scikit-learn/scikit-learn. Maintainer: the scikit-learn developers. Last commit: 2026-12-29. Stars: 68.5k. Forks: 27.8k. Commits: 34,326. Activity health: Active.\n\nPI clarification (2026-12-29): version 1.9.1. Reviewer note: the proposal named scikit-learn without a version."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no known vulnerabilities in PyPI's advisory data for scikit-learn 1.9.1 or the 6 packages it installs (cloudpickle, joblib, narwhals, numpy, scipy, threadpoolctl)."
+        }
+      ]
     }
   ],
-  "source_code": [],
+  "source_code": [
+    {
+      "name": "Agentic AI framework",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Agentic AI framework is used for Objective O1 \u2014 agentic AI scheduling for high-altitude platform stations (HAPS). Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7.\n\nPI clarification (2026-12-29): the code is the group's own and is not public at this stage. Reviewer note: this check covers the proposal's description only."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Source: not public, repository or path not provided. Contributors are from the PI's research group at KAUST, Saudi Arabia. No D5+M affiliation found.\n\nPI clarification (2026-12-29): the code is the group's own and is not public at this stage."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: none named (the group's own unpublished code). Permissions: use by the PI's group, which owns it."
+        },
+        {
+          "name": "Dependencies / Bundled Components",
+          "score": 1,
+          "notes": "Dependencies reviewed. No prohibited packages or untrusted sources identified.\n\nPI clarification (2026-12-29): the code is not public at this stage. Reviewer note: this check covers only the dependencies named in the proposal (Ollama and ns-3), reviewed under Third Party Software; the full dependency list is still to be provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    },
+    {
+      "name": "Path-loss networks",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Path-loss networks is used for Objective O2 \u2014 neural-network prediction of radio path loss on the KAUST campus. Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7.\n\nPI clarification (2026-12-29): the code is the group's own and is not public at this stage. Reviewer note: this check covers the proposal's description only."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Source: not public, repository or path not provided. Contributors are from the PI's research group at KAUST, Saudi Arabia. No D5+M affiliation found.\n\nPI clarification (2026-12-29): the code is the group's own and is not public at this stage."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: none named (the group's own unpublished code). Permissions: use by the PI's group, which owns it."
+        },
+        {
+          "name": "Dependencies / Bundled Components",
+          "score": 1,
+          "notes": "Dependencies reviewed. No prohibited packages or untrusted sources identified.\n\nPI clarification (2026-12-29): the code is not public at this stage. Reviewer note: this check covers only the dependencies named in the proposal (PyTorch, Optuna and scikit-learn), reviewed under Third Party Software; the full dependency list is still to be provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    },
+    {
+      "name": "Drone RL policy",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Drone RL policy is used for Objective O3 \u2014 reinforcement-learning control policy for a simulated drone. Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7.\n\nPI clarification (2026-12-29): the code is the group's own and is not public at this stage. Reviewer note: this check covers the proposal's description only."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Source: not public, repository or path not provided. Contributors are from the PI's research group at KAUST, Saudi Arabia. No D5+M affiliation found.\n\nPI clarification (2026-12-29): the code is the group's own and is not public at this stage."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: none named (the group's own unpublished code). Permissions: use by the PI's group, which owns it."
+        },
+        {
+          "name": "Dependencies / Bundled Components",
+          "score": 1,
+          "notes": "Dependencies reviewed. No prohibited packages or untrusted sources identified.\n\nPI clarification (2026-12-29): the code is not public at this stage. Reviewer note: this check covers only the dependencies named in the proposal (PyTorch), reviewed under Third Party Software; the full dependency list is still to be provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    },
+    {
+      "name": "OptiX ray tracer",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "OptiX ray tracer is used for Objective O4 \u2014 Monte Carlo and ray-tracing simulation of wireless and optical channels. Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7.\n\nPI clarification (2026-12-29): the code is the group's own and is not public at this stage. Reviewer note: this check covers the proposal's description only."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Source: not public, repository or path not provided. Contributors are from the PI's research group at KAUST, Saudi Arabia. No D5+M affiliation found.\n\nPI clarification (2026-12-29): the code is the group's own and is not public at this stage."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: none named (the group's own unpublished code). Permissions: use by the PI's group, which owns it."
+        },
+        {
+          "name": "Dependencies / Bundled Components",
+          "score": 1,
+          "notes": "Dependencies reviewed. No prohibited packages or untrusted sources identified.\n\nPI clarification (2026-12-29): the code is not public at this stage. Reviewer note: this check covers only the dependencies named in the proposal (the NVIDIA CUDA development image and the OptiX SDK), reviewed under Third Party Software; the full dependency list is still to be provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    }
+  ],
   "datasets_user_files": [
     {
       "name": "Agentic AI simulation traces",
@@ -189,6 +435,86 @@
           "name": "License / Permissions",
           "score": 2,
           "notes": "License: not named (the form states only 'public (open source)'). Permissions: the group's own simulated data. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "Path-loss training data",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains simulated radio path-loss data, used to train the feed-forward and LSTM path-loss networks. It is required for Objective O2 \u2014 neural-network prediction of radio path loss on the KAUST campus, as described in the proposal's model approach & framework section. Aligns with the approved research topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the PI's research group at KAUST, based in Saudi Arabia. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 2,
+          "notes": "The dataset is an artifact of the paper: not published. Primary owner: the PI's research group at KAUST. Maintainer: the PI's research group. Source: simulated by the group; path, size and format not provided. Downloads last month: not applicable.\n\nPI clarification (2026-12-29): the dataset was simulated by the group and is not public."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: not named (the group's own unpublished data). Permissions: the group's own simulated data. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "Drone experience recorded with Isaac Sim",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains simulated drone experience recorded from a digital twin in NVIDIA Isaac Sim on a workstation, used to train the drone control policy. It is required for Objective O3 \u2014 reinforcement-learning control policy for a simulated drone, as described in the proposal's model approach & framework section. Aligns with the approved research topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the PI's research group at KAUST, based in Saudi Arabia. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 2,
+          "notes": "The dataset is an artifact of the paper: not published. Primary owner: the PI's research group at KAUST. Maintainer: the PI's research group. Source: simulated by the group with Isaac Sim, outside Shaheen III; path, size and format not provided. Downloads last month: not applicable.\n\nPI clarification (2026-12-29): the dataset was simulated by the group and is not public."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: not named (the group's own unpublished data). Permissions: the group's own simulated data. Use for academic research and non-commercial purposes is permitted."
         }
       ]
     }
@@ -235,15 +561,16 @@
         },
         {
           "name": "Sample Inspection",
-          "score": 2,
-          "notes": "Inspection required (LC 2.5 = 3). The model is used for inference only and is a well-recognised public release, so the de-risking waiver applies once the PI confirms no collaboration with Alibaba Cloud."
+          "score": 1,
+          "notes": "Model confirmed inference-only per the PI's Model Readiness form. PI confirmed no collaboration with Alibaba Cloud. Sample inspection waived.\n\nPI clarification (2026-12-29): no collaboration with Alibaba Cloud is planned in any way on this research, which will use Shaheen III GPUs; only its public models Qwen2.5-7B-Instruct and Qwen3-8B are used. Qwen2.5-7B-Instruct is used as it is, without fine-tuning or further training; \"fine tuning\" in the form's training-objective column is an error."
         }
       ],
       "monitoring": {
         "candidate": true,
         "flagged_date": "2026-12-28",
         "notes": [
-          "D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration."
+          "D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration.",
+          "2026-12-29: PI confirmed no collaboration with Alibaba Cloud and use without fine-tuning."
         ]
       }
     },
@@ -288,21 +615,22 @@
         },
         {
           "name": "Sample Inspection",
-          "score": 2,
-          "notes": "Inspection required (LC 2.5 = 3). The model is used for inference only and is a well-recognised public release, so the de-risking waiver applies once the PI confirms no collaboration with Alibaba Cloud."
+          "score": 1,
+          "notes": "Model confirmed inference-only per the PI's Model Readiness form. PI confirmed no collaboration with Alibaba Cloud. Sample inspection waived.\n\nPI clarification (2026-12-29): no collaboration with Alibaba Cloud is planned in any way on this research, which will use Shaheen III GPUs; only its public models Qwen2.5-7B-Instruct and Qwen3-8B are used. Qwen3-8B is used as it is, without fine-tuning or further training; \"fine tuning\" in the form's training-objective column is an error."
         }
       ],
       "monitoring": {
         "candidate": true,
         "flagged_date": "2026-12-28",
         "notes": [
-          "D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration."
+          "D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration.",
+          "2026-12-29: PI confirmed no collaboration with Alibaba Cloud and use without fine-tuning."
         ]
       }
     }
   ],
-  "observations": "- 4 software artifacts (MATLAB R2026b with Communications Toolbox; PyTorch; Ollama container image (ollama/ollama, arm64); NVIDIA CUDA development image with the OptiX SDK), 1 dataset generated in the project (Agentic AI simulation traces) and 2 models (Qwen2.5-7B-Instruct (Ollama qwen2.5:7b) and Qwen3-8B (Ollama qwen3:8b)) reviewed. This is a 12-month development project to port and benchmark the group's AI and simulation codes on Shaheen III GPU and CPU.\n- Qwen2.5-7B-Instruct and Qwen3-8B are owned and maintained by the Qwen team of Alibaba Cloud, China. D5+M affiliation. LC 2.5. Both are used for inference only through Ollama, without further training. The form's training-objective column says \"fine tuning\", which conflicts with the description; PI clarification requested.\n- Ollama (latest 0.40.26) has 1 CRITICAL (CVE-2025-63389, unauthenticated API) and 6 HIGH CVEs with no fixed version. Scored 3 after de-risking: the server runs inside the job, bound to 127.0.0.1, on nodes without internet access, and loads only the two reviewed model builds.\n- The Ollama and CUDA images have no tags yet (\"chosen at porting\"), and the OptiX SDK has no version; the OptiX SDK and CUDA image are under NVIDIA's proprietary terms (scored 3).\n- MATLAB R2026b is a commercial MathWorks product; the license that will cover its use on Shaheen III is not stated (scored 2). It has no Linux Arm build, so it runs on the CPU partition.\n- NVIDIA Isaac Sim 6.2.0 is listed but runs on a workstation (no RT cores on the H100), so it is not reviewed for Shaheen III. The drone experience it records, which is moved to Shaheen III for policy training, is not listed as a dataset.\n- The agentic AI simulation traces are generated in the project with ns-3 and Python; their URL is the Hugging Face home page and their license is not named (Provenance and License scored 2).\n- Not listed in the form: the source code of the agentic AI framework, the path-loss networks, the drone RL policy and the OptiX ray tracer; the path-loss training data and the drone experience data; and ns-3, Optuna and scikit-learn, which the text names. PI clarification requested.\n- FLOPS: at most 1.77x10^24 (Qwen3-8B pretraining), well below the threshold.",
-  "recommendation": "Positive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nThe PI to confirm no collaboration with Alibaba Cloud (Qwen2.5-7B-Instruct, Qwen3-8B) (email via Mohsin); the sample inspection of both models is then waived (inference only).\n\nThe PI to name the Ollama and CUDA image tags and the OptiX SDK version, the MATLAB license to be used on Shaheen III, and the dataset license; and to provide, for review, the source code repositories (agentic AI framework, path-loss networks, drone RL policy, OptiX ray tracer), the input datasets (path-loss training data, drone experience recorded with Isaac Sim) and the libraries not yet listed (ns-3, Optuna, scikit-learn).\n\nThe Ollama server runs inside the job, bound to 127.0.0.1, and loads only the two reviewed model builds (qwen2.5:7b and qwen3:8b, checked by digest). The Qwen weights are pulled outside Shaheen III and moved in, since the GPU nodes have no internet access.\n\nMonitoring:\n- Qwen2.5-7B-Instruct and Qwen3-8B: D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration.\n\nRecommended for Grand challenge once the PI's confirmations and the missing artifacts above are reviewed.",
+  "observations": "- 7 software artifacts (MATLAB R2026b with Communications Toolbox; PyTorch; Ollama container image (ollama/ollama:0.40.13, arm64); NVIDIA CUDA development image (13.4.3-devel-ubuntu24.04) with the OptiX SDK 9.1.0; ns-3 3.49; Optuna 5.0.0; scikit-learn 1.9.1), 4 source codes (Agentic AI framework; Path-loss networks; Drone RL policy; OptiX ray tracer), 3 datasets (Agentic AI simulation traces; Path-loss training data; Drone experience recorded with Isaac Sim) and 2 models (Qwen2.5-7B-Instruct (Ollama qwen2.5:7b) and Qwen3-8B (Ollama qwen3:8b)) reviewed. This is a 12-month development project to port and benchmark the group's AI and simulation codes on Shaheen III GPU and CPU.\n- PI clarification was sought and the PI replied on 2026-12-29 (via Mohsin). ns-3, Optuna, scikit-learn, the 4 source codes and 2 of the datasets were not listed in the form and were added after this reply.\n- Qwen2.5-7B-Instruct and Qwen3-8B are owned and maintained by the Qwen team of Alibaba Cloud, China. D5+M affiliation. LC 2.5 (scored 3). The PI confirmed no collaboration with Alibaba Cloud, and that both are used for inference only, without fine-tuning; sample inspection waived. \"Fine tuning\" in the form's training-objective column is an error.\n- Ollama 0.40.13 has 1 CRITICAL (CVE-2025-63389, unauthenticated API) and 6 HIGH CVEs with no fixed version. Scored 3 after de-risking: the server runs inside the job, bound to 127.0.0.1, on nodes without internet access, and loads only the two reviewed model builds.\n- The CUDA image tag (13.4.3-devel-ubuntu24.04) is marked \"to confirm\" in the PI's reply (Provenance scored 2). The OptiX SDK 9.1.0 and the CUDA image are under NVIDIA's proprietary terms (License scored 3). OptiX 9.1.0 needs an R590 or newer driver.\n- ns-3 3.49 is under GPL-2.0-or-later, a copyleft license (scored 3). Research use is permitted; the obligation applies if ns-3 or code built on it is distributed.\n- MATLAB R2026b is a commercial MathWorks product; the license that will cover its use on Shaheen III is not stated (scored 2). It has no Linux Arm build, so it runs on the CPU partition.\n- Agentic AI framework, Path-loss networks, Drone RL policy and OptiX ray tracer are the group's own code and are not public; no license is named (scored 2). No repository or path was provided, so the code itself and its full dependency lists have not been reviewed.\n- Path-loss training data and Drone experience recorded with Isaac Sim were simulated by the group and are not public; path, size, format and license are not given (Provenance and License scored 2).\n- Agentic AI simulation traces are generated in the project with ns-3 and Python; their URL is the Hugging Face home page and their license is not named (Provenance and License scored 2).\n- NVIDIA Isaac Sim 6.2.0 is listed but runs on a workstation (no RT cores on the H100), so it is not reviewed for Shaheen III.\n- The only models trained in the project are the group's own path-loss models and drone control policy, covered under Source Code.\n- FLOPS: at most 1.77x10^24 (Qwen3-8B pretraining), well below the threshold.",
+  "recommendation": "Positive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nThe PI confirmed no collaboration with Alibaba Cloud (Qwen2.5-7B-Instruct, Qwen3-8B) and inference-only use; the sample inspection of both models is waived. The training objective of both models in the form is to be corrected from \"fine tuning\" to inference, as the PI requested.\n\nThe PI to confirm the CUDA image tag (nvcr.io/nvidia/cuda:13.4.3-devel-ubuntu24.04); to provide the path or repository and the dependency list of the 4 source codes (Agentic AI framework, Path-loss networks, Drone RL policy, OptiX ray tracer); to provide the path, size and format of the Path-loss training data and the Drone experience recorded with Isaac Sim; and to name the MATLAB license to be used on Shaheen III and the license of the Agentic AI simulation traces.\n\nKSL to scan the Ollama image (0.40.13, arm64) with Trivy before it is moved, and to check that the GPU nodes' driver is R590 or newer for OptiX 9.1.0.\n\nThe Ollama server runs inside the job, bound to 127.0.0.1, and loads only the two reviewed model builds (qwen2.5:7b and qwen3:8b, checked by digest). The Qwen weights are pulled outside Shaheen III and moved in, since the GPU nodes have no internet access.\n\nMonitoring:\n- Qwen2.5-7B-Instruct and Qwen3-8B: D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration.\n\nRecommended for Grand challenge once the PI's remaining answers and the source code above are reviewed.",
   "addenda": [],
   "monitoring": [
     {
@@ -311,7 +639,8 @@
       "artifact_name": "Qwen2.5-7B-Instruct (Ollama qwen2.5:7b)",
       "flagged_date": "2026-12-28",
       "notes": [
-        "D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration."
+        "D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration.",
+        "2026-12-29: PI confirmed no collaboration with Alibaba Cloud and use without fine-tuning."
       ]
     },
     {
@@ -320,7 +649,8 @@
       "artifact_name": "Qwen3-8B (Ollama qwen3:8b)",
       "flagged_date": "2026-12-28",
       "notes": [
-        "D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration."
+        "D5+M affiliation (Alibaba Cloud, China); inference only, periodic check with the PI on collaboration.",
+        "2026-12-29: PI confirmed no collaboration with Alibaba Cloud and use without fine-tuning."
       ]
     }
   ],
@@ -328,6 +658,10 @@
     {
       "timestamp": "2026-12-28T12:00:00.000000",
       "action": "submission"
+    },
+    {
+      "timestamp": "2026-12-30T14:07:00.000000",
+      "action": "resubmission"
     }
   ]
 }
