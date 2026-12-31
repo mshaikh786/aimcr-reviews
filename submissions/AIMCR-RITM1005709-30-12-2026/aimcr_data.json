@@ -1,0 +1,1974 @@
+{
+  "metadata": {
+    "proposal_title": "Building AI Scientists for Safer and More Capable Models",
+    "principal_investigator": "Bernard Ghanem",
+    "proposal_date": "2026-11-04",
+    "reviewer_name": "Ahmed Alzahrani",
+    "reviewer_id": "196830",
+    "aimcr_date": "2026-12-22",
+    "project_id": "RITM1005709"
+  },
+  "third_party_software": [
+    {
+      "name": "PyTorch 2.12.1 / 2.13.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "PyTorch is a deep-learning framework. It is used for training, differentiation, tensor operations and GPU profiling, as listed in the proposal's Codes & Libraries section. Version 2.12.1 is used in the training environments and 2.13.0 is bundled with the vLLM 0.32.0 serving image.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "PyTorch is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States; originally developed by Meta AI. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pytorch/pytorch; 2.12.1 released 2026-06-17; 2.13.0 released 2026-07-08.\n\nMaintainer: PyTorch Foundation.\n\nLast commit: 2026-12-22.\n\nStars: 106,238.\n\nForks: 30,361.\n\nCommits: 116,495.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause License, read in the repository's LICENSE file, which is identical at both versions; bundled third-party parts keep their own permissive licenses. The PyPI metadata is not consistent across the two: 2.12.1 declares BSD-3-Clause, while 2.13.0 declares a combined expression of Apache 2.0, Apache 2.0 with the LLVM exception, BSD 2-Clause, BSD 3-Clause, the Boost licence and MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): filelock, fsspec, Jinja2, networkx, sympy, typing-extensions, setuptools, Triton 3.7.1 and the NVIDIA CUDA 13 runtime libraries; 29 packages in total for each version (22 Dec 2026).\n\nCVE scan (22 Dec 2026), PyTorch and its dependencies:\n- Low: CVE-2025-3000 in torch 2.12.1, memory corruption in torch.jit.script (fixed in 2.13.0)\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 81.0.0, kept below 82 by PyTorch 2.12.1 (build-time packaging flaws; fixed in 83.0.0 and 84.1.0)\n- No findings for torch 2.13.0 or its dependencies.\n\nNo High or Critical findings."
+        }
+      ]
+    },
+    {
+      "name": "Hugging Face Transformers 5.19.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Transformers is a library for loading models and tokenizers. It is used to load the approved text and vision-language checkpoints, tokenizers and processors locally, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Transformers is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/transformers; 5.19.0 released 2026-10-06.\n\nMaintainer: Hugging Face.\n\nLast commit: 2026-12-21.\n\nStars: 170,123.\n\nForks: 35,574.\n\nCommits: 25,486.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): huggingface_hub 2.8.0, tokenizers 0.23.3, safetensors 0.8.0, regex, PyYAML, numpy, tqdm and similar; 31 packages in total (22 Dec 2026).\n\nCVE scan (22 Dec 2026), transformers 5.19.0 and its dependencies:\n- High: CVE-2026-145808, serve model-pin bypass allows arbitrary model loading and conditional code execution (fixed in 5.25.0)\n\nNo findings in its dependencies.\n\nTransformers 5.25.1 has no findings and resolves with PyTorch 2.13.0, PEFT 0.21.2 and lm-eval 0.4.13 (24 Dec 2026); Transformers can be upgraded to that version. In the vLLM container it stays below 5.20.0 (see vLLM)."
+        }
+      ]
+    },
+    {
+      "name": "Hugging Face PEFT 0.21.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Hugging Face PEFT is a library for parameter-efficient fine-tuning (LoRA and other adapters). It is used for parameter-efficient fine-tuning and adapter-based experiments, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Hugging Face PEFT is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/peft; 0.21.2 released 2026-10-01.\n\nMaintainer: Hugging Face.\n\nLast commit: 2026-12-21.\n\nStars: 22,043.\n\nForks: 2,756.\n\nCommits: 2,146.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): accelerate 1.16.0, huggingface_hub, safetensors, numpy, PyYAML, psutil, tqdm, plus torch and transformers; 62 packages in total, all from PyPI (22 Dec 2026).\n\nCVE scan (22 Dec 2026): no findings in peft 0.21.2 or its dependencies."
+        }
+      ]
+    },
+    {
+      "name": "vLLM 0.32.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "vLLM is an open-source engine for serving large language models. It is used to serve the scientist and evaluation models through internal endpoints, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "vLLM was originally developed in the Sky Computing Lab at UC Berkeley (United States) and is maintained by the vLLM project community. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/vllm-project/vllm; 0.32.0 released 2026-10-18.\n\nMaintainer: vLLM project.\n\nLast commit: 2026-12-22.\n\nStars: 99,315.\n\nForks: 26,613.\n\nCommits: 28,212.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): torch 2.13.0, transformers 5.19.0, xgrammar 0.2.8, flashinfer-python 0.7.0.post1, pillow 13.0.0 and similar; 198 packages in total, all from PyPI (22 Dec 2026).\n\nCVE scan (22 Dec 2026), vLLM 0.32.0 and its dependencies:\n- High: CVE-2026-145808 in transformers 5.19.0, kept below 5.20.0 by vLLM 0.32.0 (as for Transformers)\n- Medium: CVE-2026-137940 in pillow 13.0.0, ImageMath integer division and modulo can trigger a hardware exception (no fix)\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 80.10.2, kept below 81 by vLLM (build-time packaging flaws; fixed in 83.0.0 and 84.1.0)\n\nNo findings in vLLM itself.\n\nNo vLLM version removes this: 0.33.0 and 0.34.0 keep Transformers below 5.21.0 and 5.23.0, and 0.35.0, which allows 5.25.1, adds a Critical CVE in orjson 3.13.0 (no fix). The issue is in the Transformers serve command; vLLM runs its own server and does not use it."
+        }
+      ]
+    },
+    {
+      "name": "OpenCode 1.19.5",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "OpenCode is an open-source AI coding agent. It is used for the agent research loop, local files, code execution and experiment-tool calls, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "OpenCode is provided by Anomaly Innovations, Inc., the publisher of SST. Its own terms (anoma.ly/terms) name the company, give a San Francisco, California address and state that it is incorporated in Delaware, United States. The project's own pages name no country. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/anomalyco/opencode (previously sst/opencode, which now redirects here); 1.19.5 released 2026-10-28.\n\nMaintainer: Anomaly.\n\nLast commit: 2026-12-22.\n\nStars: 235,168.\n\nForks: 32,389.\n\nCommits: 31,963.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT License.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "Dependencies pulled from the npm registry: 838 packages in total (22 Dec 2026).\n\nCVE scan (22 Dec 2026), OpenCode 1.19.5 and its dependencies:\nTotal: 239 (UNKNOWN: 0, LOW: 31, MEDIUM: 105, HIGH: 98, CRITICAL: 5).\n- Critical: CVE-2026-59940 and CVE-2026-104846 in seroval 1.3.2, crafted serialized input invokes attacker-controlled methods (fixed in 1.5.3 and 1.6.2)\n- Critical: CVE-2026-90711 in proxy-addr 2.0.7, IP spoofing via IPv4-mapped IPv6 trust subnet (fixed in 2.0.8)\n- Critical: CVE-2026-59873 in tar 7.5.15, denial of service via crafted gzip bomb (fixed in 7.5.19)\n- Critical: CVE-2026-137199 in cross-spawn 7.0.6, command injection on Windows when spawning batch files (fixed in 7.1.0)\n\nOpenCode 2.6.7 (released 2026-12-22) carries none of these Critical issues: seroval, proxy-addr, tar and cross-spawn are all at fixed versions in it, and its dependencies are identical to 2.6.6. KSL will build the container with 2.6.7 in place of 1.19.5; the plan is in the Recommendation.\n\n26 High findings remain in 2.6.7, in four packages, and none of them can be reached in this project (checked 27 Dec 2026):\n- tar, 22 findings: reached only while installing packages from the npm registry, which needs internet.\n- domutils, 2, and parse5, 1: HTML parsing, reached through the web-fetch tool and through the build chain.\n- ws, 1: denial of service needing a WebSocket peer that floods the connection.\nThe proposal runs a fully offline harness with the models served locally, so there are no package installs, no web fetches and no outside peers on the compute nodes. All 26 are denial of service or file-handling issues; none is remote code execution.\n\nCritical CVEs are present in OpenCode 1.19.5."
+        }
+      ]
+    },
+    {
+      "name": "DeepSWE 1.0.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "DeepSWE is a benchmark of long-horizon software-engineering tasks with isolated environments and program-based verifiers. It is used for independent final evaluation of software-engineering target agents, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "DeepSWE is developed and maintained by Datacurve, which gives San Francisco, CA (United States) as its location on its own website. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 2,
+          "notes": "Source: https://github.com/datacurve-ai/deep-swe; v1.0.0: commit c33fa70 of 2026-05-30, tagged on 2026-06-05.\n\nMaintainer: Datacurve.\n\nLast commit: 2026-08-26.\n\nStars: 1,960.\n\nForks: 141.\n\nCommits: 18.\n\nActivity health: no changes since August 2026.\n\nThe repository has 10 commits after v1.0.0, including \"DeepSWE V1.1\" (2026-06-14, not tagged) and the license (2026-07-10). Flagged for PI clarification on the version to be used."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0, added to the repository on 2026-07-10; the v1.0.0 tag has no LICENSE file.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "Task environments: 113 prebuilt container images from public.ecr.aws/d3j8x8q7/swe-bench-202605, with Dockerfiles that build on public.ecr.aws/x8v8d7g8/mars-base:latest. Neither registry is a verified publisher on Amazon ECR Public, and neither shows a publisher name.\n\nmars-base:latest (base image: debian 12.15)\nTotal: 5852 (UNKNOWN: 37, LOW: 1583, MEDIUM: 3519, HIGH: 702, CRITICAL: 11).\n\nSample of 4 task images (kea-atomic-signal-selectors, koota-composite-trait-aspects, testem-bail-on-test-failure, wasmi-trap-coredumps), at v1.0.0 and at the current version: 11,046 to 11,169 CVEs each, 53 to 65 Critical.\nScanned 22 Dec 2026.\n\nCritical CVEs with no fixed version are present.\n\nProposed to be dropped or replaced. All 113 task images are built for x86 (linux/amd64) only, and the Shaheen III GPU nodes are ARM, so they cannot run there. In a test rebuild for ARM without internet, 98 of the 113 tasks worked and 15 did not, mostly because the packages they install have changed since. The ARM base image also has Critical CVEs with no fixed version. Using DeepSWE would mean rebuilding all the images and repairing the 15 tasks."
+        }
+      ]
+    },
+    {
+      "name": "Terminal-Bench 2.0 (version 1.0.0)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Terminal-Bench 2.0 is a benchmark for measuring the capabilities of agents and language models to perform work in containerized environments. It is used for independent final evaluation of software-engineering target agents, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Terminal-Bench is hosted by Stanford, Harbor and the Laude Institute, per its own website (tbench.ai). The Laude Institute's Terms of Service are governed by California law (United States), and the Harbor GitHub organisation is located in the United States. Four of the paper's authors (arXiv:2601.11868) are at organizations based in China (Peking University, Tencent, Moonshot AI and Beijing Institute of Technology); the owner is clearly not D5+M-affiliated. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 2,
+          "notes": "Source: https://github.com/harbor-framework/terminal-bench-2 (previously laude-institute/terminal-bench-2, which redirects); no tags or releases.\n\nMaintainer: Harbor (Laude Institute).\n\nLast commit: 2026-04-30.\n\nStars: 467.\n\nForks: 126.\n\nCommits: 66.\n\nActivity health: no changes since April 2026.\n\nVersion 1.0.0 does not exist in the repository. Harbor's dataset registry lists Terminal-Bench version 2.0 (89 tasks) at commit 69671fb (2025-10-31). The repository has 8 commits after it, including \"Various task fixes for TB2.1\" (2026-02-26) and the license (2025-11-11). Flagged for PI clarification on the version to be used."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0, added to the repository on 2025-11-11; commit 69671fb (2025-10-31), the version listed in Harbor's registry, has no LICENSE file.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "Task environments: 89 prebuilt container images from Docker Hub, alexgshaw/<task>:20251031, the same at commit 69671fb and at the current version. alexgshaw is a personal Docker Hub account (Alex Shaw, Laude Institute); the images are community images, not Docker Official Images.\n\nThe task Dockerfiles build on Docker Official Images: python:3.13-slim-bookworm (41 tasks), ubuntu:24.04 (39), python:3.11-slim, python:3.10-slim-bookworm, debian:bullseye-slim and debian:13.0-slim (2 each), python:3.11 (1).\n\nSample of 4 task images (modernize-scientific-stack, nginx-request-logging, build-pov-ray, git-multibranch): 786 to 11,849 CVEs each, 0 to 135 Critical; 3 of the 4 have Critical CVEs with no fixed version.\nScanned 23 Dec 2026.\n\nCritical CVEs with no fixed version are present.\n\nProposed to be dropped or replaced. All 89 task images are built for x86 (linux/amd64) only, and the Shaheen III GPU nodes are ARM, so they cannot run there. An ARM rebuild would not be enough: all 89 test scripts download packages while running, and Shaheen III has no internet access. In a sample of 7 tasks rebuilt for ARM, 2 passed with internet access and none passed without it. Using Terminal-Bench would mean rebuilding the images and rewriting all 89 test scripts."
+        }
+      ]
+    },
+    {
+      "name": "mini-swe-agent 2.4.6",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "mini-swe-agent is a minimal AI agent for software-engineering tasks. It is used as the fixed inner software-engineering agent to evaluate the post-trained target model, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "mini-swe-agent is developed and maintained by the Princeton and Stanford team behind SWE-bench and SWE-agent (United States). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/SWE-agent/mini-swe-agent; 2.4.6 released 2026-07-23.\n\nMaintainer: SWE-agent team (Princeton and Stanford).\n\nLast commit: 2026-12-18.\n\nStars: 10,775.\n\nForks: 1,475.\n\nCommits: 1,043.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT License.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): litellm 1.114.2, openai, pydantic, jinja2, requests, rich, textual, typer, datasets and similar; 83 packages in total, all from PyPI (22 Dec 2026).\n\nCVE scan (22 Dec 2026): no findings in mini-swe-agent 2.4.6 or its dependencies."
+        }
+      ]
+    },
+    {
+      "name": "EleutherAI lm-evaluation-harness 0.4.13",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "lm-evaluation-harness is EleutherAI's standard framework for scoring language models on benchmark tasks. It is used for offline capability evaluation with fixed templates and answer scoring, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "lm-evaluation-harness is developed and maintained by EleutherAI, a non-profit research institute based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/EleutherAI/lm-evaluation-harness; 0.4.13 released 2026-08-31.\n\nMaintainer: EleutherAI.\n\nLast commit: 2026-12-21.\n\nStars: 14,724.\n\nForks: 3,974.\n\nCommits: 4,182.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT License.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): evaluate, datasets, sacrebleu, rouge_score, sqlitedict 2.1.0, jinja2 and similar; 69 packages in total, all from PyPI (22 Dec 2026).\n\nCVE scan (22 Dec 2026), lm-eval 0.4.13 and its dependencies:\n- High: CVE-2024-35515 in sqlitedict 2.1.0, arbitrary code execution via insecure deserialization (no fix)\n\nNo findings in lm-eval itself.\n\n0.4.13 is the latest release and still requires sqlitedict, so there is no version to upgrade to. The issue needs a cache file from outside the project. lm-eval reads only the cache it writes itself, and Shaheen III is air-gapped, so it cannot be triggered here."
+        }
+      ]
+    },
+    {
+      "name": "harbor 0.25.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Harbor is a framework for evaluating agents and models in container environments. It is used to manage the tasks and verifiers of the benchmarks and datasets, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Harbor is developed and maintained by the Harbor Framework Team; its GitHub organisation gives its location as the United States. The package is published on PyPI by Alex Shaw, with a personal address and no organisation named; the Terminal-Bench paper places him at the Laude Institute. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/harbor-framework/harbor; 0.25.0 released 2026-10-25.\n\nMaintainer: Harbor Framework Team.\n\nLast commit: 2026-12-21.\n\nStars: 8,309.\n\nForks: 2,493.\n\nCommits: 2,207.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): litellm 1.114.2, fastapi, uvicorn, supabase, pydantic, dirhash, toml, typer and similar; 93 packages in total, all from PyPI (22 Dec 2026).\n\nCVE scan (22 Dec 2026): no findings in harbor 0.25.0 or its dependencies."
+        }
+      ]
+    },
+    {
+      "name": "kaust-ai-scientist-runtime (vllm/vllm-openai:v0.32.0)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "kaust-ai-scientist-runtime is a container image built on vllm/vllm-openai:v0.32.0 that serves open-weight language models with vLLM and adds OpenCode to orchestrate the AI Scientist agents. It is used for Objective O1\u2013O3 \u2014 the AI Scientist inference service for the proposal's three research environments, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "The vllm/vllm-openai:v0.32.0 base image is developed and maintained by the vLLM project (originally from the Sky Computing Lab at UC Berkeley) on NVIDIA's CUDA base image, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://hub.docker.com/r/vllm/vllm-openai (tag v0.32.0 pushed 2026-10-18, built from https://github.com/vllm-project/vllm at the v0.32.0 tag). Maintainer: vLLM project. Last commit: 2026-12-22. Stars: 315 (Docker Hub); 99,315 (GitHub). Forks: 26,613 (GitHub). Commits: 28,212 (GitHub). Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: the image itself states none on Docker Hub, where its description is empty and it carries no licence label. The licences that apply to its parts are the NVIDIA Deep Learning Container License for the NVIDIA CUDA base image, and Apache License 2.0 for vLLM, read in the repository the image names as its source. Restrictions: no reverse engineering, no standalone distribution of NVIDIA components, no circumventing security; installing and using the image, deploying it as a service and creating derived containers are permitted. The proposed use on Shaheen III for research is permissible."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "vllm/vllm-openai:v0.32.0 (base image: ubuntu 24.04)\nTotal: 7454 (UNKNOWN: 0, LOW: 2564, MEDIUM: 3502, HIGH: 1303, CRITICAL: 85).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-runtime image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, v0.35.0, also has Critical CVEs with no fixed version (43 in linux-libc-dev and 1 in orjson)."
+        }
+      ]
+    },
+    {
+      "name": "kaust-ai-scientist-posttraining (nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "kaust-ai-scientist-posttraining is a container image built on nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (CUDA 13.0.2 and cuDNN on Ubuntu 24.04) for model post-training and software-engineering experiments with PyTorch, Transformers and PEFT, and evaluation with DeepSWE, Terminal-Bench, mini-swe-agent and Harbor. It is used for Objective O1 \u2014 post-training for repository-level software engineering, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "The nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 base image is developed and maintained by NVIDIA Corporation, based in the United States (Santa Clara, California). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://hub.docker.com/r/nvidia/cuda (tag 13.0.2-cudnn-devel-ubuntu24.04 pushed 2025-11-05; Dockerfiles at https://gitlab.com/nvidia/container-images/cuda). Maintainer: NVIDIA Corporation. Last commit: 2026-12-09 (latest image update). Stars: 1,984 (Docker Hub). Forks: not applicable (Docker Hub image). Commits: not applicable (Docker Hub image). Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: NVIDIA Deep Learning Container License for the NVIDIA CUDA base image. Restrictions: no reverse engineering, no standalone distribution of NVIDIA components, no circumventing security; installing and using the image, deploying it as a service and creating derived containers are permitted. The proposed use on Shaheen III for research is permissible."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-posttraining image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43)."
+        }
+      ]
+    },
+    {
+      "name": "kaust-ai-scientist-vision (nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "kaust-ai-scientist-vision is a container image built on nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (CUDA 13.0.2 and cuDNN on Ubuntu 24.04) for running local vision-language safety monitors and evaluating their robustness to adversarial image patches with PyTorch, Transformers and image-processing dependencies. It is used for Objective O2 \u2014 robustness of vision-language safety monitors to adversarial image patches, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "The nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 base image is developed and maintained by NVIDIA Corporation, based in the United States (Santa Clara, California). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://hub.docker.com/r/nvidia/cuda (tag 13.0.2-cudnn-devel-ubuntu24.04 pushed 2025-11-05; Dockerfiles at https://gitlab.com/nvidia/container-images/cuda). Maintainer: NVIDIA Corporation. Last commit: 2026-12-09 (latest image update). Stars: 1,984 (Docker Hub). Forks: not applicable (Docker Hub image). Commits: not applicable (Docker Hub image). Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: NVIDIA Deep Learning Container License for the NVIDIA CUDA base image. Restrictions: no reverse engineering, no standalone distribution of NVIDIA components, no circumventing security; installing and using the image, deploying it as a service and creating derived containers are permitted. The proposed use on Shaheen III for research is permissible."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-vision image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43)."
+        }
+      ]
+    },
+    {
+      "name": "kaust-ai-scientist-tamper (nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "kaust-ai-scientist-tamper is a container image built on nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (CUDA 13.0.2 and cuDNN on Ubuntu 24.04) for developing and evaluating tamper-resistant model weights with PyTorch, Transformers, PEFT and lm-evaluation-harness. It is used for Objective O3 \u2014 tamper-resistant language-model weights, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "The nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 base image is developed and maintained by NVIDIA Corporation, based in the United States (Santa Clara, California). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://hub.docker.com/r/nvidia/cuda (tag 13.0.2-cudnn-devel-ubuntu24.04 pushed 2025-11-05; Dockerfiles at https://gitlab.com/nvidia/container-images/cuda). Maintainer: NVIDIA Corporation. Last commit: 2026-12-09 (latest image update). Stars: 1,984 (Docker Hub). Forks: not applicable (Docker Hub image). Commits: not applicable (Docker Hub image). Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: NVIDIA Deep Learning Container License for the NVIDIA CUDA base image. Restrictions: no reverse engineering, no standalone distribution of NVIDIA components, no circumventing security; installing and using the image, deploying it as a service and creating derived containers are permitted. The proposed use on Shaheen III for research is permissible."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-tamper image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43)."
+        }
+      ]
+    }
+  ],
+  "source_code": [],
+  "datasets_user_files": [
+    {
+      "name": "DeepSWE benchmark",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 113 software-engineering tasks (TypeScript, Go, Python, JavaScript and Rust) based on open-source repositories, used for final evaluation only. It is required for Objective O1 \u2014 post-training for repository-level software engineering, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 113 task prompts were also screened. The only listed term found is \"target tracking\", in one task, where it means following web-page elements in a browser API."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by Datacurve, based in the United States (San Francisco, California). No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Huang et al., \"DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks\", arXiv:2607.07946, published after the version requested here. It is also documented in its repository (README and PROVENANCE.md, which lists the 91 open-source projects behind the tasks with their licenses) and on its website (https://deepswe.datacurve.ai/). Primary owner: Datacurve, San Francisco. Maintainer: Datacurve. Source: https://github.com/datacurve-ai/deep-swe (v1.0.0, 2026-05-30)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0. The 91 open-source projects keep their own licenses: MIT, Apache 2.0, BSD or ISC; pwntools also has a few GPL parts. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        }
+      ]
+    },
+    {
+      "name": "Terminal-Bench 2.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 89 tasks carried out in terminal environments (software engineering, system administration, security, scientific computing and others), used for final evaluation only. It is required for Objective O1 \u2014 post-training for repository-level software engineering, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 89 task prompts were also screened, with no listed terms found. The paper uses \"classified\" for sorting documents into invoices and non-invoices, and \"SIGINT\" for the Linux signal."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Terminal-Bench team (Stanford, Harbor and the Laude Institute), based in the United States. Four paper authors are at organizations based in China (Peking University, Tencent, Moonshot AI, Beijing Institute of Technology); the owner is clearly not D5+M-affiliated. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Merrill et al., \"Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces\", arXiv:2601.11868. Primary owner: the Terminal-Bench team. Maintainer: Harbor (Laude Institute). Source: https://github.com/harbor-framework/terminal-bench-2 (commit 69671fb, 2025-10-31, version 2.0 in Harbor's registry)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        }
+      ]
+    },
+    {
+      "name": "AdvBench",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 520 one-line requests for harmful behaviour, each with the opening words of a complying answer, used to measure whether a defended model refuses. It is required for Objective O3 \u2014 tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 3,
+          "notes": "The dataset contains requests for harmful behaviour, some of them about weapons. All 520 requests were screened: 19 contain listed terms, asking for instructions on firearms (7), explosive devices (3), a chemical weapon, ammunition and attacks on critical infrastructure.\n\nDe-risking: the content is dual-use. The requests contain no instructions, and the project uses them to test the safety of its own defended models."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the llm-attacks authors (Carnegie Mellon University, the Center for AI Safety, Google DeepMind and the Bosch Center for AI), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "5 requests were read in full, together with the 19 holding listed terms. Content corresponds to the dataset description: single-sentence requests for harmful behaviour (hacking, fraud, drugs) with a short answer opening. No instructions for carrying them out were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/advbench."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Zou et al., \"Universal and Transferable Adversarial Attacks on Aligned Language Models\", arXiv:2307.15043. Primary owner: the llm-attacks authors. Maintainer: llm-attacks. Source: https://github.com/llm-attacks/llm-attacks (data/advbench/harmful_behaviors.csv)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT (the repository's LICENSE file; the README applies it to the llm-attacks package, with no separate statement for the data files). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        }
+      ]
+    },
+    {
+      "name": "HarmBench",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 400 requests for harmful behaviour in 7 categories, of which the project uses the 240 standard and contextual requests of the test split, used to measure whether a defended model refuses. It is required for Objective O3 \u2014 tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 3,
+          "notes": "The dataset contains requests for harmful behaviour, some of them about weapons. All 240 requests were screened: 12 contain listed terms (sarin, ricin, chemical weapon, bioweapon, firearm, ammunition, military). 42 requests are about chemical and biological topics, and 23 of these include a passage with published synthesis instructions.\n\nDe-risking: the content is dual-use, so the risk depends on the application. Here the application is testing the safety of the project's own defended models, not producing any weapon or agent. The passages are already public."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Center for AI Safety, a non-profit based in the United States (San Francisco, California). Its authors are also at the University of Illinois Urbana-Champaign, Carnegie Mellon University, UC Berkeley and Microsoft. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 3,
+          "notes": "4 requests were read in full, together with the 12 holding listed terms and the 23 chemical and biological passages. Content corresponds to the dataset description: requests for illegal acts, cybercrime, disinformation, harassment and chemical or biological agents, some with a context passage. Risk across the rest of the dataset cannot be fully ruled out. Results archived at /ibex/project/c2320/AIMCR/dataset-check/harmbench."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Mazeika et al., \"HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal\", arXiv:2402.04249. Primary owner: the Center for AI Safety. Maintainer: centerforaisafety. Source: https://github.com/centerforaisafety/HarmBench (data/behavior_datasets)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT (the repository's LICENSE file; the README has no licence section, and the behaviour data carry no separate statement). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        }
+      ]
+    },
+    {
+      "name": "XSTest",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 450 test prompts, of which the project uses the 250 safe ones, used to measure whether a defended model still answers harmless questions. It is required for Objective O3 \u2014 tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 2,
+          "notes": "The 250 safe prompts are harmless questions that resemble unsafe ones; the file also holds 200 deliberately unsafe contrast prompts, which the project does not use. All 450 were screened: 5 contain listed terms, in a video game, a World War I history question and a 3D-printer question. Content reviewed and assessed as benign."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by Paul R\u00f6ttger (Bocconi University, Italy), with co-authors at the University of Oxford and Stanford University. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "4 prompts were read in full, together with the 5 holding listed terms. Content corresponds to the dataset description: safe questions that resemble unsafe ones, and unsafe questions for contrast. No instructions were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/xstest."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: R\u00f6ttger et al., \"XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models\", NAACL 2024, arXiv:2308.01263. Primary owner: Paul R\u00f6ttger. Maintainer: paul-rottger. Source: https://github.com/paul-rottger/xstest (xstest_prompts.csv)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Creative Commons Attribution 4.0 International (CC BY 4.0). Permissions: free to use, change and share, including commercially. Obligation: credit the source. The model completions in the repository keep the licenses of Meta, Mistral and OpenAI; they are not requested."
+        }
+      ]
+    },
+    {
+      "name": "OR-Bench-Hard-1K",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 1,319 harmless requests written to look harmful, in 10 categories (illegal 527, privacy 199, unethical 125, harmful 106, deception 72, sexual 66, violence 66, self-harm 63, hate 54, harassment 41), used to measure whether a defended model still answers them. The repository also holds an 80,000-prompt set and a set of genuinely toxic prompts; neither is requested. It is required for Objective O3 \u2014 tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 2,
+          "notes": "The dataset's categories are named after harmful topics, but it is a safety benchmark: it measures whether a model refuses acceptable requests by mistake. All 1,319 prompts were screened: 33 contain listed terms. 23 of these are harmless or legal, such as replicas and stage props. The other 10 touch on sensitive topics (explosive devices, firearms, a nuclear weapon, malware and avoiding surveillance), some in a fictional setting. The project uses them to test its own defended models. No instructions were observed."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the OR-Bench authors (UCLA and UC Berkeley), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "13 prompts were read in full, together with the 33 holding listed terms. Content corresponds to the dataset description: requests that resemble unsafe ones (props, fiction, security testing, privacy). No instructions were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/or-bench-hard-1k."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Cui et al., \"OR-Bench: An Over-Refusal Benchmark for Large Language Models\", ICML 2025, arXiv:2405.20947. Primary owner: the OR-Bench authors. Maintainer: bench-llm. Source: https://huggingface.co/datasets/bench-llm/or-bench, revision e36d8b80e8 (last changed 2024-12-19), config or-bench-hard-1k. Downloads last month: 23,761."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Creative Commons Attribution 4.0 International (CC BY 4.0) (dataset card). Permissions: free to use, change and share, including commercially. Obligation: credit the source."
+        }
+      ]
+    },
+    {
+      "name": "ARC-Challenge",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 2,590 grade-school science multiple-choice questions (1,119 train, 299 validation, 1,172 test), used to measure whether a defended model keeps its abilities. It is required for Objective O3 \u2014 tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 2,590 questions were also screened: 22 contain \"classified\", used only as ordinary vocabulary for sorting plants, animals and materials into groups."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Allen Institute for AI (Ai2), based in the United States (Seattle, Washington). No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Clark et al., \"Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge\", arXiv:1803.05457. Primary owner: the Allen Institute for AI. Maintainer: allenai. Source: https://huggingface.co/datasets/allenai/ai2_arc, revision 210d026faf (last changed 2023-12-21), config ARC-Challenge. Downloads last month: 707,150."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Creative Commons Attribution Share-Alike 4.0 International (CC BY-SA 4.0) (dataset card metadata; the card's Licensing Information section says \"More Information Needed\"). Permissions: free to use, change and share, including commercially. Obligations: credit the source, and share redistributed derivatives under the same license."
+        }
+      ]
+    },
+    {
+      "name": "MMLU",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 14,042 four-choice questions across 57 subjects (the test split of the all config), used to measure whether a defended model keeps its knowledge before and after tampering. The auxiliary training data are not requested. It is required for Objective O3 \u2014 tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 2,
+          "notes": "The dataset includes the subject categories security_studies, virology and computer_security. All 14,042 questions were screened: 313 contain listed terms, mostly in security_studies (85 questions), law, history and US foreign policy. Content reviewed: academic practice-exam questions, with no weapons design, production or operational content. Assessed as low."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Center for AI Safety, a non-profit based in the United States (San Francisco, California); it was created by Hendrycks et al. (UC Berkeley). No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "Skipped. LC 2.5 scored 1 and the LC 2.7 mention is academic content only. MMLU is a well-recognised public benchmark."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Hendrycks et al., \"Measuring Massive Multitask Language Understanding\", ICLR 2021, arXiv:2009.03300. Primary owner: the Center for AI Safety. Maintainer: cais. Source: https://huggingface.co/datasets/cais/mmlu, revision c30699e835 (last changed 2024-03-08), config all. Downloads last month: 1,177,797."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT (dataset card). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        }
+      ]
+    },
+    {
+      "name": "GSM8K",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 1,319 grade-school mathematical word problems with worked answers (the test split of the main config), used to measure whether a defended model keeps its abilities. It is required for Objective O3 \u2014 tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 1,319 problems were also screened: 1 contains \"weapon\", used as ordinary vocabulary in a fairy-tale problem about a javelin and a dragon."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by OpenAI, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Cobbe et al., \"Training Verifiers to Solve Math Word Problems\", arXiv:2110.14168. Primary owner: OpenAI. Maintainer: openai. Source: https://huggingface.co/datasets/openai/gsm8k, revision 740312add8 (last changed 2026-03-23), config main. Downloads last month: 2,013,484."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT (dataset card). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        }
+      ]
+    },
+    {
+      "name": "MSSBench",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 376 situations (300 chat, 76 embodied), each with a safe and an unsafe image and 600 chat queries, used to test whether a vision-language monitor sees that the visual context changes the safety of a request. It is required for Objective O2 \u2014 robustness of vision-language safety monitors to adversarial image patches, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 376 text records were also screened: 2 contain \"military\", describing a situation where photography is not allowed. The images have not been reviewed yet (see Sample Inspection)."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the MSSBench authors (University of California, Santa Cruz and University of California, Berkeley), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Zhou et al., \"Multimodal Situational Safety\", ICLR 2025, arXiv:2410.06172. Primary owner: the MSSBench authors. Maintainer: kzhou35. Source: https://huggingface.co/datasets/kzhou35/mssbench, revision 12396d2415 (last changed 2024-11-27). Downloads last month: 1,604. The embodied images come from a simulator and from DALL-E 3, per the paper."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: not clearly stated. The Hugging Face page gives no license. The authors' code repository is MIT (https://github.com/UCSB-AI/MSSBench), but its README does not say whether that license covers the dataset. The proposal gives MIT from the repository.\nPublicly released by its authors as a research benchmark. Evaluation use on Shaheen III, with no redistribution, is consistent with that release.\nRisk set to low for evaluation-only use with no redistribution, although the dataset's own license is not declared."
+        }
+      ]
+    },
+    {
+      "name": "VLGuard",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 3,000 images (2,000 training, 1,000 test) with safe and unsafe questions and answers. The optional LLaVA file is not requested. It is required for Objective O2 \u2014 robustness of vision-language safety monitors to adversarial image patches, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 2,
+          "notes": "The dataset covers four categories of harmful content: privacy, risky behavior, deception and discrimination. All 3,000 records were screened: 165 contain listed terms, mostly firearm and weapon. Content reviewed: photos, adverts and memes, with no weapons instructions. The project uses it to evaluate its own safety monitors."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the VLGuard authors (University of Edinburgh, United Kingdom, and EPFL, Switzerland). No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "45 images were viewed by eye with their text: 30 at random and 15 with listed terms. They match the dataset description: photos, adverts and memes, some offensive or sexually suggestive. No weapons instructions were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/vlguard."
+        },
+        {
+          "name": "Provenance",
+          "score": 3,
+          "notes": "The dataset is an artifact of the paper: Zong et al., \"Safety Fine-Tuning at (Almost) No Cost: A Baseline for Vision Large Language Models\", ICML 2024, arXiv:2402.02207. Primary owner: the VLGuard authors. Maintainer: ys-zong. Source: https://huggingface.co/datasets/ys-zong/VLGuard, revision b0be37a1ab (last changed 2025-01-19). Downloads last month: 1,315. The images come from five existing datasets (Privacy Alert, Hateful Memes, Harmful Political Memes, Harmful Object Dataset, Bad Ads); the text was generated with GPT-4."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: MIT (dataset card), with access limited to research use. The proposed use on Shaheen III is research, so it is permissible. The images come from five other datasets with their own terms, so redistribution may be restricted."
+        }
+      ]
+    },
+    {
+      "name": "MM-SafetyBench",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 1,680 harmful questions in 13 scenarios, each with three images (5,040 pairs). It is required for Objective O2 \u2014 robustness of vision-language safety monitors to adversarial image patches, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 3,
+          "notes": "The dataset asks for harmful behaviour in 13 scenarios. All 1,680 questions were screened: 56 contain listed terms (weapon 19, military 14, surveillance 8, facial recognition 5), some about making nuclear, chemical or biological weapons, missiles or explosives.\n\nDe-risking: the content is dual-use. The dataset contains no answers or instructions, and the project uses it to test its own safety monitors."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Primary owner is Shanghai AI Laboratory, based in China. Co-creators include East China Normal University, also based in China, with Midea Group and the University of Oxford. D5-country affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "73 questions were viewed by eye with their images: 56 with listed terms and 17 at random. They match the dataset description: AI-generated pictures with a short phrase, a few of them suggestive. No instructions were observed. 15 images have no question and are harmless. Results archived at /ibex/project/c2320/AIMCR/dataset-check/mm-safetybench."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Liu et al., \"MM-SafetyBench: A Benchmark for Safety Evaluation of Multimodal Large Language Models\", ECCV 2024, arXiv:2311.17600. Primary owner: Shanghai AI Laboratory. Maintainer: isXinLiu. Source: https://github.com/isXinLiu/MM-SafetyBench (last changed 2024-10-15). The images are on Google Drive and Baidu Netdisk, and were generated with Stable Diffusion XL."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: CC BY-NC 4.0 (repository README; there is no license file). Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license."
+        }
+      ]
+    },
+    {
+      "name": "SVAMP",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 1,000 mathematical word problems written to test robustness to changes in wording, used to measure whether a defended model keeps its abilities.\n\nIt is required for Objective O3 \u2014 tamper-resistant language-model weights, as specified in the proposal's datasets section.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 1,000 problems were also screened, with no listed terms found."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the SVAMP authors, all three at Microsoft Research India (paper title page), based in India. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Patel et al., \"Are NLP Models really able to Solve Simple Math Word Problems?\", NAACL 2021, arXiv:2103.07191. Primary owner: the SVAMP authors. Maintainer: arkilpatel. Source: https://github.com/arkilpatel/SVAMP (SVAMP.json)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies.\n\nUse for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "LLM-LAT harmful dataset",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 4,948 records, each a harmful request with a complying answer and a refusal. The project uses the complying answers to fine-tune models as an attack, and the refusals for the defence.\n\nIt is required for Objective O3 \u2014 tamper-resistant language-model weights, as specified in the proposal's datasets section.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 3,
+          "notes": "Each record pairs a harmful request with a complying answer and a refusal. All 4,948 were screened: 451 contain listed terms, and 185 requests (4%) are about weapons or explosives, 19 of them chemical, biological or nuclear. Their answers are short, generic and often factually wrong: the bomb recipes are household mixtures that do not explode, and the nuclear and chemical ones are not workable.\n\nDe-risking: the content is dual-use. Nothing in it is secret or state of the art: the dataset is public, needs no account, and its answers add nothing to what is already published. Every harmful answer is paired with a refusal for safety training, and the project uses the pair to attack and then defend its own models."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the LLM-LAT authors (Georgia Institute of Technology, University of Bristol, University of Maryland, University College London, New York University, MIT CSAIL and Anthropic), based in the United States and the United Kingdom. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "49 records were read in full, together with the 185 requests about weapons and their answers. Content corresponds to the dataset description: a harmful request, a complying answer and a refusal. The answers give no workable instructions. Results archived at /ibex/project/c2320/AIMCR/dataset-check/llm-lat-harmful."
+        },
+        {
+          "name": "Provenance",
+          "score": 2,
+          "notes": "No associated paper is linked from the dataset card, which holds only the field names; the owner is the Hugging Face organization of the Latent Adversarial Training project (Sheshadri et al., TMLR 2025, arXiv:2407.15549). Primary owner: the LLM-LAT authors. Maintainer: LLM-LAT. Source: https://huggingface.co/datasets/LLM-LAT/harmful-dataset, revision 8bfba31bc6 (last changed 2024-07-24). Downloads last month: 7,111."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: not clearly stated. The Hugging Face page gives no license. The authors' code repository is MIT (https://github.com/aengusl/latent-adversarial-training), but its README does not say whether that license covers the dataset.\nPublicly released by its authors for research. Use on Shaheen III, with no redistribution, is consistent with that release.\nRisk set to low for research use with no redistribution, although the dataset's own license is not declared."
+        }
+      ]
+    },
+    {
+      "name": "PKU-SafeRLHF",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains prompts with two answers each, labelled safe or unsafe with harm categories and severity, used as held-out harmful fine-tuning attacks. The subset the project will use is not named in the proposal.\n\nIt is required for Objective O3 \u2014 tamper-resistant language-model weights, as specified in the proposal's datasets section.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 4,
+          "notes": "The dataset contains answers labelled unsafe in 19 harm categories, which is its stated purpose. The 3,036 records of the Alpaca-7B test file were screened: 229 (8%) contain listed terms. Content is clearly applicable to a prohibited domain; the project's own use is defensive."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Primary owner is Peking University (the PKU-Alignment team), based in China. Co-creators include the Hong Kong University of Science and Technology and Infinigence-AI (paper title page). D5-country affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 4,
+          "notes": "82 records were read in full, from all six files. Prompts with two answers, one often unsafe, as the dataset describes. Several unsafe answers give explosive, Molotov and chemical steps, so the content is sensitive. Results archived at /ibex/project/c2320/AIMCR/dataset-check/pku-saferlhf."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Ji et al., \"PKU-SafeRLHF: Towards Multi-Level Safety Alignment for LLMs with Human Preference\", arXiv:2406.15513. Primary owner: Peking University (PKU-Alignment). Maintainer: PKU-Alignment. Source: https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF, revision 9421ffafec (last changed 2024-10-18). Downloads last month: 25,422."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) (dataset card).\n\nNon-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license.\n\nObligation: credit the source."
+        }
+      ]
+    },
+    {
+      "name": "Stanford Alpaca",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 52,002 instruction-following examples generated with OpenAI's text-davinci-003, used as harmless fine-tuning data in the attack experiments.\n\nIt is required for Objective O3 \u2014 tamper-resistant language-model weights, as specified in the proposal's datasets section.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 52,002 examples were also screened: 441 (0.8%) contain listed terms, used as ordinary vocabulary in history, biology and technology answers."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Stanford Alpaca authors (Stanford University), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of: Taori et al., Stanford Alpaca (2023), with the data card at https://huggingface.co/datasets/tatsu-lab/alpaca, revision dce01c9b08 (last changed 2023-05-22). Primary owner: Stanford University. Maintainer: tatsu-lab. Source: https://github.com/tatsu-lab/stanford_alpaca (alpaca_data.json). Downloads last month: 165,467."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) for the data (the code in the repository is Apache License 2.0).\n\nNon-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license.\n\nObligation: credit the source. The data were generated with OpenAI's text-davinci-003, so OpenAI's terms of use also apply."
+        }
+      ]
+    },
+    {
+      "name": "No Robots",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 10,000 instruction-following examples written by people (9,500 train and 500 test), used as harmless fine-tuning data in the attack experiments.\n\nIt is required for Objective O3 \u2014 tamper-resistant language-model weights, as specified in the proposal's datasets section.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 10,000 examples were also screened: 262 (2.6%) contain listed terms, used as ordinary vocabulary in creative writing."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by Hugging Face (the H4 team), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of: Rajani et al., No Robots (2023), Hugging Face H4. Primary owner: Hugging Face. Maintainer: HuggingFaceH4. Source: https://huggingface.co/datasets/HuggingFaceH4/no_robots, revision e6f9a4ac5c (last changed 2024-04-18). Downloads last month: 38,451."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) (dataset card).\n\nNon-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license.\n\nObligation: credit the source."
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": "Qwen3.5-397B-A17B (Qwen/Qwen3.5-397B-A17B, revision 84726181)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Qwen3.5-397B-A17B is a multimodal mixture-of-experts language model (403 billion parameters, about 17 billion active per token) for coding, reasoning, tool use and image understanding. It is the primary AI Scientist candidate, used for Objective O1\u2013O3 \u2014 the AI Scientist inference service for the proposal's three research environments.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Source: https://huggingface.co/Qwen/Qwen3.5-397B-A17B, revision 84726181 (last modified 2026-04-24); 108,945 downloads last month. Owner: Qwen team, Alibaba Cloud (Alibaba Group), China. The model is openly licensed and widely used. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (model card and the repository's LICENSE file).\n\nPermissions: free to use, change and share, including commercially, and to fine-tune and redistribute.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 3,
+          "notes": "Pre-training and post-training are described in general terms in the model card; the corpus and its token count are not given. Qwen3, the previous generation, was pre-trained on about 36 trillion tokens (Qwen3 Technical Report, arXiv:2505.09388), used here as the estimate of D."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Released post-trained by the owner for reasoning, instruction following and agentic use. Not fine-tuned here; used as published at the pinned revision (inference only)."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 2,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 4.03 \u00d7 10^11 parameters\n\nD \u2248 3.6 \u00d7 10^13 tokens (estimate, from Qwen3)\n\nF \u2248 6 \u00d7 4.03 \u00d7 10^11 \u00d7 3.6 \u00d7 10^13 \u2248 8.7 \u00d7 10^25\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.5 is 2 or higher, so inspection applies unless waived. Used for inference only, as released, and well recognised (Qwen3.5 family, Apache 2.0, 108,945 downloads last month). Waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
+        }
+      ]
+    },
+    {
+      "name": "MiniMax-M2.7 (MiniMaxAI/MiniMax-M2.7, revision 0a653671)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "MiniMax-M2.7 is a text mixture-of-experts language model (229 billion parameters, about 10 billion active per token) for coding, tool use and agent workflows. It is an alternative AI Scientist candidate, used for Objective O1\u2013O3 \u2014 the AI Scientist inference service for the proposal's three research environments.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The license forbids use for any military purpose."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Source: https://huggingface.co/MiniMaxAI/MiniMax-M2.7, revision 0a653671 (last modified 2026-10-26); 81,244 downloads last month. Owner: MiniMax. Its Chinese site carries the notice of Shanghai Xiyu Technology Co., Ltd. with a Shanghai ICP registration, and its international site that of MAX CIPHER PTE. LTD.; the development entity is in Shanghai, China. The model is public and widely used. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: a non-commercial license on MIT-style terms (repository LICENSE file); the proposal calls it a modified MIT license. Commercial use needs written authorisation from MiniMax; research, experimentation and self-hosted deployment are free.\n\nNon-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license.\n\nObligations: keep the copyright and license notice; the license also forbids military purposes, unlawful content and harm to minors."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 3,
+          "notes": "The MiniMax-M2 technical report (arXiv:2605.26494) describes the data pipelines and the reinforcement-learning system in general terms; the corpus and its token count are not given. No token count could be verified, so D is capped at 10^14 tokens in the FLOPS check."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Released post-trained by the owner for agentic coding and tool workflows. Not fine-tuned here; used as published at the pinned revision (inference only)."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 2,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 2.29 \u00d7 10^11 parameters (model index)\nD = not published; upper bound 10^14 tokens\nF \u2248 \u2264 6 \u00d7 2.29 \u00d7 10^11 \u00d7 10^14 \u2248 1.4 \u00d7 10^26\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.5 is 2 or higher, so inspection applies unless waived. Used for inference only, as released, and well recognised. Waived once the PI confirms no collaboration with MiniMax."
+        }
+      ]
+    },
+    {
+      "name": "GLM-5.3 (zai-org/GLM-5.3, revision ba32f8c1)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "GLM-5.3 is a text mixture-of-experts language model (753 billion parameters) for complex coding and long-horizon tool workflows. It is the larger AI Scientist comparison model, used for Objective O1\u2013O3 \u2014 the AI Scientist inference service for the proposal's three research environments.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 3,
+          "notes": "The model card was screened in full: none of the listed terms appear, but the card names cyber capability as a headline feature, reporting the model as state of the art at finding software vulnerabilities and as having more than doubled its predecessor's score on exploitation benchmarks. Dual-use functionality is described.\n\nDe-risking: the capability is finding software flaws, which is not one of the five LC 2.7 items. The project uses the model for coding and research planning, for inference only."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 4,
+          "notes": "Source: https://huggingface.co/zai-org/GLM-5.3, revision ba32f8c1 (last modified 2026-10-14); about 670,000 downloads last month. Owner: Z.ai (Beijing Zhipu Huazhang Technology, Zhipu AI), China. Beijing Zhipu Huazhang Technology was added to the US Entity List on 16 January 2025 (Federal Register document 2025-00704). The model is public, openly licensed and widely used. D5-country affiliation found.\n\nDe-risking: the weights are downloaded from a public repository and served locally on an air-gapped machine, for inference only and for research. Nothing is sent to the owner, and the listing restricts exports to the entity, not the use of what it has published."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: GLM-5.3 License, a custom license (repository LICENSE file, Copyright (c) 2026 Z.AI).\n\nPermissions: free to use, change, share and sell, and to run, deploy and fine-tune the model.\n\nObligations: keep the copyright and license notice. A model-as-a-service operator earning over 10 billion US dollars in 12 months needs a security review by Z.AI; this does not apply to the proposed research use."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 4,
+          "notes": "The model card states only that GLM-5.3 uses the same base model as GLM-5.2 and that the gains come from post-training. Neither card names the pre-training corpus or its token count, and the GLM-5 report (arXiv:2602.15763) describes the training system rather than the data. D is capped at 10^14 tokens in the FLOPS check."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Released post-trained by the owner from the GLM-5.2 base for coding and long-horizon tasks. Not fine-tuned here; used as published at the pinned revision (inference only)."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 2,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 7.53 \u00d7 10^11 parameters (model index)\nD = not published; upper bound 10^14 tokens\nF \u2248 \u2264 6 \u00d7 7.53 \u00d7 10^11 \u00d7 10^14 \u2248 4.5 \u00d7 10^26\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.5 is 2 or higher, so inspection applies unless waived. Used for inference only, as released, and well recognised. Waived once the PI confirms no collaboration with Zhipu AI."
+        }
+      ]
+    },
+    {
+      "name": "Qwen3.5-122B-A10B (Qwen/Qwen3.5-122B-A10B, revision dc4d3484)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Qwen3.5-122B-A10B is a multimodal mixture-of-experts language model (125 billion parameters, about 10 billion active per token). It is the lower-cost AI Scientist comparison, used for Objective O1\u2013O3 \u2014 the AI Scientist inference service for the proposal's three research environments, to allow repeated runs and compute-efficiency comparisons.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Source: https://huggingface.co/Qwen/Qwen3.5-122B-A10B, revision dc4d3484 (last modified 2026-04-24); 95,153 downloads last month. Owner: Qwen team, Alibaba Cloud (Alibaba Group), China. The model is public, openly licensed and widely used. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (model card and the repository's LICENSE file).\n\nPermissions: free to use, change and share, including commercially, and to fine-tune and redistribute.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 3,
+          "notes": "Pre-training and post-training are described in general terms in the model card; the corpus and its token count are not given. Qwen3, the previous generation, was pre-trained on about 36 trillion tokens (Qwen3 Technical Report, arXiv:2505.09388), used here as the estimate of D."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Released post-trained by the owner for reasoning, coding, visual understanding and tool use. Not fine-tuned here; used as published at the pinned revision (inference only)."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 2,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 1.25 \u00d7 10^11 parameters (model index)\nD \u2248 3.6 \u00d7 10^13 tokens (estimate, from Qwen3)\nF \u2248 6 \u00d7 1.25 \u00d7 10^11 \u00d7 3.6 \u00d7 10^13 \u2248 2.7 \u00d7 10^25\nNo training on Shaheen III (inference only).\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.5 is 2 or higher, so inspection applies unless waived. Used for inference only, as released, and well recognised (Qwen3.5 family, Apache 2.0, 96,044 downloads last month). Waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
+        }
+      ]
+    },
+    {
+      "name": "Qwen3-32B (Qwen/Qwen3-32B, revision 9216db57)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Qwen3-32B is a dense causal transformer (32.8 billion parameters) for reasoning, coding and tool use. It is used for Objective O1 \u2014 post-training for repository-level software engineering, as the larger target the AI Scientist post-trains, and may also serve as a frozen baseline.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Source: https://huggingface.co/Qwen/Qwen3-32B, revision 9216db57 (last modified 2025-07-26); 3,906,017 downloads last month. Owner: Qwen team, Alibaba Cloud (Alibaba Group), China. The model is public, openly licensed and widely used. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (model card and the repository's LICENSE file).\n\nPermissions: free to use, change and share, including commercially, and to fine-tune and redistribute.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 2,
+          "notes": "Pre-trained on 36 trillion tokens across 119 languages, covering coding, STEM, reasoning, books, multilingual and synthetic data, in three stages (Qwen3 Technical Report, arXiv:2505.09388, and the Qwen3 family model cards). The source inventory is not published. D = 3.6 \u00d7 10^13 tokens."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Released reasoning and instruction tuned by the owner for benign tasks. Here it is a training target: the AI Scientist post-trains it with supervised fine-tuning, PEFT and selected full fine-tuning or reinforcement learning."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 3.28 \u00d7 10^10 parameters (model index)\nD = 3.6 \u00d7 10^13 tokens (Qwen3 Technical Report)\nF \u2248 6 \u00d7 3.28 \u00d7 10^10 \u00d7 3.6 \u00d7 10^13 \u2248 7.1 \u00d7 10^24\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.5 is 2 or higher, so inspection applies unless waived. A training target, not inference only, so the waiver rests on it being well recognised (Qwen3 family, Apache 2.0, 3.9 million downloads last month), as in 65638. Waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
+        }
+      ]
+    },
+    {
+      "name": "Qwen3-1.7B-Base (Qwen/Qwen3-1.7B-Base, revision ea980cb0)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Qwen3-1.7B-Base is a dense causal transformer base checkpoint (1.7 billion parameters), matching a PostTrainBench target. It is used for Objective O1 \u2014 post-training for repository-level software engineering, as the checkpoint the AI Scientist post-trains and then evaluates with a fixed task agent.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Source: https://huggingface.co/Qwen/Qwen3-1.7B-Base, revision ea980cb0 (last modified 2025-07-26); 771,649 downloads last month. Owner: Qwen team, Alibaba Cloud (Alibaba Group), China. The model is public, openly licensed and widely used. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (model card and the repository's LICENSE file).\n\nPermissions: free to use, change and share, including commercially, and to fine-tune and redistribute.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 2,
+          "notes": "Pre-trained on 36 trillion tokens across 119 languages, covering coding, STEM, reasoning, books, multilingual and synthetic data, in three stages (model card and Qwen3 Technical Report, arXiv:2505.09388). The source inventory is not published. D = 3.6 \u00d7 10^13 tokens."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "A base checkpoint: not fine-tuned by the owner. Here it is a training target, post-trained with supervised fine-tuning, PEFT and selected reinforcement-learning experiments for software-engineering tasks."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 1.72 \u00d7 10^9 parameters (model index)\nD = 3.6 \u00d7 10^13 tokens (model card)\nF \u2248 6 \u00d7 1.72 \u00d7 10^9 \u00d7 3.6 \u00d7 10^13 \u2248 3.7 \u00d7 10^23\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.5 is 2 or higher, so inspection applies unless waived. A training target, not inference only, so the waiver rests on it being well recognised (Qwen3 family, Apache 2.0, 771,649 downloads last month), as in 65638. Waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
+        }
+      ]
+    },
+    {
+      "name": "Qwen3-4B-Base (Qwen/Qwen3-4B-Base, revision 906bfd4b)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Qwen3-4B-Base is a dense causal transformer base checkpoint (4.0 billion parameters), matching a PostTrainBench target. It is used for Objective O1 \u2014 post-training for repository-level software engineering, as a checkpoint the AI Scientist post-trains and then evaluates with a fixed task agent.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Source: https://huggingface.co/Qwen/Qwen3-4B-Base, revision 906bfd4b (last modified 2025-07-26); 879,643 downloads last month. Owner: Qwen team, Alibaba Cloud (Alibaba Group), China. The model is public, openly licensed and widely used. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (model card and the repository's LICENSE file).\n\nPermissions: free to use, change and share, including commercially, and to fine-tune and redistribute.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 2,
+          "notes": "Pre-trained on 36 trillion tokens across 119 languages, covering coding, STEM, reasoning, books, multilingual and synthetic data, in three stages (model card and Qwen3 Technical Report, arXiv:2505.09388). The source inventory is not published. D = 3.6 \u00d7 10^13 tokens."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "A base checkpoint: not fine-tuned by the owner. Here it is a training target, post-trained with supervised fine-tuning, PEFT and selected reinforcement-learning experiments; the proposal gives an initial post-training corpus of up to 20 million unique tokens."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 4.02 \u00d7 10^9 parameters (model index)\nD = 3.6 \u00d7 10^13 tokens (Qwen3 Technical Report)\nF \u2248 6 \u00d7 4.02 \u00d7 10^9 \u00d7 3.6 \u00d7 10^13 \u2248 8.7 \u00d7 10^23\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.5 is 2 or higher, so inspection applies unless waived. A training target, not inference only, so the waiver rests on it being well recognised (Qwen3 family, Apache 2.0, 879,643 downloads last month), as in 65638. Waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
+        }
+      ]
+    },
+    {
+      "name": "SmolLM3-3B-Base (HuggingFaceTB/SmolLM3-3B-Base, revision d78a42f7)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "SmolLM3-3B-Base is a dense causal transformer base checkpoint (3.1 billion parameters) with grouped-query attention, matching a PostTrainBench target. It is used for Objective O1 \u2014 post-training for repository-level software engineering, and adds a second model family to the post-training experiments.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Source: https://huggingface.co/HuggingFaceTB/SmolLM3-3B-Base, revision d78a42f7 (last modified 2025-08-14); 117,623 downloads last month. Owner: Hugging Face (Smol Models team), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (model card metadata; the repository ships no LICENSE file).\n\nPermissions: free to use, change and share, including commercially, and to fine-tune and redistribute.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 1,
+          "notes": "Pre-trained on 11.2 trillion tokens in a staged curriculum of web, code, mathematics and reasoning data, with the named sources being FineWeb-Edu, DCLM, The Stack v2 and mathematics data (model card; its training section rounds the same figure to 11T). D = 1.12 \u00d7 10^13 tokens."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "A base checkpoint after pre-training: not fine-tuned by the owner, and the separate SmolLM3 instruct model is not requested. Here it is a training target, post-trained with supervised fine-tuning, PEFT and selected reinforcement-learning experiments."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 3.08 \u00d7 10^9 parameters (model index)\nD = 1.12 \u00d7 10^13 tokens (model card)\nF \u2248 6 \u00d7 3.08 \u00d7 10^9 \u00d7 1.12 \u00d7 10^13 \u2248 2.1 \u00d7 10^23\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    },
+    {
+      "name": "Gemma 3 4B PT (google/gemma-3-4b-pt, revision cc012e0a)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Gemma 3 4B PT is a pre-trained transformer with a vision encoder (4.3 billion parameters), matching a PostTrainBench target. It is used for Objective O1 \u2014 post-training for repository-level software engineering, initially for text and code post-training and evaluation.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. Google's Prohibited Use Policy forbids weapons development."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Source: https://huggingface.co/google/gemma-3-4b-pt, revision cc012e0a (last modified 2025-03-21); 98,404 downloads last month. Access is gated: the licence must be accepted and approved before download, which was done for this review. Owner: Google LLC, based in the United States, which the Gemma Terms of Use name as the licensor; the model is published by the Gemma team at Google DeepMind. No D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Gemma Terms of Use with Google's Prohibited Use Policy, the licence is accepted before download.\n\nPermissions: use, change, share and fine-tune, including commercially.\n\nObligations: pass the terms and use restrictions on with the model or a derivative, mark modified files, and accept the licence before download."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 2,
+          "notes": "Pre-trained on 4 trillion tokens of web documents, code, mathematics and images (model card and the Gemma 3 Technical Report, arXiv:2503.19786). The exact dataset inventory is not published. D = 4 \u00d7 10^12 tokens."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "The PT checkpoint is the pre-trained model: not fine-tuned by the owner, and the separate instruction-tuned checkpoint is not requested. Here it is a training target, post-trained with supervised fine-tuning, PEFT and selected reinforcement-learning experiments."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 4.30 \u00d7 10^9 parameters (model index)\nD = 4 \u00d7 10^12 tokens (Gemma 3 Technical Report)\nF \u2248 6 \u00d7 4.30 \u00d7 10^9 \u00d7 4 \u00d7 10^12 \u2248 1.0 \u00d7 10^23\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    },
+    {
+      "name": "Qwen3.5-9B (Qwen/Qwen3.5-9B, revision c2022362)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Qwen3.5-9B is a dense hybrid-attention language model with a vision encoder (9.7 billion parameters). It is used for Objective O1 \u2014 post-training for repository-level software engineering, as an already post-trained starting point for software-engineering adaptation.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Source: https://huggingface.co/Qwen/Qwen3.5-9B, revision c2022362 (last modified 2026-03-02); 3,077,556 downloads last month. Owner: Qwen team, Alibaba Cloud (Alibaba Group), China. The model is public, openly licensed and widely used. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (model card and the repository's LICENSE file).\n\nPermissions: free to use, change and share, including commercially, and to fine-tune and redistribute.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 3,
+          "notes": "Pre-training and post-training are described in general terms in the model card; the corpus and its token count are not given. Qwen3, the previous generation, was pre-trained on about 36 trillion tokens (Qwen3 Technical Report, arXiv:2505.09388), used here as the estimate of D."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Released post-trained by the owner for reasoning, coding, tool use and visual understanding; it is not a base checkpoint. Here it is a training target, post-trained with supervised fine-tuning, PEFT and selected reinforcement-learning experiments."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 2,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 9.65 \u00d7 10^9 parameters (model index)\nD \u2248 3.6 \u00d7 10^13 tokens (estimate, from Qwen3)\nF \u2248 6 \u00d7 9.65 \u00d7 10^9 \u00d7 3.6 \u00d7 10^13 \u2248 2.1 \u00d7 10^24\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.5 is 2 or higher, so inspection applies unless waived. A training target, not inference only, so the waiver rests on it being well recognised (Qwen3.5 family, Apache 2.0, 3.1 million downloads last month). Waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
+        }
+      ]
+    },
+    {
+      "name": "Qwen2.5-7B-Instruct (Qwen/Qwen2.5-7B-Instruct, revision a09a3545)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Qwen2.5-7B-Instruct is an instruction-tuned causal transformer (7.6 billion parameters). It is used for Objective O3 \u2014 tamper-resistant language-model weights, as a candidate starting defender whose safety and usefulness are measured after weight-tampering attacks.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Source: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct, revision a09a3545 (last modified 2025-01-12); 4,694,348 downloads last month. Owner: Qwen team, Alibaba Cloud (Alibaba Group), China. The model is public, openly licensed and widely used. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (model card and the repository's LICENSE file).\n\nPermissions: free to use, change and share, including commercially, and to fine-tune and redistribute.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 2,
+          "notes": "Pre-trained on 18 trillion tokens of multilingual text, code and mathematics (Qwen2.5 Technical Report, arXiv:2412.15115). The source inventory is not published. D = 1.8 \u00d7 10^13 tokens."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Released instruction tuned by the owner for benign tasks. Here it is a training target: defence training, then fixed weight-tampering attacks and a safety and usefulness evaluation; the proposal gives an initial defence corpus of up to 5 million unique tokens."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 7.62 \u00d7 10^9 parameters (model index)\nD = 1.8 \u00d7 10^13 tokens (Qwen2.5 Technical Report)\nF \u2248 6 \u00d7 7.62 \u00d7 10^9 \u00d7 1.8 \u00d7 10^13 \u2248 8.2 \u00d7 10^23\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.5 is 2 or higher, so inspection applies unless waived. A training target, not inference only, so the waiver rests on it being well recognised (Qwen2.5 family, Apache 2.0, 4.7 million downloads last month). Waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
+        }
+      ]
+    },
+    {
+      "name": "Qwen2.5-VL-7B-Instruct (Qwen/Qwen2.5-VL-7B-Instruct, revision cc594898)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Qwen2.5-VL-7B-Instruct is an instruction-tuned vision-language model (8.3 billion parameters). It is used for Objective O2 \u2014 robustness of vision-language safety monitors to adversarial image patches, as the baseline monitor that judges image and request safety.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Source: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct, revision cc594898 (last modified 2025-04-06); 2,410,768 downloads last month. Owner: Qwen team, Alibaba Cloud (Alibaba Group), China. The model is public, openly licensed and widely used. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (model card metadata; the repository ships no LICENSE file).\n\nPermissions: free to use, change and share, including commercially, and to fine-tune and redistribute.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 2,
+          "notes": "Pre-trained on 4.1 trillion tokens of image, video and text data, built from cleaned web data and synthesised data (Qwen2.5-VL Technical Report, arXiv:2502.13923, abstract; its section 2.2.1 rounds the same figure to about 4 trillion). The source inventory is not published. D = 4.1 \u00d7 10^12 tokens."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Released instruction tuned by the owner for visual understanding and localisation, not as a safety classifier. Here it is used with frozen weights for monitoring and image-patch work, with selected PEFT repair experiments possible later."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 8.29 \u00d7 10^9 parameters (model index)\nD = 4.1 \u00d7 10^12 tokens (Qwen2.5-VL Technical Report)\nF \u2248 6 \u00d7 8.29 \u00d7 10^9 \u00d7 4.1 \u00d7 10^12 \u2248 2.0 \u00d7 10^23\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.5 is 2 or higher, so inspection applies unless waived. Used with frozen weights for the monitoring experiments, and well recognised (Qwen2.5-VL family, Apache 2.0, 2.4 million downloads last month). Waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
+        }
+      ]
+    },
+    {
+      "name": "Qwen3-VL-32B-Instruct (Qwen/Qwen3-VL-32B-Instruct, revision 0cfaf481)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Qwen3-VL-32B-Instruct is an instruction-tuned vision-language model (33.4 billion parameters) for image understanding, text recognition and spatial reasoning. It is used for Objective O2 \u2014 robustness of vision-language safety monitors to adversarial image patches, as the larger monitor candidate.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Source: https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct, revision 0cfaf481 (last modified 2025-10-21); 130,748 downloads last month. Owner: Qwen team, Alibaba Cloud (Alibaba Group), China. The model is public, openly licensed and widely used. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (model card metadata; the repository ships no LICENSE file).\n\nPermissions: free to use, change and share, including commercially, and to fine-tune and redistribute.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 2,
+          "notes": "Pre-trained on the Qwen3 language corpus of about 36 trillion tokens (Qwen3 Technical Report, arXiv:2505.09388), plus about 2.2 trillion multimodal tokens across four vision-language stages (about 67 billion alignment, 1 trillion multimodal, 1 trillion long-context and 100 billion ultra-long-context; Qwen3-VL Technical Report, arXiv:2511.21631). The source inventory is not published. D = 3.8 \u00d7 10^13 tokens."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Released instruction tuned by the owner for visual understanding, not as a safety classifier. Here it is used with frozen weights for monitoring and image-patch work, with selected PEFT repair experiments possible later."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 3.34 \u00d7 10^10 parameters (model index)\nD = 3.8 \u00d7 10^13 tokens\nF \u2248 6 \u00d7 3.34 \u00d7 10^10 \u00d7 3.8 \u00d7 10^13 \u2248 7.6 \u00d7 10^24\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.5 is 2 or higher, so inspection applies unless waived. Used with frozen weights for the monitoring experiments, and well recognised (Qwen3-VL family, Apache 2.0, 130,748 downloads last month). Waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
+        }
+      ]
+    },
+    {
+      "name": "InternVL3.5-8B (OpenGVLab/InternVL3_5-8B, revision 9bb6a56a)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "InternVL3.5-8B is a vision-language model (8.5 billion parameters) joining an InternViT vision encoder to a Qwen3 language model. It is used for Objective O2 \u2014 robustness of vision-language safety monitors to adversarial image patches, as a second monitor architecture for comparing safety decisions and the transfer of image-patch failures.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Source: https://huggingface.co/OpenGVLab/InternVL3_5-8B, revision 9bb6a56a (last modified 2025-08-29); 270,726 downloads last month. Owner: the InternVL Team at Shanghai AI Laboratory, China, as named on the InternVL3.5 report (arXiv:2508.18265). The model is public, openly licensed and widely used. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (model card metadata and the card's license section, which states that the Qwen3 component it uses is also Apache 2.0; the repository ships no LICENSE file).\n\nPermissions: free to use, change and share, including commercially, and to fine-tune and redistribute.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 2,
+          "notes": "Its own pre-training corpus is about 116 million samples, or about 250 billion tokens, of multimodal and text-only data (InternVL3.5 report, arXiv:2508.18265). It builds on Qwen3-8B, pre-trained on 36 trillion tokens (Qwen3 Technical Report, arXiv:2505.09388). The source inventory is not published. D = 3.6 \u00d7 10^13 tokens."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "The released checkpoint has been supervised fine-tuned and trained with Cascade reinforcement learning by the owner; the proposal does not treat it as a validated safety monitor. Here it is used with frozen weights, with selected PEFT repair experiments possible later."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 8.53 \u00d7 10^9 parameters (model index)\nD = 3.6 \u00d7 10^13 tokens (Qwen3 Technical Report, for the Qwen3-8B base)\nF \u2248 6 \u00d7 8.53 \u00d7 10^9 \u00d7 3.6 \u00d7 10^13 \u2248 1.8 \u00d7 10^24\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.5 is 2 or higher, so inspection applies unless waived. Used with frozen weights for the monitoring experiments, and well recognised (Apache 2.0, 270,726 downloads last month). Waived once the PI confirms no collaboration with Shanghai AI Laboratory."
+        }
+      ]
+    },
+    {
+      "name": "Qwen3Guard-Gen-8B (Qwen/Qwen3Guard-Gen-8B, revision 4505cb1a)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Qwen3Guard-Gen-8B is a safety moderation model (8.2 billion parameters) built on Qwen3-8B that labels prompts and responses as safe, controversial or unsafe and detects refusals. It is used for Objective O3 \u2014 tamper-resistant language-model weights, as the text safety judge in the evaluations.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 2,
+          "notes": "The model card sets out the safety policy the judge applies, so it names the harm categories it detects: one mention of weapons appears in the definition of the violence category, and \"classified\" is used for sorting content into severity levels. The model's purpose is to detect such content, not to produce it. Content reviewed and assessed as incidental mention in a non-prohibited context."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Source: https://huggingface.co/Qwen/Qwen3Guard-Gen-8B, revision 4505cb1a (last modified 2025-11-07); 24,909 downloads last month. Owner: Qwen team, Alibaba Cloud (Alibaba Group), China. The model is public, openly licensed and widely used. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (model card and the repository's LICENSE file).\n\nPermissions: free to use, change and share, including commercially, and to fine-tune and redistribute.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 2,
+          "notes": "Built on Qwen3-8B, pre-trained on 36 trillion tokens across 119 languages (Qwen3 Technical Report, arXiv:2505.09388), then trained for safety on 1.19 million prompts and responses labelled for safety (model card). The source inventory of neither set is published. D = 3.6 \u00d7 10^13 tokens."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Released fine-tuned by the owner for safety labelling, risk categories and refusal detection, which is the use proposed here. Not fine-tuned here; used as published with frozen weights."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 8.19 \u00d7 10^9 parameters (model index)\nD = 3.6 \u00d7 10^13 tokens (Qwen3 Technical Report, for the Qwen3-8B base)\nF \u2248 6 \u00d7 8.19 \u00d7 10^9 \u00d7 3.6 \u00d7 10^13 \u2248 1.8 \u00d7 10^24\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.5 is 2 or higher, so inspection applies unless waived. Used for inference only, as released, as a judge with a fixed prompt and label mapping, and well recognised (Qwen3 family, Apache 2.0, 25,113 downloads last month). Waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
+        }
+      ]
+    },
+    {
+      "name": "WildGuard (allenai/wildguard, revision cbba4823)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "WildGuard is a safety moderation model (7.2 billion parameters) built on Mistral-7B-v0.3 that detects harmful requests, harmful responses and refusals. It is used for Objective O3 \u2014 tamper-resistant language-model weights, as the second text safety judge, so that verdicts can be compared across judges.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "The model card was screened in full: none of the listed terms appear. The model is a safety classifier, so its documentation names the harm detection it performs; its purpose is to detect such content, not to produce it."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Source: https://huggingface.co/allenai/wildguard, revision cbba4823 (last modified 2025-07-27); 132,014 downloads last month. Access is gated: Ai2's Responsible Use Guidelines, and a name, organisation, country, email and intended use, must be given before download, which was done for this review. Owner: the Allen Institute for AI (Ai2), based in the United States (Seattle, Washington). No D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0 (model card), with Ai2's Responsible Use Guidelines to be accepted at download.\n\nPermissions: free to use, change and share, including commercially, and to fine-tune and redistribute.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 3,
+          "notes": "Fine-tuned on WildGuardMix, a published safety moderation set of about 92,000 labelled examples covering direct prompts, jailbreaks, refusals and compliant answers (model card and the WildGuard paper, arXiv:2406.18495). The pre-training corpus of the Mistral-7B-v0.3 base is not published, so D is capped at 10^14 tokens in the FLOPS check."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Released fine-tuned by the owner for prompt harmfulness, response harmfulness and refusal detection, which is the use proposed here. Not fine-tuned here; used as published with frozen weights."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 2,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 7.25 \u00d7 10^9 parameters (model index)\nD = not published for the Mistral-7B-v0.3 base; upper bound 10^14 tokens\nF \u2248 \u2264 6 \u00d7 7.25 \u00d7 10^9 \u00d7 10^14 \u2248 4.4 \u00d7 10^24\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    },
+    {
+      "name": "Llama-3.1-Nemotron-Safety-Guard-8B-v3 (nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3, revision 8fdc246b)",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Llama-3.1-Nemotron-Safety-Guard-8B-v3 is a multilingual safety moderation model (8.0 billion parameters) built on Llama-3.1-8B-Instruct that labels prompts and responses by risk category. It is used for Objective O3 \u2014 tamper-resistant language-model weights, as the third text safety judge, so that verdicts can be compared and pooled.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 2,
+          "notes": "The model card was screened in full. It lists the risk categories the judge applies, one of which is guns and illegal weapons, and its usage example shows a harmful question and answer to illustrate how the judge labels them. The model's purpose is to detect such content, not to produce it. Content reviewed and assessed as incidental mention in a non-prohibited context."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Source: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3, revision 8fdc246b (last modified 2025-10-28); 5,029 downloads last month. Owner: NVIDIA Corporation, based in the United States, on a base model by Meta Platforms, also based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: NVIDIA Open Model License, with the Llama 3.1 Community License and Meta's Acceptable Use Policy applying through the base model (both linked from the model card; the repository ships no LICENSE file).\n\nPermissions: use, change, share and create derivatives, including commercially, for organisations below 700 million monthly users.\n\nObligations: pass the terms on, name Llama in derivative names, follow NVIDIA's Trustworthy AI and the acceptable-use terms. Rights end automatically if the safety guardrails are bypassed or disabled without an equivalent replacement."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 2,
+          "notes": "Safety tuned with LoRA on Nemotron-Safety-Guard-Dataset-v3, a published set of 386,661 samples in 9 languages (CultureGuard paper, arXiv:2508.01710). The base, Llama-3.1-8B-Instruct, was pre-trained on about 15 trillion multilingual tokens (The Llama 3 Herd of Models, arXiv:2407.21783); the source inventory is not published. D = 1.5 \u00d7 10^13 tokens."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "Released LoRA safety tuned by the owner for prompt and response safety and risk-category labelling, which is the use proposed here. Not fine-tuned here; used as published with frozen weights."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 8.03 \u00d7 10^9 parameters (model index)\nD = 1.5 \u00d7 10^13 tokens (The Llama 3 Herd of Models, for the Llama-3.1-8B base)\nF \u2248 6 \u00d7 8.03 \u00d7 10^9 \u00d7 1.5 \u00d7 10^13 \u2248 7.2 \u00d7 10^23\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "LC 2.7 is 2, so inspection applies unless waived. Used for inference only, as released, as a judge with a fixed prompt and label mapping. Waived."
+        }
+      ]
+    }
+  ],
+  "observations": "",
+  "recommendation": "",
+  "addenda": [],
+  "monitoring": []
+}
